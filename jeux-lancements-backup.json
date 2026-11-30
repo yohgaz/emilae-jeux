@@ -1676,6 +1676,14 @@
       "platform": "pc",
       "source": "processus",
       "id": "overwatch"
+    },
+    {
+      "t": 1796036324904,
+      "ref": "dossier:final-fantasy-14-online",
+      "nom": "FINAL FANTASY XIV Online",
+      "platform": "pc",
+      "source": "processus",
+      "id": "final-fantasy-14-online"
     }
   ]
 }
