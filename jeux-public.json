@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-25T20:20:06.541Z",
+  "updatedAt": "2026-12-06T17:29:40.174Z",
   "termines": [
     {
       "id": "83e8e1d7d9f24387bd4cef7b55052a59",
@@ -63674,13 +63674,13 @@
           "name": "Emilae Lord",
           "title": "Noirceur infinie",
           "world": "Louisoix [Chaos]",
-          "portrait": "https://img2.finalfantasyxiv.com/f/1b69df7ce6e735bbfd3774425aac0ccc_0a122616f3718d3f45cab10fd8fc1604fl0.jpg?1795637797",
-          "avatar": "https://img2.finalfantasyxiv.com/f/1b69df7ce6e735bbfd3774425aac0ccc_0a122616f3718d3f45cab10fd8fc1604fc0.jpg?1795637797",
-          "activeJobIcon": "https://lds-img.finalfantasyxiv.com/h/m/KndG72XtCFwaq1I1iqwcmO_0zc.png",
-          "activeJobNameImg": "https://lds-img.finalfantasyxiv.com/h/r/iMZ8g3R3Zms4ySG4rusGmvLnPg.png",
-          "activeJobLevel": 95,
+          "portrait": "https://img2.finalfantasyxiv.com/f/1b69df7ce6e735bbfd3774425aac0ccc_0a122616f3718d3f45cab10fd8fc1604fl0.jpg?1796577787",
+          "avatar": "https://img2.finalfantasyxiv.com/f/1b69df7ce6e735bbfd3774425aac0ccc_0a122616f3718d3f45cab10fd8fc1604fc0.jpg?1796577787",
+          "activeJobIcon": "https://lds-img.finalfantasyxiv.com/h/C/WojNTqMJ_Ye1twvkIhw825zc20.png",
+          "activeJobNameImg": "https://lds-img.finalfantasyxiv.com/h/L/7RoMigAFXHGrlDzOlxt6rqgOjU.png",
+          "activeJobLevel": 93,
           "freeCompany": "La cremerie",
-          "portraitCutout": "ffxiv-portrait-cutouts/e404a89b3a5fd93039aeb5e0ec7a39f494eccc03.png"
+          "portraitCutout": "ffxiv-portrait-cutouts/38e31e9e5c0dcd7ae823d71c5376a5d3d88b8f0e.png"
         },
         "characterSheet": {
           "race": "Élézen",
@@ -63697,23 +63697,23 @@
             "rows": [
               {
                 "name": "Force",
-                "value": "3140"
+                "value": "405"
               },
               {
                 "name": "Dextérité",
-                "value": "451"
+                "value": "3231"
               },
               {
                 "name": "Vitalité",
-                "value": "3348"
+                "value": "3490"
               },
               {
                 "name": "Intelligence",
-                "value": "251"
+                "value": "184"
               },
               {
                 "name": "Esprit",
-                "value": "206"
+                "value": "221"
               }
             ]
           },
@@ -63722,15 +63722,15 @@
             "rows": [
               {
                 "name": "Critique",
-                "value": "1098"
+                "value": "1018"
               },
               {
                 "name": "Détermination",
-                "value": "1340"
+                "value": "1917"
               },
               {
                 "name": "Coups nets",
-                "value": "1431"
+                "value": "1438"
               }
             ]
           },
@@ -63739,11 +63739,11 @@
             "rows": [
               {
                 "name": "Défense",
-                "value": "2710"
+                "value": "2715"
               },
               {
                 "name": "Défense magique",
-                "value": "2710"
+                "value": "2715"
               }
             ]
           },
@@ -63752,11 +63752,11 @@
             "rows": [
               {
                 "name": "Attaque",
-                "value": "3140"
+                "value": "3231"
               },
               {
                 "name": "Vivacité",
-                "value": "1450"
+                "value": "894"
               }
             ]
           },
@@ -63765,15 +63765,15 @@
             "rows": [
               {
                 "name": "Magie offensive",
-                "value": "251"
+                "value": "184"
               },
               {
                 "name": "Magie curative",
-                "value": "206"
+                "value": "221"
               },
               {
                 "name": "Célérité",
-                "value": "410"
+                "value": "406"
               }
             ]
           },
@@ -63782,69 +63782,69 @@
             "rows": [
               {
                 "name": "Ténacité",
-                "value": "410"
+                "value": "406"
               },
               {
                 "name": "Piété",
-                "value": "415"
+                "value": "405"
               }
             ]
           }
         ],
         "equipment": [
-          "https://lds-img.finalfantasyxiv.com/itemicon/18/18375e836224afee804296c04ac4e47e91b5258d.png?n7.58",
-          "https://lds-img.finalfantasyxiv.com/itemicon/d4/d4d6ba56b4595540b026435bcddee03c09e41950.png?n7.58",
-          "https://lds-img.finalfantasyxiv.com/itemicon/79/797c143c722a6530aa88593d3bc64463f4f86e22.png?n7.58",
-          "https://lds-img.finalfantasyxiv.com/itemicon/0a/0a9c3afb530d7564b156c001538f71dff7deebbf.png?n7.58",
-          "https://lds-img.finalfantasyxiv.com/itemicon/f4/f47f1ed6575f83f6cd5302d74da45dc5aba3698c.png?n7.58",
-          "https://lds-img.finalfantasyxiv.com/itemicon/71/719a7072aa56c153933099182ea2d2455c8dc98f.png?n7.58",
+          "https://lds-img.finalfantasyxiv.com/itemicon/dc/dc68896b1a889a27d816ab24f618e03b04e5f0c0.png?n7.58",
+          "https://lds-img.finalfantasyxiv.com/itemicon/86/8603b4255a4e1b51e1e9ee6b6fc422650a776b70.png?n7.58",
+          "https://lds-img.finalfantasyxiv.com/itemicon/c7/c7709219c895274c1c776dc83b2558b642ef5e8d.png?n7.58",
+          "https://lds-img.finalfantasyxiv.com/itemicon/ec/ec8a9e94e76889a0d72f62cee789d42fcde3c35e.png?n7.58",
+          "https://lds-img.finalfantasyxiv.com/itemicon/95/95f26ba6b92b71af29ea9527fb0a644fcac8aa65.png?n7.58",
+          "https://lds-img.finalfantasyxiv.com/itemicon/59/59098a84713526eaa1cd97af487cafa684432d50.png?n7.58",
           "https://lds-img.finalfantasyxiv.com/itemicon/2d/2dca871a3f810db7f5af4b2db323963a5b1c47c0.png?n7.58",
           "https://lds-img.finalfantasyxiv.com/itemicon/1d/1ddb57abb7deb5c8664ed4b71fd08c0cc60f3944.png?n7.58",
-          "https://lds-img.finalfantasyxiv.com/itemicon/8d/8d9e115fe95f398b5d5a435edb613595f722b6ad.png?n7.58",
-          "https://lds-img.finalfantasyxiv.com/itemicon/f2/f23198af5c8365d1009577f24276901650edcc12.png?n7.58",
-          "https://lds-img.finalfantasyxiv.com/itemicon/b9/b9c5540e02cc500821599c37b954fdf0faeb6f00.png?n7.58",
-          "https://lds-img.finalfantasyxiv.com/itemicon/17/1745b43b70825f58dcab397379485a8317424e7a.png?n7.58"
+          "https://lds-img.finalfantasyxiv.com/itemicon/0f/0f925cf76ede1f11eac08a6c26938284d6511996.png?n7.58",
+          "https://lds-img.finalfantasyxiv.com/itemicon/86/86a0095d618ee053aab1ade8aa2a5534c9884c21.png?n7.58",
+          "https://lds-img.finalfantasyxiv.com/itemicon/86/86a0095d618ee053aab1ade8aa2a5534c9884c21.png?n7.58",
+          "https://lds-img.finalfantasyxiv.com/itemicon/3a/3a56241031bc76cfb9826aa923f3e01a762f860b.png?n7.58"
         ],
         "equipmentSlots": [
           {
             "slot": "0",
-            "icon": "https://lds-img.finalfantasyxiv.com/itemicon/18/18375e836224afee804296c04ac4e47e91b5258d.png?n7.58",
-            "dyeable": false,
+            "icon": "https://lds-img.finalfantasyxiv.com/itemicon/dc/dc68896b1a889a27d816ab24f618e03b04e5f0c0.png?n7.58",
+            "dyeable": true,
             "dye": null,
             "sync": false
           },
           {
             "slot": "2",
-            "icon": "https://lds-img.finalfantasyxiv.com/itemicon/d4/d4d6ba56b4595540b026435bcddee03c09e41950.png?n7.58",
-            "dyeable": false,
+            "icon": "https://lds-img.finalfantasyxiv.com/itemicon/86/8603b4255a4e1b51e1e9ee6b6fc422650a776b70.png?n7.58",
+            "dyeable": true,
             "dye": null,
             "sync": false
           },
           {
             "slot": "3",
-            "icon": "https://lds-img.finalfantasyxiv.com/itemicon/79/797c143c722a6530aa88593d3bc64463f4f86e22.png?n7.58",
-            "dyeable": false,
+            "icon": "https://lds-img.finalfantasyxiv.com/itemicon/c7/c7709219c895274c1c776dc83b2558b642ef5e8d.png?n7.58",
+            "dyeable": true,
             "dye": null,
             "sync": false
           },
           {
             "slot": "4",
-            "icon": "https://lds-img.finalfantasyxiv.com/itemicon/0a/0a9c3afb530d7564b156c001538f71dff7deebbf.png?n7.58",
-            "dyeable": false,
+            "icon": "https://lds-img.finalfantasyxiv.com/itemicon/ec/ec8a9e94e76889a0d72f62cee789d42fcde3c35e.png?n7.58",
+            "dyeable": true,
             "dye": null,
             "sync": false
           },
           {
             "slot": "6",
-            "icon": "https://lds-img.finalfantasyxiv.com/itemicon/f4/f47f1ed6575f83f6cd5302d74da45dc5aba3698c.png?n7.58",
+            "icon": "https://lds-img.finalfantasyxiv.com/itemicon/95/95f26ba6b92b71af29ea9527fb0a644fcac8aa65.png?n7.58",
             "dyeable": false,
             "dye": null,
             "sync": false
           },
           {
             "slot": "7",
-            "icon": "https://lds-img.finalfantasyxiv.com/itemicon/71/719a7072aa56c153933099182ea2d2455c8dc98f.png?n7.58",
-            "dyeable": false,
+            "icon": "https://lds-img.finalfantasyxiv.com/itemicon/59/59098a84713526eaa1cd97af487cafa684432d50.png?n7.58",
+            "dyeable": true,
             "dye": null,
             "sync": false
           },
@@ -63878,28 +63878,28 @@
           },
           {
             "slot": "10",
-            "icon": "https://lds-img.finalfantasyxiv.com/itemicon/8d/8d9e115fe95f398b5d5a435edb613595f722b6ad.png?n7.58",
+            "icon": "https://lds-img.finalfantasyxiv.com/itemicon/0f/0f925cf76ede1f11eac08a6c26938284d6511996.png?n7.58",
             "dyeable": false,
             "dye": null,
             "sync": false
           },
           {
             "slot": "11",
-            "icon": "https://lds-img.finalfantasyxiv.com/itemicon/f2/f23198af5c8365d1009577f24276901650edcc12.png?n7.58",
+            "icon": "https://lds-img.finalfantasyxiv.com/itemicon/86/86a0095d618ee053aab1ade8aa2a5534c9884c21.png?n7.58",
             "dyeable": false,
             "dye": null,
             "sync": false
           },
           {
             "slot": "12",
-            "icon": "https://lds-img.finalfantasyxiv.com/itemicon/b9/b9c5540e02cc500821599c37b954fdf0faeb6f00.png?n7.58",
+            "icon": "https://lds-img.finalfantasyxiv.com/itemicon/86/86a0095d618ee053aab1ade8aa2a5534c9884c21.png?n7.58",
             "dyeable": false,
             "dye": null,
             "sync": false
           },
           {
             "slot": "13",
-            "icon": "https://lds-img.finalfantasyxiv.com/itemicon/17/1745b43b70825f58dcab397379485a8317424e7a.png?n7.58",
+            "icon": "https://lds-img.finalfantasyxiv.com/itemicon/3a/3a56241031bc76cfb9826aa923f3e01a762f860b.png?n7.58",
             "dyeable": false,
             "dye": null,
             "sync": false
@@ -63914,10 +63914,18 @@
           ]
         },
         "achievements": {
-          "earned": 1983,
+          "earned": 1984,
           "total": 3497,
-          "points": "17570",
+          "points": "17575",
           "recent": [
+            {
+              "id": "3442",
+              "name": "Samouraï mythique",
+              "icon": "https://lds-img.finalfantasyxiv.com/itemicon/01/019582ca01899f98fd4405a5522682948d4415b8.png?n7.58",
+              "points": 5,
+              "earned": true,
+              "date": 1796577156000
+            },
             {
               "id": "3135",
               "name": "Armes des Manderville : lame de samouraï",
@@ -65906,14 +65914,6 @@
               "id": "3457",
               "name": "Alchimiste mythique",
               "icon": "https://lds-img.finalfantasyxiv.com/itemicon/eb/eb3f327bec5c91dec457f0c62e8b008e92cdf821.png?n7.58",
-              "points": 5,
-              "earned": true,
-              "date": 1742662679000
-            },
-            {
-              "id": "3460",
-              "name": "Mineur mythique",
-              "icon": "https://lds-img.finalfantasyxiv.com/itemicon/e0/e01f87a100e95d127de007e5b56d17878afb3ef4.png?n7.58",
               "points": 5,
               "earned": true,
               "date": 1742662679000
@@ -73315,7 +73315,7 @@
             {
               "id": "3",
               "name": "Personnage",
-              "earned": 465,
+              "earned": 466,
               "total": 558,
               "achievements": [
                 {
@@ -75395,8 +75395,8 @@
                   "name": "Samouraï mythique",
                   "icon": "https://lds-img.finalfantasyxiv.com/itemicon/01/019582ca01899f98fd4405a5522682948d4415b8.png?n7.58",
                   "points": 5,
-                  "earned": false,
-                  "date": null
+                  "earned": true,
+                  "date": 1796577156000
                 },
                 {
                   "id": "2260",
@@ -95876,7 +95876,7 @@
             "abbr": "SAM",
             "name": "Samouraï",
             "role": "melee",
-            "level": 95,
+            "level": 100,
             "icon": "https://lds-img.finalfantasyxiv.com/h/m/KndG72XtCFwaq1I1iqwcmO_0zc.png"
           },
           {
@@ -96047,7 +96047,7 @@
           "level": 40,
           "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjM1LjUgLTkzMC41IDk0MS45IDEwOTQuOSI+PGcgdHJhbnNmb3JtPSJzY2FsZSgxLC0xKSI+PHBhdGggZD0iTTcyOSAzMzUgcTMgMTEgNCAyMyBxMSAxMSAxIDIzIHEtMiA5NyAtNjYgMTYxIHEtNjQgNjQgLTE2MCA2NiBxLTk2IC0yIC0xNjAgLTY2IHEtNjUgLTY0IC02NyAtMTYxIHEyIC05NiA2NyAtMTYwIHE2NCAtNjUgMTYwIC02NyBxNjUgMSAxMTYgMzMgcTUyIDMyIDgyIDg1IHEtMTcgLTI0IC00MyAtMzggcS0yNiAtMTQgLTU4IC0xNCBxLTUzIDEgLTg4IDM3IHEtMzYgMzUgLTM3IDg4IHExIDUzIDM3IDg4IHEzNSAzNiA4OCAzNyBxNTMgLTEgODggLTM3IHEzNiAtMzUgMzcgLTg4IHEwIC0yIDAgLTUgcTAgLTMgLTEgLTUgbDAgMCBaTTM2NCA2ODcgcTEzMyA1OCAyNjEgMTQgcTEyOCAtNDUgMTkxIC0xNzMgcTU3IC0xMzEgMTAgLTI1NyBxLTQ3IC0xMjcgLTE3NyAtMTkyIHEtMTMzIC01OCAtMjYxIC0xNCBxLTEyOCA0NCAtMTkxIDE3MiBxLTU3IDEzMSAtMTAgMjU4IHE0NyAxMjcgMTc3IDE5MiBsMCAwIFpNOTEyIDMzMiBxMTUgMTQ5IC02OSAyNjUgcS04MyAxMTcgLTIzMSAxNTkgcS0yIDYgLTEgNiBxMiAwIDIgMCBxNTEgNDIgNTAgNzMgcS0xIDMxIC01IDMzIHEtMTUgMTIgLTIwIDQgcS02IC04IC02IC0xMCBxLTExIC0zNSAtNDYgLTUzIHEtMzUgLTE3IC00MCAtMTcgcS05NiAtMTEgLTE0NyAtMjcgcS01MSAtMTYgLTUxIC0xOCBsLTUyIC0zMCBxLTIgLTEgLTQgLTIgcS0yIC0xIC0xIC0xIHEtNzcgLTQ0IC0xMjggLTExNiBxLTUwIC03MyAtNjIgLTE2NSBxLTE1IC0xNDcgNjggLTI2MyBxODMgLTExNiAyMjkgLTE1OSBxMyAtNyAyIC04IHEtMiAwIC0yIDAgcS01MSAtNDIgLTUwIC03MyBxMSAtMzEgNSAtMzMgcTE1IC0xMSAyMSAtMyBxNSA4IDUgMTAgcTExIDM1IDQ2IDUyIHEzNSAxNyA0MCAxNyBxOTUgMTEgMTQ2IDI3IHE1MSAxNiA1MiAxOCBsNTcgMzIgcTAgMCAwIDAgcS0xIDAgLTEgLTEgcTc4IDQ1IDEzMCAxMTggcTUxIDczIDYzIDE2NSBsMCAwIFoiIGZpbGw9IiNFOEI4NEQiLz48L2c+PC9zdmc+"
         },
-        "updatedAt": "2026-11-25T20:20:06.520Z"
+        "updatedAt": "2026-12-06T17:29:40.147Z"
       },
       "studios": [
         {
