@@ -47,43 +47,84 @@ h1,h2,h3,.num{font-family:var(--titre);font-weight:700;line-height:1.05}
 .onglets a{padding:7px 17px;border-radius:99px;font-weight:600;font-size:13.5px;color:var(--t3)}
 .onglets a.on{background:var(--braise-fond);color:var(--braise-texte)}
 
-/* La carte de joueur */
-.id{border-radius:30px;border:1px solid rgba(255,255,255,.14);overflow:hidden;
-  background:linear-gradient(135deg,#171B28 0%,#10131C 55%,#1A1216 100%);box-shadow:0 30px 70px rgba(0,0,0,.45)}
-.id-tete{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:15px 30px;border-bottom:1px solid var(--trait)}
-.id-tete b{font:700 15px var(--titre);letter-spacing:.34em;text-transform:uppercase;color:var(--braise-pale)}
-.id-tete span{color:var(--t4);font-size:12.5px}
-.id-corps{display:grid;grid-template-columns:216px minmax(0,1fr) 250px;gap:32px;padding:28px 30px 24px;align-items:center}
-.portrait{position:relative;width:216px;height:216px;border-radius:50%;display:grid;place-items:center;background:#11141D;border:1px solid rgba(255,255,255,.16)}
-.portrait img{width:124px;height:124px;object-fit:contain}
-.portrait .total{position:absolute;left:50%;bottom:-8px;transform:translateX(-50%);display:flex;align-items:baseline;gap:8px;padding:6px 18px 7px;border-radius:99px;background:var(--braise);color:#140A07;white-space:nowrap}
-.total b{font:700 30px/1 var(--titre)}
-.total small{font-weight:700;font-size:11px;letter-spacing:.18em;text-transform:uppercase}
-.id h1{font-size:50px}
-.sous{color:var(--t3);font-size:16px}
-.champs{display:flex;flex-wrap:wrap;gap:14px 38px;margin-top:26px}
-.champs>div{min-width:0;max-width:100%}
-.champs small{display:block;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--t4)}
-.champs b{display:block;font:600 19px var(--titre);margin-top:2px}
-.bande{padding:13px 30px;border-top:1px solid var(--trait);font:600 13px ui-monospace,Consolas,monospace;letter-spacing:.2em;color:rgba(244,242,237,.32);white-space:nowrap;overflow:hidden}
-.reseaux{align-self:stretch;display:flex;flex-direction:column;justify-content:center;gap:6px;min-width:0;padding-left:28px;border-left:1px solid var(--trait)}
-.reseaux>small{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--t4);margin-bottom:3px}
-.reseaux a{display:flex;align-items:center;gap:10px;min-width:0;padding:7px 13px;border-radius:99px;background:rgba(255,255,255,.05);border:1px solid var(--trait);font-weight:500;font-size:13.5px}
-.reseaux a:hover{background:rgba(255,255,255,.1)}
+/* Le haut du profil : bannière tirée au hasard parmi les jeux à 100 % */
+.hero{position:relative;overflow:hidden;min-height:440px;display:flex;flex-direction:column;justify-content:flex-end;padding-top:56px;border-radius:28px;border:1px solid rgba(255,255,255,.14);
+  background:linear-gradient(135deg,#171B28 0%,#10131C 55%,#1A1216 100%);background-position:center;background-size:cover;box-shadow:0 30px 70px rgba(0,0,0,.45)}
+.hero::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(9,11,18,0) 12%,rgba(9,11,18,.62) 40%,rgba(9,11,18,.9) 64%,rgba(9,11,18,.98))}
+.hero>*{position:relative;z-index:1}
+.credit{position:absolute!important;top:16px;right:18px;max-width:calc(100% - 36px);padding:6px 14px;border-radius:99px;background:rgba(9,11,18,.74);font-size:13.5px;color:var(--t2)}
+.qui{display:flex;align-items:flex-end;gap:22px;padding:0 30px}
+.avatar{position:relative;flex:none;width:148px;height:148px;border-radius:30px;display:grid;place-items:center;background:#11141D;border:3px solid var(--braise);box-shadow:0 16px 40px rgba(0,0,0,.55)}
+.avatar img{width:92px;height:92px;object-fit:contain}
+.avatar i{position:absolute;right:-7px;bottom:-7px;width:30px;height:30px;border-radius:50%;background:#5BE08A;border:6px solid var(--nuit)}
+.nom{min-width:0}
+.hero h1{font-size:58px;text-shadow:0 4px 18px rgba(0,0,0,.7)}
+.statut{display:inline-flex;align-items:center;gap:10px;margin:8px 0 4px;padding:6px 16px 6px 6px;border-radius:99px;background:rgba(12,40,28,.78);border:1px solid rgba(91,224,138,.45);font-weight:600;font-size:15.5px}
+.statut img{width:30px;height:30px;border-radius:50%;object-fit:cover;flex:none}
+.statut em{font-style:normal;color:#8BF0AE}
+.bio{color:var(--t2);font-size:16px}
+.total{flex:none;margin-left:auto;text-align:center;padding:12px 22px;border-radius:20px;background:var(--braise);color:#160A06}
+.total b{display:block;font:700 46px/1 var(--titre)}
+.total span{font-weight:700;font-size:12px;letter-spacing:.16em;text-transform:uppercase}
+.pied{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:20px 30px 22px}
+.pied small{color:var(--t3);font-size:14px}
+.reseaux{display:flex;flex-wrap:wrap;gap:8px;min-width:0}
+.reseaux a{display:flex;align-items:center;gap:10px;min-width:0;padding:8px 14px;border-radius:99px;background:rgba(9,11,18,.62);border:1px solid rgba(255,255,255,.14);font-weight:500;font-size:14px}
+.reseaux a:hover{background:rgba(40,44,58,.85)}
 .reseaux a>span:first-child{flex:none}
 .reseaux svg{width:16px;height:16px;display:block}
 
-/* La fiche */
-.fiche{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:22px;align-items:stretch}
-.fiche>.carte{display:flex;flex-direction:column}
-.pleine{grid-column:1/-1}
-.quete{margin-top:14px;display:flex;gap:11px;align-items:center}
-.quete .jaquette{width:36px;height:48px;flex:none;border-radius:7px}
-.quete>div:last-child{flex:1;min-width:0}
-.quete p{display:flex;align-items:baseline;gap:10px;font-size:14px;margin-bottom:6px}
-.quete p span{margin-left:auto;color:var(--t4);font-variant-numeric:tabular-nums;white-space:nowrap}
-.quete p em{flex:none;font-style:normal;font-size:11px;font-weight:600;padding:2px 9px;border-radius:99px;background:rgba(255,255,255,.07);color:var(--t2)}
-.quete p em.braise{background:var(--braise-fond);color:var(--braise-texte)}
+.champs{display:grid;grid-auto-flow:column;grid-auto-columns:auto;justify-content:stretch;gap:12px;margin-top:14px}
+.champs>div{min-width:0;padding:13px 18px 14px;border-radius:18px;background:var(--surface);border:1px solid var(--trait)}
+.champs small{display:block;font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--t4)}
+.champs b{display:block;margin-top:4px;font:700 22px/1.15 var(--titre)}
+
+/* Dernier 100 % et jeux favoris */
+.duo{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:16px;margin-top:16px}
+.duo>:only-child{grid-column:1/-1}
+.spot{position:relative;overflow:hidden;min-height:300px;display:flex;flex-direction:column;justify-content:flex-end;padding:24px;border-radius:22px;border:1px solid var(--trait);background:var(--surface) center/cover}
+.spot::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(9,11,18,.1),rgba(9,11,18,.95))}
+.spot>*{position:relative;z-index:1}
+.spot h3{font-size:34px;margin:8px 0 12px}
+.spot p{display:flex;align-items:center;flex-wrap:wrap;gap:10px 14px;color:var(--t2);font-size:15.5px}
+.insignes{display:flex;align-items:center;gap:6px}
+.insignes img{height:46px;width:auto}
+.insignes svg{height:42px;width:29px}
+.favoris{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:14px}
+.favoris b{display:block;margin-top:8px;font-size:14px;line-height:1.25}
+.favoris .badges img{height:30px}.favoris .badges svg{height:28px;width:19px}
+
+/* Derniers déblocages */
+.fil{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.coup{display:flex;gap:12px;align-items:center;min-width:0;padding:12px;border-radius:16px;background:var(--surface);border:1px solid var(--trait)}
+.coup img{width:56px;height:56px;border-radius:12px;object-fit:cover;flex:none;background:#000}
+.coup div{min-width:0}
+.coup b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.2;font-weight:600}
+.coup small{display:block;color:var(--t4);font-size:13px}
+
+/* Quêtes */
+.tuiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.tuile{overflow:hidden;border-radius:20px;background:var(--surface);border:1px solid var(--trait)}
+.art{position:relative;height:128px;overflow:hidden;background:var(--surface-2)}
+.art>img{width:100%;height:100%;object-fit:cover}
+.art>img.fond{filter:blur(14px) brightness(.5);transform:scale(1.2)}
+.art>img.devant{position:absolute;top:10px;left:50%;width:auto;height:calc(100% - 20px);transform:translateX(-50%);border-radius:7px}
+.art em{position:absolute;left:12px;top:12px;font-style:normal;font-weight:700;font-size:12px;padding:4px 11px;border-radius:99px;background:rgba(9,11,18,.85)}
+.art em.braise{background:var(--braise);color:#160A06}
+.corps{padding:13px 15px 16px}
+.corps p{display:flex;justify-content:space-between;gap:10px;font-weight:600}
+.corps p span{color:var(--t3);white-space:nowrap}
+.corps .barre{margin-top:9px}
+
+/* La notification d'arrivée */
+.toast{position:fixed;right:20px;top:20px;z-index:30;display:flex;align-items:center;gap:14px;padding:12px 22px 12px 14px;border-radius:99px;background:#1C2130;border:1px solid rgba(255,179,107,.5);
+  box-shadow:0 18px 40px rgba(0,0,0,.6);transform:translateY(-160px);visibility:hidden;transition:transform .45s ease,visibility 0s .45s;pointer-events:none}
+.toast.la{transform:none;visibility:visible;transition:transform .45s ease}
+.toast i{width:46px;height:46px;flex:none;border-radius:50%;background:#11141D;border:2px solid var(--braise);display:grid;place-items:center}
+.toast i img{width:28px;height:28px;object-fit:contain}
+.toast b{display:block;font:700 18px var(--titre)}
+.toast small{display:block;color:var(--t3);font-size:13.5px}
+@media (prefers-reduced-motion:reduce){.toast,.toast.la{transition:none}}
 
 h2{font-size:24px;margin:34px 0 14px;display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 12px}
 h2 small{font:500 13.5px var(--police);color:var(--t4)}
@@ -94,6 +135,7 @@ button:hover{background:rgba(240,101,61,.28)}
 /* Trophées et succès : le même modèle partout, un carré par type ou par valeur */
 .rangs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 .rangs>.carte{display:flex;flex-direction:column}
+.pleine{grid-column:1/-1}
 .cases-rang{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px;margin-top:14px}
 .rg{display:flex;flex-direction:column;align-items:center;text-align:center;gap:3px;min-height:142px;padding:14px 4px 12px;border-radius:15px;background:rgba(255,255,255,.04)}
 .rg>img,.rg>i,.rg>svg{width:46px;height:46px;object-fit:contain;margin-bottom:5px}
@@ -147,25 +189,28 @@ body.fenetre{overflow:hidden}
 .rare .num{color:#E8B84D;font-size:20px;white-space:nowrap}
 
 @media (max-width:1000px){
-  .id-corps{grid-template-columns:216px minmax(0,1fr)}
-  .reseaux{grid-column:1/-1;flex-direction:row;flex-wrap:wrap;padding:18px 0 0;border-left:0;border-top:1px solid var(--trait)}
-  .reseaux>small{flex-basis:100%}
+  .champs{grid-auto-flow:row;grid-template-columns:repeat(3,minmax(0,1fr))}
+  .duo{grid-template-columns:minmax(0,1fr)}
+  .fil,.tuiles{grid-template-columns:repeat(2,minmax(0,1fr))}
   .rangs{grid-template-columns:minmax(0,1fr)}
   .rangee{grid-template-columns:repeat(5,minmax(0,1fr))}
   .rangee>:nth-child(n+6){display:none}
   .rares{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
 }
 @media (max-width:700px){
-  .id-tete{padding:13px 18px}
-  .id-tete b{font-size:13px;letter-spacing:.24em}
-  .id-corps{grid-template-columns:minmax(0,1fr);justify-items:center;gap:26px;padding:22px 18px;text-align:center}
-  .qui,.reseaux{justify-self:stretch}
+  .hero{min-height:560px;padding-top:64px}
+  .hero::after{background:linear-gradient(180deg,rgba(9,11,18,.1),rgba(9,11,18,.72) 32%,rgba(9,11,18,.97))}
+  .credit{left:12px;right:12px;text-align:center}
+  .qui{flex-direction:column;align-items:center;text-align:center;padding:0 16px}
+  .hero h1{font-size:44px}
+  .total{margin:0}
+  .pied{flex-direction:column;padding:18px 14px;text-align:center}
   .reseaux{justify-content:center}
-  .id h1{font-size:40px}
-  .champs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));text-align:left}
-  .fiche,.rares{grid-template-columns:minmax(0,1fr)}
-  .quete p{flex-wrap:wrap;gap:2px 8px}
-  .quete p b{flex-basis:100%}
+  .champs{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .champs>div:last-child:nth-child(odd){grid-column:1/-1}
+  .favoris{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .fil,.tuiles,.rares{grid-template-columns:minmax(0,1fr)}
+  .toast{left:10px;right:10px;top:10px}
   .rangs .carte{padding:16px 12px}
   .cases-rang{gap:5px}
   .rg{min-height:0;padding:11px 1px 10px}
@@ -193,6 +238,7 @@ body.fenetre{overflow:hidden}
   </nav>
   <main id="p"><p class="message">Chargement du profil…</p></main>
 </div>
+<div class="toast" aria-hidden="true"><i><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjUxIDUwIDE0MCAxNDAiIHdpZHRoPSIxMDI0IiBoZWlnaHQ9IjEwMjQiPg0KICA8dGl0bGU+w4ltaWxhZSBUViDigJQgbWFycXVlIMKrIFRyYW5jaMOpIMK7PC90aXRsZT4NCiAgPGcgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSI1Ij4NCiAgICA8cGF0aCBkPSJNNzYgNjJIMTY2VjkwSDEwOFYxMDFINzZaIiBmaWxsPSIjRjRGMkVEIiBzdHJva2U9IiNGNEYyRUQiLz4NCiAgICA8cGF0aCBkPSJNOTYgMTA5SDE2MFYxMzFIOTZaIiBmaWxsPSIjRjA2NTNEIiBzdHJva2U9IiNGMDY1M0QiLz4NCiAgICA8cGF0aCBkPSJNNzYgMTM5SDEwOFYxNTBIMTY2VjE3OEg3NloiIGZpbGw9IiNGNEYyRUQiIHN0cm9rZT0iI0Y0RjJFRCIvPg0KICA8L2c+DQo8L3N2Zz4NCg==" alt=""></i><div><b>Succès débloqué</b><small>Visiteur : tu as trouvé mon profil</small></div></div>
 <dialog id="fenetre">
   <div class="m-tete"><h3></h3><small></small><input type="search" placeholder="Chercher un jeu" aria-label="Chercher un jeu"><button type="button">Fermer</button></div>
   <div class="m-corps"></div>
@@ -266,43 +312,70 @@ function cartesRangs(R) {
 const couverture = (j, dessus) => `<div class="couv">${j.image ? `<img class="jaquette" loading="lazy" referrerpolicy="no-referrer" src="${esc(j.image)}" alt="">` : `<div class="jaquette vide">${esc(j.nom)}</div>`}${dessus}</div>`;
 const carteCent = (j, avecDate) => `<figure data-nom="${esc(j.nom.toLowerCase())}" title="${esc(j.nom)}">${couverture(j, `<div class="badges">${j.badges.map((b) => BADGES[b]).join('')}</div>`)}<figcaption><b class="coupe">${esc(j.nom)}</b>${j.rarete === null ? '' : `${fmt(j.rarete)} % des joueurs`}${avecDate && j.date ? ' · ' + moisAn(j.date) : ''}</figcaption></figure>`;
 const carteJeu = (j) => `<figure data-nom="${esc(j.nom.toLowerCase())}" title="${esc(j.nom)}">${couverture(j, j.heures ? `<span class="heures">${fmt(j.heures)} h</span>` : '')}<figcaption><b class="coupe">${esc(j.nom)}</b></figcaption></figure>`;
-const ligneQuete = (j) => `<div class="quete">${j.image ? `<img class="jaquette" referrerpolicy="no-referrer" src="${esc(j.image)}" alt="">` : '<span class="jaquette"></span>'}<div><p><b class="coupe">${esc(j.nom)}</b>${j.etiquette ? `<em${j.etiquette === 'Jeu du moment' ? ' class="braise"' : ''}>${j.etiquette}</em>` : ''}<span>${j.pourcent != null ? j.pourcent + ' %' : ''}</span></p>${j.pourcent != null ? `<div class="barre"><i style="width:${j.pourcent}%"></i></div>` : ''}</div></div>`;
+// Une quête : son image large, sinon sa jaquette posée sur un fond flou
+const tuile = (j) => {
+  const img = (src, classe) => `<img${classe ? ` class="${classe}"` : ''} loading="lazy" referrerpolicy="no-referrer" src="${esc(src)}" alt="">`;
+  const art = j.banniere ? img(j.banniere) : j.image ? img(j.image, 'fond') + img(j.image, 'devant') : '';
+  return `<div class="tuile"><div class="art">${art}${j.etiquette ? `<em${j.etiquette === 'Jeu du moment' ? ' class="braise"' : ''}>${j.etiquette}</em>` : ''}</div><div class="corps"><p><b class="coupe">${esc(j.nom)}</b><span>${j.pourcent != null ? j.pourcent + ' %' : ''}</span></p>${j.pourcent != null ? `<div class="barre"><i style="width:${j.pourcent}%"></i></div>` : ''}</div></div>`;
+};
+// L'adresse d'une image posée en fond (jamais dans le HTML : pas de guillemets à échapper)
+const enFond = (element, url) => { if (element && url) element.style.backgroundImage = `url("${url.replace(/["\\\n]/g, encodeURIComponent)}")`; };
 
 function afficher(D) {
   const plusJoue = D.tous[0];
   const duMoment = D.publiques.find((j) => j.etiquette === 'Jeu du moment');
-  const champ = (t, v) => v ? `<div><small>${t}</small><b class="coupe">${v}</b></div>` : '';
-  const quetes = (titre, sousTitre, liste, seule) => liste.length ? `<div class="carte${seule ? ' pleine' : ''}"><div class="etiq">${titre}<small>${sousTitre}</small></div>${liste.map(ligneQuete).join('')}</div>` : '';
+  const champ = (t, v) => v ? `<div><small>${t}</small><b>${v}</b></div>` : '';
+  const quetes = (titre, sousTitre, liste) => liste.length ? `<h2>${titre}<small>${sousTitre}</small></h2><div class="tuiles">${liste.map(tuile).join('')}</div>` : '';
   const section = (cle, titre, sousTitre, total, cartes) => total ? `<h2>${titre}<small>${sousTitre}</small><button type="button" data-ouvre="${cle}">Voir les ${fmt(total)}</button></h2><div class="rangee" data-ouvre="${cle}">${cartes}</div>` : '';
+  const dernier = D.cent.find((j) => j.nom === D.dernier);
+  const favoris = D.favoris || [], derniers = D.derniers || [];
+  // La bannière : à chaque visite, un jeu à 100 % tiré au hasard parmi ceux qui ont une image large
+  const larges = D.cent.filter((j) => j.banniere);
+  const banniere = larges[Math.floor(Math.random() * larges.length)];
+
+  const spot = dernier ? `<div class="spot"><span class="etiq">Dernier 100 %</span><h3>${esc(dernier.nom)}</h3><p><span class="insignes">${dernier.badges.map((b) => BADGES[b]).join('')}</span><span>Terminé le ${jourMois(dernier.date)}${dernier.rarete === null ? '' : ` · ${fmt(dernier.rarete)} % des joueurs`}</span></p></div>` : '';
+  const aimes = favoris.length ? `<div class="carte"><div class="etiq">Mes jeux favoris</div><div class="favoris">${favoris.map((j) => `<div title="${esc(j.nom)}">${couverture(j, j.badges.length ? `<div class="badges">${j.badges.map((b) => BADGES[b]).join('')}</div>` : '')}<b>${esc(court(j.nom))}</b></div>`).join('')}</div></div>` : '';
 
   document.getElementById('p').innerHTML = `
-<section class="id">
-  <div class="id-tete"><b>Carte de joueur</b><span>Relevé du ${jourMois(D.majLe)}</span></div>
-  <div class="id-corps">
-    <div class="portrait"><img src="${IMG.marque}" alt=""><span class="total"><b>${D.cent.length}</b><small>à 100 %</small></span></div>
-    <div class="qui">
-      <h1>emilae_tv</h1><p class="sous">${BIO}</p>
-      <div class="champs">
-        ${champ('Joueur depuis', D.premier ? moisAn(D.premier) : '')}
-        ${champ('Terrain principal', TERRAIN)}
-        ${champ('Le plus joué', plusJoue && plusJoue.heures ? esc(court(plusJoue.nom)) + ' · ' + fmt(plusJoue.heures) + ' h' : '')}
-        ${champ('Jeu du moment', duMoment ? esc(duMoment.nom) : '')}
-      </div>
+<section class="hero">
+  ${banniere ? `<span class="credit coupe">${esc(banniere.nom)} · fini à 100 %</span>` : ''}
+  <div class="qui">
+    <div class="avatar"><img src="${IMG.marque}" alt=""><i></i></div>
+    <div class="nom">
+      <h1>emilae_tv</h1>
+      ${duMoment ? `<div><p class="statut">${duMoment.image ? `<img referrerpolicy="no-referrer" src="${esc(duMoment.image)}" alt="">` : ''}<span><em>En train de jouer à</em> ${esc(duMoment.nom)}</span></p></div>` : ''}
+      <p class="bio">${BIO}</p>
     </div>
-    <nav class="reseaux" aria-label="Me suivre"><small>Me suivre</small>${RESEAUX.map((r) => `<a href="${r.adresse}" target="_blank" rel="noopener" title="${esc(r.texte)}"><span style="color:${r.couleur}">${r.icone}</span><span class="coupe">${esc(r.texte.replace(/^(twitch\.tv\/|youtube\.com\/|x\.com\/)/, ''))}</span></a>`).join('')}</nav>
+    <div class="total"><b class="num">${D.cent.length}</b><span>jeux à 100 %</span></div>
   </div>
-  <div class="bande">EMILAE&lt;TV&lt;&lt;${D.succes}SUCCES&lt;&lt;${D.heures}HEURES&lt;&lt;${D.cent.length}JEUX&lt;A&lt;100${'&lt;'.repeat(60)}</div>
+  <div class="pied">
+    <nav class="reseaux" aria-label="Me suivre">${RESEAUX.map((r) => `<a href="${r.adresse}" target="_blank" rel="noopener" title="${esc(r.texte)}"><span style="color:${r.couleur}">${r.icone}</span><span class="coupe">${esc(r.texte.replace(/^(twitch\.tv\/|youtube\.com\/|x\.com\/)/, ''))}</span></a>`).join('')}</nav>
+    <small>Relevé du ${jourMois(D.majLe)}</small>
+  </div>
 </section>
-<div class="fiche">
-  ${quetes('Quêtes publiques', 'en stream et sur YouTube', D.publiques, !D.quetes.length)}
-  ${quetes('Quêtes en cours', 'de mon côté', D.quetes, !D.publiques.length)}
+<div class="champs">
+  ${champ('Succès débloqués', D.succes ? fmt(D.succes) : '')}
+  ${champ('Heures de jeu', D.heures ? fmt(D.heures) + ' h' : '')}
+  ${champ('Le plus joué', plusJoue && plusJoue.heures ? esc(court(plusJoue.nom)) + ' · ' + fmt(plusJoue.heures) + ' h' : '')}
+  ${champ('Joueur depuis', D.premier ? moisAn(D.premier) : '')}
+  ${champ('Terrain principal', TERRAIN)}
 </div>
+${spot || aimes ? `<div class="duo">${spot}${aimes}</div>` : ''}
+${quetes('Quêtes publiques', 'en stream et sur YouTube', D.publiques)}
+${quetes('Quêtes en cours', 'de mon côté', D.quetes)}
+${derniers.length ? `<h2>Derniers déblocages<small>toutes plateformes</small></h2><div class="fil">${derniers.map((d) => `<div class="coup"><img referrerpolicy="no-referrer" src="${esc(d.icone)}" alt=""><div><b>${esc(d.nom)}</b><small class="coupe">${esc(court(d.jeu))}</small><small>${jourMois(d.date)}</small></div></div>`).join('')}</div>` : ''}
 <h2>Trophées et succès<small>par plateforme</small></h2>
 <div class="rangs">${cartesRangs(D.rangs)}</div>
 ${section('cent', 'Vitrine des 100&nbsp;%', 'les plus rares', D.cent.length, D.cent.slice(0, 7).map((j) => carteCent(j)).join(''))}
 ${section('jeux', 'Mes jeux', 'les plus joués', D.tous.length, D.tous.slice(0, 7).map(carteJeu).join(''))}
 ${D.rares.length ? `<h2>Exploits<small>les plus rares, avec la part des joueurs qui les ont</small></h2>
 <div class="rares">${D.rares.map((r) => `<div class="rare">${r.icone ? `<img src="${esc(r.icone)}" referrerpolicy="no-referrer" alt="">` : ''}<div><b class="coupe">${esc(r.nom)}</b><small class="coupe">${esc(r.jeu)}</small></div><span class="num">${fmt(r.rarete)} %</span></div>`).join('')}</div>` : ''}`;
+
+  enFond(document.querySelector('.hero'), banniere && banniere.banniere);
+  enFond(document.querySelector('.spot'), dernier && (dernier.banniere || dernier.image));
+  const toast = document.querySelector('.toast');
+  setTimeout(() => toast.classList.add('la'), 900);
+  setTimeout(() => toast.classList.remove('la'), 6500);
 
   // ── La fenêtre « tout voir » ──
   const legende = `<div class="legende">${[['platine', 'PlayStation'], ['steamBase', 'Steam, jeu de base'], ['steamDlc', 'Steam, DLC'], ['xbox', 'Xbox']].map(([b, nom]) => `<span>${BADGES[b]}${nom}<b>${D.cent.filter((j) => j.badges.includes(b)).length}</b></span>`).join('')}</div>`;
