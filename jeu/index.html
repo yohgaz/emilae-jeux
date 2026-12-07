@@ -1,0 +1,1596 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 240'><rect x='2' y='2' width='236' height='236' rx='60' fill='%2311141D'/><rect x='2.5' y='2.5' width='235' height='235' rx='59.5' fill='none' stroke='rgba(255,255,255,.14)'/><g transform='translate(120 120) scale(1.28) translate(-121 -120)'><g stroke-linejoin='round' stroke-width='5'><path d='M76 62H166V90H108V101H76Z' fill='%23F4F2ED' stroke='%23F4F2ED'/><path d='M96 109H160V131H96Z' fill='%23F0653D' stroke='%23F0653D'/><path d='M76 139H108V150H166V178H76Z' fill='%23F4F2ED' stroke='%23F4F2ED'/></g></g></svg>">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Jeux — emilae_tv</title>
+<script>
+// ?jeu=<id> ouvre directement la fiche d'un jeu ; &embed=1 n'affiche QUE la
+// fiche (fond transparent) — utilisé par le hub « nouvel onglet » du
+// serveur stream, qui l'ouvre par-dessus sa page.
+if (/[?&]embed=1/.test(location.search)) document.documentElement.classList.add('embed');
+</script>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Semi+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#0B0D14;--c1:#14161F;--c2:#191C27;--c3:#1F2230;--cy:#F0653D;--mt:#6FDA9A;--go:#E8B84D;--tx:#F4F2ED;--mu:#A6A29B;--br:rgba(255,255,255,.16);
+  --glass-fill:rgba(255,255,255,.06);
+  --glass-fill-strong:rgba(255,255,255,.10);
+  --glass-border:rgba(255,255,255,.14);
+  --glass-highlight:rgba(255,255,255,.3);
+  --blur:24px;
+  --radius-lg:26px;--radius-md:16px;--radius-sm:10px}
+body{font-family:'Nunito',sans-serif;background:var(--bg);color:var(--tx);min-height:100vh;padding:0;position:relative;overflow-x:hidden}
+
+html.embed,html.embed body{background:transparent!important}
+html.embed body>*:not(.s-modal):not(script){display:none!important}
+/* Intégré au hub : pas de voile (le hub floute lui-même sa page), boîte
+   au même fond sombre que sur le site quelle que soit la page hôte */
+html.embed .s-modal{background:transparent;-webkit-backdrop-filter:none;backdrop-filter:none}
+html.embed .s-modal-box{box-shadow:inset 0 1px 0 var(--glass-highlight),0 30px 80px rgba(0,0,0,.45),0 0 0 1px rgba(255,255,255,.08)}
+html.embed .s-modal-box{background:linear-gradient(rgba(255,255,255,.07),rgba(255,255,255,.07)),#0E1119}
+
+/* ── Fond ambiant ── */
+body::before,body::after{content:'';position:fixed;border-radius:50%;filter:blur(120px);z-index:0;pointer-events:none}
+body::before{width:520px;height:520px;background:rgba(240,101,61,.10);top:-200px;left:-160px;animation:glass-drift1 34s ease-in-out infinite}
+body::after{width:460px;height:460px;background:rgba(91,75,138,.16);bottom:-220px;right:-180px;animation:glass-drift2 30s ease-in-out infinite}
+@keyframes glass-drift1{0%,100%{transform:translate(0,0)}50%{transform:translate(40px,50px)}}
+@keyframes glass-drift2{0%,100%{transform:translate(0,0)}50%{transform:translate(-30px,-40px)}}
+@media (prefers-reduced-motion:reduce){body::before,body::after{animation:none}}
+
+.page{position:relative;z-index:1;width:90%;max-width:1900px;margin:0 auto;padding:32px 0 60px}
+
+/* ── Navigation Jeux / Planning — commune aux deux pages publiques, même
+   style de pastille segmentée que le panneau admin (.bib-segmented /
+   .bib-seg-btn dans tasks-editor.html) plutôt que 2 pilules séparées. ── */
+.site-nav{display:inline-flex;background:var(--glass-fill);border:1px solid var(--glass-border);border-radius:10px;padding:3px;gap:3px;margin-bottom:18px}
+.site-tab{border:none;background:transparent;color:var(--mu);text-decoration:none;font-size:13px;font-weight:800;padding:8px 18px;border-radius:7px;transition:all .15s}
+.site-tab:hover{color:var(--tx)}
+.site-tab.on{background:var(--cy);color:#0B0D14}
+
+.site-header{display:flex;align-items:center;justify-content:space-between;gap:22px;flex-wrap:wrap;margin-bottom:26px}
+.site-title{font-size:19px;font-weight:900;display:flex;flex-direction:column;gap:6px}
+.site-title-row{display:flex;align-items:center;gap:10px;line-height:1.35}
+.site-title span.chan{font-size:13.5px;font-weight:800;color:var(--mu);background:var(--glass-fill-strong);padding:5px 12px;border-radius:999px;border:1px solid var(--glass-border)}
+.site-updated{font-size:11.5px;color:var(--mu)}
+
+
+.jeux-toolbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:24px}
+#jeux-search{flex:0 1 280px;background:var(--c2);border:1px solid var(--glass-border);border-radius:10px;padding:11px 14px;color:var(--tx);font-family:inherit;font-size:13.5px;outline:none}
+#jeux-search:focus{border-color:var(--cy)}
+#jeux-search::placeholder{color:var(--mu)}
+
+.jeux-section{margin-bottom:28px}
+.jeux-section:last-child{margin-bottom:0}
+.jeux-section-head{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.jeux-section-title{font-weight:900;font-size:13.5px;color:var(--tx)}
+.jeux-section-badge{font-family:monospace;font-size:11.5px;font-weight:900;color:var(--mu);background:rgba(255,255,255,.05);padding:2px 8px;border-radius:20px}
+.jeux-section-sub{font-size:11.5px;color:var(--mu);margin:-6px 0 12px;line-height:1.5}
+.jeux-empty{color:var(--mu);font-size:12px;padding:22px 16px;text-align:center;border:1.5px dashed var(--glass-border);border-radius:var(--radius-md)}
+
+.jeux-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px}
+.jeu-card{position:relative;cursor:pointer;border-radius:var(--radius-sm);overflow:hidden;background:var(--glass-fill);border:1px solid var(--glass-border);transition:transform .15s,border-color .15s;aspect-ratio:2/3}
+.jeu-card:hover{transform:translateY(-3px);border-color:var(--cy)}
+.jeu-card-cover{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:54px;opacity:.85;overflow:hidden}
+.jeu-card-cover img{width:100%;height:100%;object-fit:cover}
+.jeu-card-overlay{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(180deg,rgba(8,9,14,0) 0%,rgba(8,9,14,.55) 40%,rgba(8,9,14,.88) 100%);-webkit-backdrop-filter:blur(14px) saturate(160%);backdrop-filter:blur(14px) saturate(160%);padding:22px 13px 12px}
+.jeu-card-label{font-size:13.5px;font-weight:800;line-height:1.35;color:var(--tx);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-shadow:0 1px 4px rgba(0,0,0,.5)}
+.jeu-card-ministars{display:flex;gap:2px;margin:3px 0 1px;filter:drop-shadow(0 1px 3px rgba(0,0,0,.6))}
+.jeu-card-badge-row{display:flex;align-items:center;gap:8px}
+.jeu-card-badges-col{display:flex;flex-direction:row;align-items:center;gap:4px;flex-shrink:0}
+/* Tailles fixes : en « 100 % de la hauteur », les badges dessinés (SVG) tombaient à 0 de large, donc invisibles. */
+.jeu-card-badges-col>*{height:40px;width:40px;flex:none;display:block;filter:drop-shadow(0 2px 5px rgba(0,0,0,.6));object-fit:contain}
+.jeu-card-badges-col>.badge-platine{width:32px}
+.jeu-card-badges-col>svg.steam-badge{width:27px}
+.jeu-card-text-col{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center}
+.jeu-card-note{font-size:11.5px;color:var(--mu);padding-top:2px;white-space:pre-line;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+
+.plat-badges{position:absolute;top:9px;right:9px;display:flex;flex-direction:column;gap:5px;align-items:flex-end}
+.plat-chip{display:flex;align-items:center;justify-content:center;width:27px;height:27px;padding:0;border-radius:8px;background:rgba(6,7,12,.72)!important;backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.22)!important;box-shadow:0 3px 10px rgba(0,0,0,.55)}
+.plat-chip svg{display:block;width:15px;height:15px;filter:drop-shadow(0 1px 1px rgba(0,0,0,.4))}
+.plat-chip img{display:block;width:15px;height:15px;object-fit:contain;filter:drop-shadow(0 1px 1px rgba(0,0,0,.4))}
+
+.jeu-progress-wrap{display:flex;flex-direction:column;gap:5px;margin-top:6px}
+.jeu-progress-row{display:flex;align-items:center;gap:7px}
+.jeu-progress-plat-icon{width:16px;height:16px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:12px}
+.jeu-progress-plat-icon svg,.jeu-progress-plat-icon img{width:100%;height:100%;display:block;object-fit:contain}
+.jeu-progress-bar{flex:1;height:6px;border-radius:4px;background:rgba(255,255,255,.08);overflow:hidden}
+.jeu-progress-fill{height:100%;border-radius:4px;transition:width .3s}
+.jeu-progress-pct{font-family:monospace;font-size:11.5px;color:var(--mu);min-width:32px;text-align:right}
+
+/* ── Popup détail ── */
+.s-modal{position:fixed;inset:0;background:rgba(4,5,10,.7);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;z-index:100;padding:20px}
+.s-modal.open{display:flex}
+.s-modal-box{background:var(--glass-fill-strong);border:1px solid var(--glass-border);border-radius:var(--radius-lg);box-shadow:inset 0 1px 0 var(--glass-highlight),0 24px 60px rgba(0,0,0,.55);max-height:88vh;overflow-y:auto;padding:22px}
+
+.jeu-detail-box{width:84vw;max-width:1440px;min-width:320px;max-height:84vh;padding:0;display:flex;flex-direction:column;position:relative;overflow:hidden}
+.jeu-detail-close{position:absolute;top:14px;right:14px;z-index:3;width:34px;height:34px;border-radius:50%;background:rgba(4,6,15,.55);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);border:1px solid var(--glass-border);color:var(--tx);font-size:13.5px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .15s}
+.jeu-detail-close:hover{background:rgba(4,6,15,.85)}
+.jeu-detail-banner{position:relative;height:260px;flex-shrink:0;background-size:cover;background-position:center 30%;background-color:var(--c2);-webkit-mask-image:linear-gradient(180deg,black 55%,transparent 100%);mask-image:linear-gradient(180deg,black 55%,transparent 100%)}
+.jeu-detail-cover-wrap{position:absolute;left:28px;bottom:-46px;z-index:2}
+.jeu-detail-cover{width:128px;height:192px;border-radius:12px;overflow:hidden;border:3px solid var(--bg);box-shadow:0 16px 34px rgba(0,0,0,.55);background:var(--glass-fill-strong);display:flex;align-items:center;justify-content:center;font-size:46px}
+.jeu-detail-cover img{width:100%;height:100%;object-fit:cover;display:block}
+.jeu-detail-logo-wrap{position:absolute;left:174px;right:60px;bottom:16px;z-index:2;display:flex;align-items:flex-end}
+.jeu-detail-logo-wrap img{max-height:76px;max-width:100%;object-fit:contain;object-position:left bottom;filter:drop-shadow(0 4px 16px rgba(0,0,0,.65))}
+.jeu-detail-title-fallback{font-family:'Nunito',sans-serif;font-weight:900;font-size:26px;color:var(--tx);text-shadow:0 3px 14px rgba(0,0,0,.75);line-height:1.15}
+.jeu-detail-info{padding:58px 28px 18px;flex-shrink:0}
+.jeu-detail-info-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.jeu-detail-status-badge{font-family:'Nunito',sans-serif;font-size:11.5px;font-weight:900;padding:5px 13px;border-radius:999px;background:var(--glass-fill-strong);border:1px solid var(--glass-border);color:var(--tx)}
+.jeu-detail-stats-row{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;padding-top:12px;margin-top:14px;border-top:1px solid var(--glass-border)}
+.jeu-detail-stats{display:flex;gap:26px}
+.jeu-detail-stat{display:flex;flex-direction:column;position:relative;padding-right:24px}
+.jeu-detail-stat strong{font-family:'Nunito',sans-serif;font-size:19px;font-weight:900}
+.jeu-detail-stat span{font-size:11.5px;color:var(--mu);margin-top:3px;text-transform:uppercase;letter-spacing:.04em}
+.jeu-detail-stat-badge{position:absolute;top:-3px;right:0}
+.jeu-detail-stat-badge img,.jeu-detail-stat-badge svg{width:22px;height:22px;display:block;object-fit:contain;filter:drop-shadow(0 1px 3px rgba(0,0,0,.6))}
+.jeu-detail-stat-badge img.badge-platine{width:24px;height:30px;margin-top:-4px}
+.jeu-detail-stat-badge img.badge-mythique{width:24px;height:24px;margin-top:-2px}
+.jeu-detail-stat-badge svg.steam-badge{width:20px;height:30px;top:-6px}
+.jeu-detail-pitch{font-size:12px;color:var(--tx);line-height:1.6;opacity:.85;margin-top:14px}
+.gfr-resume{font-size:15px;line-height:1.65;color:var(--tx);margin-top:14px}
+.gfr-faits{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:14px}
+.gfr-fait{display:flex;flex-direction:column;gap:2px;min-width:0}
+.gfr-fait-l{font-size:11.5px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:var(--mu)}
+.gfr-fait-v{font-size:14.5px;color:var(--tx);font-weight:600;max-width:460px}
+.gfr-pied{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:14px}
+.gfr-lien{font-size:12.5px;padding:4px 12px;border-radius:999px;border:1px solid var(--glass-border);background:rgba(255,255,255,.04);text-decoration:none;color:inherit}
+.jeu-detail-studios{display:flex;align-items:center;gap:10px;margin-left:auto;flex-wrap:wrap}
+.jeu-detail-studio-chip{background:rgba(255,255,255,.94);border-radius:8px;padding:6px 12px;display:flex;align-items:center;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+.jeu-detail-studio-chip img{height:30px;max-width:130px;object-fit:contain;display:block}
+.jeu-detail-studio-name{font-size:12px;font-weight:700;color:var(--tx);background:var(--glass-fill-strong);padding:6px 12px;border-radius:8px}
+.jeu-detail-feed{flex:1;min-height:0;overflow-y:auto;border-top:1px solid var(--glass-border);padding:18px 28px 26px}
+
+.jeu-card-arrete-ribbon{position:absolute;top:21px;left:-23px;z-index:4;width:106px;transform:rotate(-45deg);text-align:center;background:linear-gradient(135deg,#8a1f1f,#5c1414);color:#fff;font-size:11.5px;font-weight:900;letter-spacing:1px;padding:3px 0;box-shadow:0 3px 8px rgba(0,0,0,.5);text-transform:uppercase}
+.jeu-card-occasion-ribbon{position:absolute;top:33px;left:-29px;z-index:4;width:143px;transform:rotate(-45deg);text-align:center;white-space:nowrap;background:linear-gradient(135deg,#6d5be0,#43349e);color:#fff;font-size:11.5px;font-weight:900;letter-spacing:.5px;padding:3px 0;box-shadow:0 3px 8px rgba(0,0,0,.5);text-transform:uppercase}
+.jeu-card-jeudumoment-ribbon{position:absolute;top:37px;left:-30px;z-index:4;width:153px;transform:rotate(-45deg);text-align:center;white-space:nowrap;background:linear-gradient(135deg,#0d9488,#0f5952);color:#fff;font-size:11.5px;font-weight:900;letter-spacing:.2px;padding:3px 0;box-shadow:0 3px 8px rgba(0,0,0,.5);text-transform:uppercase}
+.jeu-card-fridayfantasy-ribbon{position:absolute;top:37px;left:-30px;z-index:4;width:154px;transform:rotate(-45deg);text-align:center;white-space:nowrap;background:linear-gradient(135deg,#db2777,#831843);color:#fff;font-size:11.5px;font-weight:900;letter-spacing:.2px;padding:3px 0;box-shadow:0 3px 8px rgba(0,0,0,.5);text-transform:uppercase}
+.jeu-card-arrete{border:1px solid rgba(140,40,40,.5)!important}
+.jeu-card-exclu-youtube-ribbon{position:absolute;top:38px;left:-30px;z-index:4;width:156px;transform:rotate(-45deg);text-align:center;white-space:nowrap;background:linear-gradient(135deg,#ff0000,#a30000);color:#fff;font-size:11.5px;font-weight:900;letter-spacing:.3px;padding:3px 0;box-shadow:0 3px 8px rgba(0,0,0,.5);text-transform:uppercase}
+.jeu-card-enpause-ribbon{position:absolute;top:33px;left:-29px;z-index:4;width:143px;transform:rotate(-45deg);text-align:center;white-space:nowrap;background:linear-gradient(135deg,#d97706,#92400e);color:#fff;font-size:11.5px;font-weight:900;letter-spacing:.5px;padding:3px 0;box-shadow:0 3px 8px rgba(0,0,0,.5);text-transform:uppercase}
+.jeu-card-twitchvod-ribbon{position:absolute;top:34px;left:-29px;z-index:4;width:145px;transform:rotate(-45deg);text-align:center;white-space:nowrap;background:linear-gradient(to top right,#9146FF,#ff0000);color:#fff;font-size:11.5px;font-weight:900;letter-spacing:.3px;padding:3px 0;box-shadow:0 3px 8px rgba(0,0,0,.5);text-transform:uppercase}
+
+/* ── Note (étoiles + points +/-) — affichage seul ici (site statique, sans
+   backend pour enregistrer une modification) ; le clic déplie/replie
+   uniquement, avec la même transition douce que le panneau local. */
+.game-rating-widget{margin:0 28px 18px;border-radius:var(--radius-md);background:linear-gradient(135deg,var(--glass-fill-strong),var(--glass-fill));border:1px solid var(--glass-border);-webkit-backdrop-filter:blur(var(--blur)) saturate(160%);backdrop-filter:blur(var(--blur)) saturate(160%);box-shadow:inset 0 1px 0 var(--glass-highlight),0 8px 24px rgba(0,0,0,.25);overflow:hidden}
+.game-rating-header{display:flex;align-items:center;justify-content:center;gap:10px;padding:14px 18px;cursor:pointer;user-select:none}
+.game-rating-stars{display:flex;gap:5px}
+.game-rating-star{display:inline-flex;filter:drop-shadow(0 0 6px rgba(240,101,61,.35))}
+.game-rating-chevron{font-size:12px;color:var(--mu);transition:transform .3s ease;margin-left:2px}
+.game-rating-widget.expanded .game-rating-chevron{transform:rotate(180deg)}
+.game-rating-body{max-height:0;opacity:0;overflow:hidden;transition:max-height .38s cubic-bezier(.4,0,.2,1),opacity .28s ease}
+.game-rating-widget.expanded .game-rating-body{max-height:640px;opacity:1}
+.game-rating-columns{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 16px 16px}
+.game-rating-col{border-radius:var(--radius-sm);padding:12px}
+.game-rating-col-pros{background:rgba(111,218,154,.09);border:1px solid rgba(111,218,154,.32)}
+.game-rating-col-cons{background:rgba(255,107,107,.09);border:1px solid rgba(255,107,107,.32)}
+.game-rating-col-title{font-size:11.5px;font-weight:900;letter-spacing:1.2px;margin-bottom:9px;text-transform:uppercase}
+.game-rating-col-pros .game-rating-col-title{color:var(--mt)}
+.game-rating-col-cons .game-rating-col-title{color:#FF6B6B}
+.game-rating-item{font-size:12px;color:var(--tx);margin-bottom:7px;line-height:1.4}
+.game-rating-empty-hint{font-size:11.5px;color:var(--mu);font-style:italic}
+.game-rating-comment-wrap{padding:0 16px 16px}
+.game-rating-comment-title{font-size:11.5px;font-weight:900;letter-spacing:1.2px;margin-bottom:8px;text-transform:uppercase;color:var(--mu)}
+.game-rating-comment-text{font-size:12px;color:var(--tx);line-height:1.5;white-space:pre-wrap;background:rgba(0,0,0,.22);border:1px solid var(--glass-border);border-radius:var(--radius-sm);padding:10px 12px}
+.jeu-detail-empty{color:var(--mu);font-size:13.5px;padding:30px;text-align:center}
+.jeu-detail-section{margin-bottom:18px}
+.jeu-detail-section:last-child{margin-bottom:0}
+.jeu-detail-section-head{font-weight:900;font-size:13.5px;color:var(--cy);margin-bottom:10px}
+.jeu-detail-ach-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:10px;align-items:start}
+
+/* ── Explorateur de succès par catégorie/liste (FFXIV) ── */
+.ach-explorer{display:flex;flex-direction:column;gap:16px}
+.ach-explorer-recent-title{font-size:13.5px;font-weight:800;color:var(--mu);text-transform:uppercase;letter-spacing:.05em;margin-bottom:8px}
+.ach-explorer-recent-row{display:flex;gap:12px;overflow:hidden;justify-content:center}
+.ach-explorer-recent-item{flex:0 0 auto;width:260px;display:flex;gap:12px;align-items:center;background:rgba(255,255,255,.03);border:1px solid var(--glass-border);border-radius:14px;padding:12px 14px;cursor:pointer;transition:border-color .15s,background .15s}
+.ach-explorer-recent-item:hover{background:rgba(255,255,255,.06);border-color:var(--go)}
+.ach-explorer-recent-icon{font-size:38px;flex-shrink:0}
+.ach-explorer-recent-icon-img{width:56px;height:56px;border-radius:12px;object-fit:cover;flex-shrink:0;border:1px solid var(--glass-border);background:rgba(255,255,255,.04)}
+.ach-explorer-recent-name{font-size:13.5px;font-weight:800;color:var(--tx);line-height:1.3}
+.ach-explorer-recent-date{font-size:11.5px;color:var(--mu);margin-top:3px}
+.ach-explorer-columns{display:grid;gap:12px;height:540px}
+.ach-explorer-col{background:rgba(255,255,255,.025);border:1px solid var(--glass-border);border-radius:var(--radius-md);overflow-y:auto;min-height:0;padding:6px}
+.ach-explorer-col,.jeu-detail-feed{scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.18) transparent}
+.ach-explorer-col::-webkit-scrollbar,.jeu-detail-feed::-webkit-scrollbar{width:8px}
+.ach-explorer-col::-webkit-scrollbar-track,.jeu-detail-feed::-webkit-scrollbar-track{background:transparent}
+.ach-explorer-col::-webkit-scrollbar-thumb,.jeu-detail-feed::-webkit-scrollbar-thumb{background:rgba(255,255,255,.18);border-radius:999px;border:2px solid transparent;background-clip:padding-box}
+.ach-explorer-col::-webkit-scrollbar-thumb:hover,.jeu-detail-feed::-webkit-scrollbar-thumb:hover{background:rgba(255,255,255,.32);background-clip:padding-box}
+.ach-explorer-col-item{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:9px;cursor:pointer;transition:background .12s;margin-bottom:2px}
+.ach-explorer-col-item:hover{background:rgba(255,255,255,.05)}
+.ach-explorer-col-item.active{background:rgba(232,184,77,.16);border:1px solid rgba(232,184,77,.45)}
+.ach-explorer-col-item-icon{font-size:18px;flex-shrink:0}
+.ach-explorer-col-item-name{font-size:13.5px;font-weight:700;color:var(--tx);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ach-explorer-col-item-bar{height:4px;border-radius:999px;background:rgba(255,255,255,.12);overflow:hidden;margin-top:5px}
+.ach-explorer-col-item-bar-fill{height:100%;border-radius:999px;background:linear-gradient(90deg,var(--go),var(--mt))}
+.ach-explorer-col-item-count{font-size:11.5px;color:var(--mu);font-family:monospace;flex-shrink:0}
+.ach-explorer-col-list{padding:4px}
+.ach-explorer-ach-row{display:flex;gap:12px;align-items:flex-start;padding:11px 10px;border-bottom:1px solid rgba(255,255,255,.05)}
+.ach-explorer-ach-row:last-child{border-bottom:none}
+.ach-explorer-ach-row.locked{opacity:.55}
+.ach-explorer-ach-badge{width:36px;height:36px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0;margin-top:1px}
+.ach-explorer-ach-badge.earned{background:rgba(111,218,154,.18);color:var(--mt);border:1px solid rgba(111,218,154,.4)}
+.ach-explorer-ach-badge.locked{background:rgba(255,255,255,.05);color:var(--mu);border:1px solid var(--glass-border)}
+.ach-explorer-ach-icon-wrap{position:relative;width:36px;height:36px;flex-shrink:0;margin-top:1px}
+.ach-explorer-ach-icon{width:100%;height:100%;border-radius:9px;object-fit:cover;border:1px solid var(--glass-border);display:block;background:rgba(255,255,255,.04)}
+.ach-explorer-ach-icon-badge{position:absolute;bottom:-4px;right:-4px;width:17px;height:17px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11.5px;border:2px solid #14161F}
+.ach-explorer-ach-icon-badge.earned{background:var(--mt);color:#0B2410}
+.ach-explorer-ach-icon-badge.locked{background:#4a4d57;color:#ddd}
+.ach-explorer-ach-name{font-size:13.5px;font-weight:800;color:var(--tx)}
+.ach-explorer-ach-points{font-size:11.5px;font-weight:800;color:var(--go);font-family:monospace;margin-left:6px}
+.ach-explorer-ach-desc{font-size:12px;color:var(--mu);margin-top:3px;line-height:1.4}
+.ach-explorer-ach-date{font-size:11.5px;color:var(--mt);margin-top:3px}
+@media (max-width:900px){.ach-explorer-columns{grid-template-columns:1fr !important;height:auto}.ach-explorer-col{max-height:260px}}
+
+/* ── Grille de cartes cliquables pour les trophées PSN par extension ── */
+.psn-group-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px}
+.psn-group-card{position:relative;border-radius:var(--radius-md);overflow:hidden;cursor:pointer;border:1px solid var(--glass-border);aspect-ratio:1/1;background:var(--c2);transition:transform .15s,border-color .15s}
+.psn-group-card:hover{transform:translateY(-3px);border-color:var(--go)}
+.psn-group-card-cover{position:absolute;inset:0}
+.psn-group-card-cover img{width:100%;height:100%;object-fit:cover}
+.psn-group-card-overlay{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(180deg,transparent,rgba(8,9,14,.92) 60%);padding:40px 14px 12px}
+.psn-group-card-name{font-family:'Nunito',sans-serif;font-weight:800;font-size:13.5px;color:#fff;line-height:1.3}
+.psn-group-card-progress{font-size:12px;color:var(--go);font-weight:800;margin-top:4px;font-family:monospace}
+.psn-group-card-bar{margin-top:6px;height:5px;border-radius:999px;background:rgba(255,255,255,.14);overflow:hidden}
+.psn-group-card-bar-fill{height:100%;border-radius:999px;background:linear-gradient(90deg,var(--go),var(--mt));transition:width .3s ease}
+.psn-group-modal-header{display:flex;align-items:center;gap:20px;padding:26px 28px;background:rgba(255,255,255,.03)}
+.psn-group-modal-cover{width:84px;height:84px;border-radius:16px;background:var(--c2);flex-shrink:0;display:flex;align-items:center;justify-content:center;overflow:hidden;font-size:28px}
+.psn-group-modal-cover img{width:100%;height:100%;object-fit:cover}
+.psn-group-modal-title{font-family:'Nunito',sans-serif;font-weight:900;font-size:20px;color:var(--tx)}
+.psn-group-modal-sub{font-size:13.5px;color:var(--mu);margin-top:4px}
+.psn-group-modal-body{padding:12px 28px 28px;max-height:58vh;overflow-y:auto}
+
+/* ── Ensembles de succès Steam : une carte par ensemble (jeu de base bleu, DLC violet), les DLC non possédés restent consultables ── */
+.psn-group-grid.steam-sets { grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 14px; }
+.steam-sets .psn-group-card { aspect-ratio: 460 / 215; }
+.steam-set-badge { position: absolute; top: 6px; right: 8px; z-index: 1; width: 24px; height: 36px; filter: drop-shadow(0 1px 4px rgba(0,0,0,.7)); }
+.steam-set-badge svg { width: 100%; height: 100%; display: block; }
+.steam-set.kind-base .psn-group-card-progress { color: #6CB4FF; }
+.steam-set.kind-dlc .psn-group-card-progress { color: #C4A8FF; }
+.steam-set.kind-set .psn-group-card-progress { color: #5EEAD4; }
+.steam-set.kind-base .psn-group-card-bar-fill { background: linear-gradient(90deg, #3B82F6, #6CB4FF); }
+.steam-set.kind-dlc .psn-group-card-bar-fill { background: linear-gradient(90deg, #8B5CF6, #C4A8FF); }
+.steam-set.kind-set .psn-group-card-bar-fill { background: linear-gradient(90deg, #14B8A6, #5EEAD4); }
+.steam-set.done { border-color: rgba(111,218,154,.75); }
+.steam-set.locked { border-style: dashed; }
+.steam-set.locked .psn-group-card-cover { filter: grayscale(1) brightness(.5); }
+.steam-set-locked { margin-top: 4px; font-size: 12px; font-weight: 800; color: var(--mu); }
+.steam-sets-summary { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 14px; margin: 2px 0 12px; font-size: 14px; color: var(--tx); }
+.steam-sets-summary strong { font-family: monospace; font-size: 15px; }
+.steam-sets-legend { display: inline-flex; align-items: center; flex-wrap: wrap; gap: 4px 4px; color: var(--mu); font-size: 12.5px; }
+.steam-sets-legend i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin: 0 4px 0 12px; }
+.steam-sets-legend .k-base { background: #3B82F6; } .steam-sets-legend .k-dlc { background: #8B5CF6; } .steam-sets-legend .k-set { background: #14B8A6; } .steam-sets-legend .k-locked { background: transparent; border: 1.5px dashed var(--mu); }
+.jeu-detail-ach{display:flex;align-items:center;gap:14px;padding:13px 14px;border-radius:12px;background:var(--glass-fill);border:1px solid var(--glass-border);transition:opacity .15s}
+.jeu-detail-ach.locked{opacity:.45}
+.jeu-detail-ach.earned{background:rgba(111,218,154,.07);border-color:rgba(111,218,154,.35)}
+.jeu-detail-ach-icon-wrap{position:relative;flex-shrink:0}
+.jeu-detail-ach img{width:64px;height:64px;border-radius:10px;display:block;object-fit:cover;background:rgba(255,255,255,.05)}
+.jeu-detail-ach-badge{position:absolute;bottom:-4px;right:-4px;width:19px;height:19px;border-radius:50%;display:flex;align-items:center;justify-content:center;border:2px solid var(--bg)}
+.jeu-detail-ach-badge.earned{background:var(--mt);color:#0F2318}
+.jeu-detail-ach-badge.locked{background:rgba(0,0,0,.55);color:var(--mu)}
+.jeu-detail-ach-badge svg{width:10px;height:10px}
+.jeu-detail-ach-text{flex:1;min-width:0}
+.jeu-detail-ach-name{font-weight:800;font-size:13.5px;color:var(--tx)}
+.jeu-detail-ach-points{flex-shrink:0;font-family:monospace;font-weight:900;font-size:12px;color:#107C10;background:rgba(16,124,16,.14);border:1px solid rgba(16,124,16,.35);border-radius:999px;padding:3px 10px;white-space:nowrap}
+.jeu-detail-ach-desc{font-size:12px;color:var(--mu);margin-top:3px;line-height:1.4}
+.jeu-detail-ach-noicon{width:42px;height:42px;border-radius:7px;background:rgba(255,255,255,.05);display:flex;align-items:center;justify-content:center;font-size:18px;opacity:.45}
+
+/* ── FFXIV : deux onglets dans la popup détail, uniquement pour ce jeu. ── */
+/* Filtre Tous / Manquants de l'explorateur de succès (ESO) — même pastille segmentée que l'éditeur local (.bib-segmented / .bib-seg-btn). */
+.bib-segmented{display:inline-flex;background:var(--glass-fill);border:1px solid var(--glass-border);border-radius:10px;padding:3px;gap:3px}
+.bib-seg-btn{border:none;background:transparent;color:var(--mu);font-family:'Nunito',sans-serif;font-size:12px;font-weight:800;padding:7px 16px;border-radius:7px;cursor:pointer}
+.bib-seg-btn.on{background:var(--cy);color:#0B0D14}
+.ach-explorer-toolbar{display:flex;align-items:center;gap:12px}
+.ach-explorer.only-missing .ach-explorer-recent{display:none}
+.jeu-detail-tabs{display:flex;gap:2px;padding:3px;background:var(--glass-fill);border-radius:999px;margin:0 auto 14px;width:fit-content}
+.jeu-detail-tab-btn{border:none;background:none;color:var(--mu);padding:8px 18px;border-radius:999px;font-family:'Nunito',sans-serif;font-weight:800;font-size:12px;cursor:pointer;transition:background .15s ease,color .15s ease}
+.jeu-detail-tab-btn:hover{color:var(--tx)}
+.jeu-detail-tab-btn.active{background:var(--cy);color:#2B1207}
+.jeu-detail-tab-pane{display:none}
+.jeu-detail-tab-pane.active{display:block}
+
+.ffxiv-banner{position:relative;display:flex;align-items:center;gap:30px;min-height:260px;padding:26px 30px;background:radial-gradient(ellipse at 88% 25%,rgba(240,101,61,.16) 0%,transparent 55%),radial-gradient(ellipse at 12% 92%,rgba(232,184,77,.12) 0%,transparent 50%),linear-gradient(120deg,var(--c3) 0%,var(--c1) 55%,var(--bg) 100%);overflow:hidden}
+.ffxiv-banner-info{flex:1;min-width:0;z-index:1}
+.ffxiv-banner-name{font-size:30px;font-weight:900;color:var(--tx);text-shadow:0 2px 10px rgba(0,0,0,.55)}
+.ffxiv-banner-title{font-size:16px;color:var(--go);font-style:italic;margin-top:3px}
+.ffxiv-banner-meta{display:flex;gap:16px;flex-wrap:wrap;font-size:13.5px;color:rgba(255,255,255,.82);margin-top:10px}
+.ffxiv-banner-jobs{margin-top:20px;display:flex;flex-direction:column;gap:8px}
+.ffxiv-banner-jobs-row{display:flex;gap:6px;flex-wrap:wrap}
+.ffxiv-mini-job{display:flex;flex-direction:column;align-items:center;width:36px;flex-shrink:0}
+.ffxiv-mini-job img{width:28px;height:28px;border-radius:6px;display:block}
+.ffxiv-mini-job-fallback{font-size:11.5px;font-weight:900;color:var(--go);line-height:28px}
+.ffxiv-mini-job span:last-child{font-size:12px;font-weight:800;color:var(--go);margin-top:2px}
+.ffxiv-banner-portrait{position:relative;flex-shrink:0;height:100%;width:220px;display:flex;align-items:flex-end;justify-content:center;z-index:1}
+.ffxiv-banner-portrait img{max-height:280px;max-width:100%;object-fit:contain;filter:drop-shadow(0 8px 20px rgba(0,0,0,.5))}
+.ffxiv-banner-active{position:absolute;bottom:6px;right:-6px;text-align:right}
+.ffxiv-banner-active-lvl{font-size:23px;font-weight:900;color:var(--tx);text-shadow:0 2px 6px rgba(0,0,0,.6)}
+.ffxiv-banner-active-icon{width:32px;height:32px;border-radius:8px;margin-top:3px}
+
+.ffxiv-triggers-row{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap}
+.ffxiv-trigger-btn{display:flex;align-items:center;gap:6px;padding:8px 15px;border-radius:999px;background:var(--glass-fill);border:1px solid var(--glass-border);color:var(--tx);font-family:'Nunito',sans-serif;font-size:12px;font-weight:800;cursor:pointer;transition:all .15s}
+.ffxiv-trigger-btn:hover{background:rgba(232,184,77,.1)}
+.ffxiv-trigger-btn.active{border-color:var(--go);background:rgba(232,184,77,.15);color:var(--go)}
+.ffxiv-panel{margin-bottom:16px}
+
+.ffxiv-hf-search{width:100%;background:var(--c2);border:1px solid var(--glass-border);border-radius:8px;padding:8px 12px;color:var(--tx);font-family:'Nunito',sans-serif;font-size:12px;margin-bottom:10px;outline:none}
+.ffxiv-hf-search:focus{border-color:var(--go)}
+.ffxiv-hf-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px}
+.ffxiv-hf-row{display:flex;align-items:center;gap:13px;padding:11px 14px;border-radius:12px;background:var(--glass-fill);border:1px solid var(--glass-border);transition:background .15s,border-color .15s}
+.ffxiv-hf-row:hover{background:rgba(232,184,77,.07);border-color:rgba(232,184,77,.3)}
+.ffxiv-hf-icon{width:44px;height:44px;border-radius:10px;background:rgba(232,184,77,.12);color:var(--go);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:18px;object-fit:cover}
+.ffxiv-hf-text{flex:1;min-width:0}
+.ffxiv-hf-name{font-size:13.5px;font-weight:800;color:var(--tx);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ffxiv-hf-date{font-size:11.5px;color:var(--mu);font-family:monospace;margin-top:3px}
+
+.ffxiv-collect-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.ffxiv-collect-item{display:flex;align-items:center;gap:8px;padding:6px 10px;border-radius:8px;background:var(--glass-fill);border:1px solid var(--glass-border)}
+.ffxiv-collect-item img{width:32px;height:32px;border-radius:6px;object-fit:cover;flex-shrink:0;background:rgba(255,255,255,.05)}
+.ffxiv-collect-item span{font-size:11.5px;font-weight:700;color:var(--tx);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+@media (max-width:900px){
+  .jeu-detail-box{width:94vw;min-width:0}
+  .jeu-detail-logo-wrap{left:150px;right:20px}
+  /* Cible tactile de fermeture de la fiche détail — sous 900px c'est du
+     tactile (tablette ou téléphone) la quasi totalité du temps ; 44px est
+     la taille mini recommandée (WCAG/Apple/Google) pour un bouton à toucher
+     au doigt, très en dessous des 34px de la version souris. */
+  .jeu-detail-close{width:44px;height:44px;font-size:15px}
+}
+
+/* ── Mobile (téléphone) ── */
+@media (max-width:640px){
+  .page{width:92%;padding:20px 0 40px}
+
+  .site-header{flex-direction:column;align-items:stretch;gap:16px}
+  .site-title-row{font-size:16px}
+
+  .jeux-toolbar{margin-bottom:18px}
+  #jeux-search{flex:1 1 auto}
+
+  .jeux-grid{grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:10px}
+  .jeu-card-label{font-size:11.5px}
+  .jeu-card-overlay{padding:16px 10px 10px}
+
+  .jeu-detail-box{width:96vw;max-height:90vh}
+  .jeu-detail-close{top:10px;right:10px}
+  .jeu-detail-banner{height:170px}
+  .jeu-detail-cover-wrap{left:14px;bottom:-28px}
+  .jeu-detail-cover{width:82px;height:123px;border-width:2px}
+  .jeu-detail-logo-wrap{left:106px;right:14px;bottom:8px}
+  .jeu-detail-info{padding:36px 16px 14px}
+  .jeu-detail-feed{padding:14px 16px 20px}
+  .jeu-detail-stats-row{gap:10px}
+  .jeu-detail-studios{margin-left:0}
+
+  .ffxiv-hf-grid{grid-template-columns:1fr}
+  .ffxiv-collect-grid{grid-template-columns:repeat(auto-fill,minmax(120px,1fr))}
+
+  .ffxiv-banner{flex-direction:column;align-items:center;text-align:center;gap:14px;padding:18px 16px;min-height:0}
+  .ffxiv-banner-info{width:100%}
+  .ffxiv-banner-meta{justify-content:center}
+  .ffxiv-banner-jobs-row{justify-content:center}
+  .ffxiv-banner-portrait{width:140px;height:auto;order:-1}
+  .ffxiv-banner-portrait img{max-height:150px}
+  .ffxiv-banner-active{position:static;text-align:center;margin-top:6px}
+
+  .ffxiv-triggers-row{justify-content:center}
+  .jeu-detail-tab-btn{padding:8px 14px;font-size:11.5px}
+}
+
+/* ── MODERNE ÉPURÉ — même habillage que le panneau local et l'overlay de stream : surfaces plates, filets fins,
+   plus de halos de couleur derrière la page, la couleur gardée pour ce qui est actif ou important. Même palette
+   (#0B0D14 / #14161F / #191C27 / #1F2230, orange #F0653D, menthe #6FDA9A, or #E8B84D, texte #F4F2ED, gris #A6A29B).
+   Supprimer ce bloc = ancien design. ── */
+:root{--glass-fill:rgba(255,255,255,.035);--glass-fill-strong:rgba(255,255,255,.065);--glass-border:rgba(255,255,255,.08);--glass-highlight:rgba(255,255,255,0);--br:rgba(255,255,255,.09);--blur:0px;--radius-lg:20px;--radius-md:14px;--radius-sm:10px}
+body::before,body::after{display:none}
+.week-title{color:var(--tx)}
+.event-card{box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;border-left-width:3px}
+.event-card-clickable:hover,.grid-event-clickable:hover,.jeu-card:hover{transform:none}
+.event-time,.grid-event-time{font-family:'Nunito',sans-serif;font-variant-numeric:tabular-nums}
+.grid-event{box-shadow:none;border-top-width:2px}
+.grid-day.is-today .grid-day-head{border-bottom-width:2px}
+.s-modal-box{box-shadow:0 24px 60px rgba(0,0,0,.55)}
+.game-rating-widget{background:var(--glass-fill)}
+.ffxiv-banner{background:linear-gradient(160deg,#1B1D28,#12141C)}
+.ffxiv-banner-name{text-shadow:none}
+
+/* ── MODERNE — même langage que l'overlay de stream (scène « talking ») et le panneau local (css/modern-site.css) :
+   cartes plates #14161F à filet fin, étiquettes en petites capitales grises précédées d'un point orange, rubans en
+   diagonale remplacés par des pastilles d'étiquette (« Jeu du moment », « Friday Fantasy »…, mêmes couleurs que sur
+   l'overlay), barres fines, fenêtres plates. Supprimer ce bloc = design précédent. ── */
+:root{--glass-fill:#14161F;--glass-fill-strong:#1B1E2A;--glass-border:rgba(255,255,255,.08);--radius-lg:22px;--radius-md:16px;--radius-sm:11px}
+* {scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.16) transparent}
+*::-webkit-scrollbar{width:10px;height:10px}
+*::-webkit-scrollbar-thumb{background:rgba(255,255,255,.14);border-radius:8px;border:3px solid transparent;background-clip:content-box}
+*::-webkit-scrollbar-track{background:transparent}
+
+/* En-tête : carte des réseaux plate, titre sobre */
+.site-title{font-size:17px;letter-spacing:-.2px}
+.site-title span.chan{font-size:12px;letter-spacing:.3px}
+
+/* Navigation Jeux / Planning : pastille sombre, l'onglet actif en orange doux (comme les points de pagination de l'overlay) */
+.site-nav{background:#14161F;border-radius:12px}
+.site-tab{border-radius:9px}
+.site-tab.on{background:rgba(240,101,61,.16);color:var(--cy)}
+#jeux-search{background:#0F111A;border:1px solid rgba(255,255,255,.13);border-radius:12px}
+#jeux-search:focus{box-shadow:0 0 0 3px rgba(240,101,61,.14)}
+
+/* Titres de section : « ● EN COURS 4 » */
+.jeux-section-head{gap:12px;margin-bottom:14px}
+.jeux-section-title{display:flex;align-items:center;gap:10px;font-size:11.5px;font-weight:900;letter-spacing:2.4px;text-transform:uppercase;color:var(--mu)}
+.jeux-section-title::before{display:none}
+.jeux-section-badge{font-family:'Nunito',sans-serif;font-variant-numeric:tabular-nums;background:rgba(255,255,255,.06);padding:2px 10px}
+.jeux-empty{border-radius:18px;border-color:rgba(255,255,255,.1)}
+
+/* Cartes de jeux */
+.jeu-card{border-radius:14px;background:#14161F;border-color:rgba(255,255,255,.08)}
+.jeu-card:hover{border-color:var(--cy)}
+.jeu-card-overlay{background:linear-gradient(180deg,rgba(11,13,20,0) 0%,rgba(11,13,20,.78) 38%,rgba(11,13,20,.96) 100%);-webkit-backdrop-filter:none;backdrop-filter:none}
+.jeu-card-label{font-weight:900;text-shadow:none}
+.jeu-progress-bar{height:7px;background:rgba(255,255,255,.09)}
+.jeu-progress-pct{font-family:'Nunito',sans-serif;font-weight:800;font-variant-numeric:tabular-nums}
+.plat-chip{border-radius:9px;border-color:rgba(255,255,255,.14)!important;box-shadow:none!important}
+
+/* Rubans → pastilles d'étiquette (mêmes teintes que « Jeu du moment », « Friday Fantasy »… sur l'overlay) */
+.jeu-card [class$="-ribbon"]{position:absolute;top:10px;left:10px;right:auto;width:auto;transform:none;padding:3px 11px;border-radius:999px;background:rgba(11,13,20,.88)!important;border:1px solid rgba(255,255,255,.14);box-shadow:none;font-size:10px;font-weight:900;letter-spacing:1.4px;text-transform:uppercase;white-space:nowrap;color:var(--mu)}
+.jeu-card-jeudumoment-ribbon{color:#E8B84D!important}
+.jeu-card-fridayfantasy-ribbon{color:#6FDA9A!important}
+.jeu-card-exclu-youtube-ribbon{color:#22D3EE!important}
+.jeu-card-twitchvod-ribbon{color:#FF6B6B!important}
+.jeu-card-occasion-ribbon{color:#A6A29B!important}
+.jeu-card-enpause-ribbon{color:#F59E0B!important}
+.jeu-card-arrete-ribbon{color:#FF6B6B!important}
+
+/* Fenêtre de détail */
+.s-modal{background:rgba(5,6,10,.72)}
+.s-modal-box{background:#14161F;border:1px solid rgba(255,255,255,.12);border-radius:24px;box-shadow:0 30px 80px rgba(0,0,0,.55)}
+.jeu-detail-cover{border-radius:16px}
+.jeu-detail-status-badge{font-size:10.5px;letter-spacing:1.4px;text-transform:uppercase;background:rgba(11,13,20,.88)}
+.jeu-detail-stats-row{border-top-color:rgba(255,255,255,.08)}
+.jeu-detail-stat strong{font-size:24px;font-variant-numeric:tabular-nums}
+.jeu-detail-stat span{letter-spacing:2px;font-weight:800}
+.jeu-detail-feed{border-top-color:rgba(255,255,255,.08)}
+.jeu-detail-section-head{display:flex;align-items:center;gap:10px;font-size:11.5px;font-weight:900;letter-spacing:2.4px;text-transform:uppercase;color:var(--mu)}
+
+/* ── NUIT — le design des scènes du stream : Barlow, fond nuit à deux halos, cartes arrondies, pilules, titres condensés,
+   logo « Tranché ». Supprimer ce bloc = design précédent. ── */
+:root{--police:Barlow,'Segoe UI',system-ui,sans-serif;--police-titre:'Barlow Semi Condensed',Barlow,'Segoe UI',sans-serif;
+  --niveau:linear-gradient(90deg,#8FDCFF 0%,#FFB36B 72%,#F0653D 100%);
+  --bg:#090B12;--c1:#11141D;--c2:#161A25;--c3:#1C2130;--tx:#F4F2ED;--mu:#9CA2B4;--cy:#F0653D;--mt:#6FDA9A;--go:#FFB547;
+  --br:rgba(255,255,255,.09);--glass-fill:#11141D;--glass-fill-strong:#181C28;--glass-border:rgba(255,255,255,.09);
+  --radius-lg:26px;--radius-md:20px;--radius-sm:12px}
+body,body *{font-family:var(--police)}
+body{background:var(--bg);-webkit-font-smoothing:antialiased}
+body::before,body::after{content:'';display:block;position:fixed;border-radius:50%;filter:blur(120px);z-index:0;pointer-events:none;animation:none}
+body::before{width:720px;height:520px;top:-260px;right:-160px;left:auto;background:rgba(240,101,61,.11)}
+body::after{width:640px;height:520px;bottom:-260px;left:-200px;right:auto;background:rgba(143,220,255,.06)}
+.site-title,.site-title *{font-family:var(--police-titre);font-weight:700;letter-spacing:0}
+.site-title{font-size:24px}
+.site-title span.chan{font-family:var(--police);font-weight:500;font-size:13px}
+.site-nav{background:rgba(10,12,19,.82);border-radius:999px;padding:5px}
+.site-tab{border-radius:999px;font-weight:600}
+.site-tab.on{background:rgba(240,101,61,.17);color:#FFC4AE}
+#jeux-search{background:var(--c1);border-radius:999px;padding-left:18px}
+.jeux-section-title{font-weight:600;letter-spacing:.18em}
+.jeux-section-badge{font-family:var(--police-titre);font-weight:700}
+.jeux-empty{border-radius:22px}
+.jeu-card{border-radius:20px;background:var(--c1);border-color:var(--br)}
+.jeu-card-label{font-family:var(--police-titre);font-weight:700;font-size:1.08em}
+.jeu-progress-bar{border-radius:999px}
+.jeu-card [class$="-ribbon"]{font-weight:600;background:rgba(10,12,19,.86)!important}
+.s-modal-box{background:var(--c1);border-radius:28px}
+.jeu-detail-section-head{font-weight:600;letter-spacing:.18em}
+.jeu-detail-stat strong{font-family:var(--police-titre);font-weight:700;font-size:28px}
+.jeu-detail-stat span{font-weight:600}
+.s-modal-box h1,.s-modal-box h2,.s-modal-box h3,.person-modal-name,.jeu-detail-title,.jeu-detail-logo-wrap span{font-family:var(--police-titre);font-weight:700}
+</style>
+</head>
+<body>
+
+<div class="page">
+  <div class="site-header">
+    <div class="site-title">
+      <div class="site-title-row">🎮 Bibliothèque de jeux en cours ou terminés en stream ou sur YouTube</div>
+      <div class="site-updated" id="site-updated"></div>
+    </div>
+  </div>
+
+  <div class="site-nav">
+    <a class="site-tab" href="../">👤 Profil</a>
+    <a class="site-tab on" href="/jeu/">🎮 Jeux</a>
+    <a class="site-tab" href="/planning/">📅 Planning</a>
+  </div>
+
+  <div class="jeux-toolbar">
+    <input type="text" id="jeux-search" placeholder="Rechercher un jeu..." oninput="renderJeux()">
+  </div>
+
+  <div id="jeux-content"></div>
+</div>
+
+<!-- Popup détail -->
+<div class="s-modal" id="modal-jeu-detail">
+  <div class="s-modal-box jeu-detail-box">
+    <button class="jeu-detail-close" onclick="closeJeuDetailModal()">✕</button>
+    <div class="jeu-detail-banner" id="jeu-detail-banner">
+      <div class="jeu-detail-cover-wrap"><div class="jeu-detail-cover" id="jeu-detail-cover"></div></div>
+      <div class="jeu-detail-logo-wrap" id="jeu-detail-logo-wrap"></div>
+      <div id="ffxiv-banner-container" style="display:none"></div>
+    </div>
+    <div class="jeu-detail-info" id="jeu-detail-info"></div>
+    <div id="game-rating-widget"></div>
+    <div class="jeu-detail-feed" id="jeu-detail-body"></div>
+  </div>
+</div>
+
+<div class="s-modal" id="modal-psn-group" style="z-index:200">
+  <div class="s-modal-box" style="width:760px;max-width:92vw;padding:0;overflow:hidden">
+    <button class="jeu-detail-close" onclick="closePsnGroupModal()">✕</button>
+    <div class="psn-group-modal-header" id="psn-group-modal-header"></div>
+    <div class="psn-group-modal-body" id="psn-group-modal-body"></div>
+  </div>
+</div>
+
+<script>
+let _jeuxData = { termines: [], enCours: [], prochainement: [] };
+
+function esc(s) { return (s || '').toString().replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;'); }
+
+// ── Note (étoiles + points +/-) — affichage seul, rien à enregistrer ici
+// (site statique, sans backend) : tout vient déjà du JSON publié.
+// Icône étoile en SVG (même forme exacte pour pleine/vide, seule la couleur
+// change) — garantit un alignement pixel près, contrairement à un caractère
+// de police dont le rendu peut varier légèrement.
+const STAR_SVG_PATH = 'M12 2.5l2.97 6.02 6.65.97-4.81 4.69 1.14 6.62L12 17.77l-5.95 3.03 1.14-6.62-4.81-4.69 6.65-.97L12 2.5z';
+function starIconHtml(filled, sizePx){
+  const color = filled ? 'var(--cy)' : 'var(--mu)';
+  const opacity = filled ? '1' : '.5';
+  return `<svg viewBox="0 0 24 24" width="${sizePx}" height="${sizePx}" style="flex-shrink:0;display:block"><path d="${STAR_SVG_PATH}" fill="${color}" opacity="${opacity}"/></svg>`;
+}
+function renderPublicGameRating(jeu){
+  const box = document.getElementById('game-rating-widget');
+  if (!box) return;
+  const rating = jeu.rating || 0;
+  const pros = jeu.pros || [];
+  const cons = jeu.cons || [];
+  const comment = jeu.comment || '';
+  // Pas de widget vide pour un jeu jamais noté — juste du bruit visuel
+  // pour les viewers qui parcourent le site.
+  if (!rating && !pros.length && !cons.length && !comment) { box.innerHTML = ''; return; }
+  const starsHtml = [1,2,3,4,5].map(i => `<span class="game-rating-star">${starIconHtml(i <= rating, 26)}</span>`).join('');
+  const itemsHtml = (list) => list.length ? list.map(item => `<div class="game-rating-item">${esc(item)}</div>`).join('') : `<div class="game-rating-empty-hint">Aucun point</div>`;
+  const commentHtml = comment
+    ? `<div class="game-rating-comment-wrap"><div class="game-rating-comment-title">📝 Remarques</div><div class="game-rating-comment-text">${esc(comment)}</div></div>`
+    : '';
+  box.innerHTML = `
+    <div class="game-rating-widget" id="game-rating-widget-inner">
+      <div class="game-rating-header" onclick="togglePublicGameRating()">
+        <span class="game-rating-stars">${starsHtml}</span>
+        <span class="game-rating-chevron">▾</span>
+      </div>
+      <div class="game-rating-body">
+        <div class="game-rating-columns">
+          <div class="game-rating-col game-rating-col-pros">
+            <div class="game-rating-col-title">✅ Points positifs</div>
+            ${itemsHtml(pros)}
+          </div>
+          <div class="game-rating-col game-rating-col-cons">
+            <div class="game-rating-col-title">❌ Points négatifs</div>
+            ${itemsHtml(cons)}
+          </div>
+        </div>
+        ${commentHtml}
+      </div>
+    </div>`;
+}
+function togglePublicGameRating(){
+  const el = document.getElementById('game-rating-widget-inner');
+  if (el) el.classList.toggle('expanded');
+}
+
+// ── Plateformes : icônes réelles Steam/PlayStation, pictogramme maison Nintendo ──
+const PLAT_COLOR = { 'playstation': '#0070D1', 'pc': '#66C0F4', 'xbox': '#107C10', 'nintendo': '#E4000F', 'switch': '#E4000F' };
+function platColor(p) {
+  const k = (p || '').toLowerCase();
+  for (const key in PLAT_COLOR) if (k.includes(key)) return PLAT_COLOR[key];
+  return '#8892a6';
+}
+const PLAT_ICON_SVG = {
+  steam: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M11.979 0C5.678 0 .511 4.86.022 11.037l6.432 2.658c.545-.371 1.203-.59 1.912-.59.063 0 .125.004.188.006l2.861-4.142V8.91c0-2.495 2.028-4.524 4.524-4.524 2.494 0 4.524 2.031 4.524 4.527s-2.03 4.525-4.524 4.525h-.105l-4.076 2.911c0 .052.004.105.004.159 0 1.875-1.515 3.396-3.39 3.396-1.635 0-3.016-1.173-3.331-2.727L.436 15.27C1.862 20.307 6.486 24 11.979 24c6.627 0 11.999-5.373 11.999-12S18.605 0 11.979 0zM7.54 18.21l-1.473-.61c.262.543.714.999 1.314 1.25 1.297.539 2.793-.076 3.332-1.375.263-.63.264-1.319.005-1.949s-.75-1.121-1.377-1.383c-.624-.26-1.29-.249-1.878-.03l1.523.63c.956.4 1.409 1.5 1.009 2.455-.397.957-1.497 1.41-2.454 1.012H7.54zm11.415-9.303c0-1.662-1.353-3.015-3.015-3.015-1.665 0-3.015 1.353-3.015 3.015 0 1.665 1.35 3.015 3.015 3.015 1.663 0 3.015-1.35 3.015-3.015zm-5.273-.005c0-1.252 1.013-2.266 2.265-2.266 1.249 0 2.266 1.014 2.266 2.266 0 1.251-1.017 2.265-2.266 2.265-1.253 0-2.265-1.014-2.265-2.265z"/></svg>',
+  playstation: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8.984 2.596v17.547l3.915 1.261V6.688c0-.69.304-1.151.794-.991.636.18.76.814.76 1.505v5.875c2.441 1.193 4.362-.002 4.362-3.152 0-3.237-1.126-4.675-4.438-5.827-1.307-.448-3.728-1.186-5.39-1.502zm4.656 16.241l6.296-2.275c.715-.258.826-.625.246-.818-.586-.192-1.637-.139-2.357.123l-4.205 1.5V14.98l.24-.085s1.201-.42 2.913-.615c1.696-.18 3.785.03 5.437.661 1.848.601 2.04 1.472 1.576 2.072-.465.6-1.622 1.036-1.622 1.036l-8.544 3.107V18.86zM1.807 18.6c-1.9-.545-2.214-1.668-1.352-2.32.801-.586 2.16-1.052 2.16-1.052l5.615-2.013v2.313L4.205 17c-.705.271-.825.632-.239.826.586.195 1.637.15 2.343-.12L8.247 17v2.074c-.12.03-.256.044-.39.073-1.939.331-3.996.196-6.038-.479z"/></svg>',
+  nintendo: '<svg viewBox="0 0 24 24"><rect x="2" y="2" width="8" height="20" rx="4" fill="#E6002A"/><circle cx="6" cy="7" r="1.3" fill="#fff" opacity=".9"/><rect x="14" y="2" width="8" height="20" rx="4" fill="#2E9CE0"/><circle cx="18" cy="17" r="1.6" fill="#fff" opacity=".9"/></svg>',
+  eso: '<svg viewBox="0 0 24 24"><path d="M12 1.4l7.5 2.8v5.9c0 5.4-3.2 9.5-7.5 11.3-4.3-1.8-7.5-5.9-7.5-11.3V4.2L12 1.4z" fill="#8A2432"/><path d="M12 4l5.2 1.95v4.3c0 3.9-2.2 6.95-5.2 8.35-3-1.4-5.2-4.45-5.2-8.35V5.95L12 4z" fill="none" stroke="#D9B45C" stroke-width="1.1"/><circle cx="12" cy="10.6" r="1.9" fill="#D9B45C"/></svg>'
+};
+const FFXIV_LOGO_IMG = '<img src="../ffxiv-logo.png" alt="FFXIV" style="width:100%;height:100%;object-fit:contain" onerror="this.parentElement.innerHTML=\'<span style=&quot;font-size:11.5px;font-weight:900&quot;>XIV</span>\'">';
+function platIconSvg(p, ffxiv) {
+  const k = (p || '').toLowerCase();
+  if (k.includes('playstation')) return PLAT_ICON_SVG.playstation;
+  if (k === 'pc') return ffxiv ? FFXIV_LOGO_IMG : PLAT_ICON_SVG.steam;
+  if (k === 'xbox') return XBOX_ICON_SVG;
+  if (k.includes('nintendo') || k.includes('switch')) return PLAT_ICON_SVG.nintendo;
+  return '';
+}
+function platChipsRaw(plateformes, nom) {
+  const ffxiv = isFfxivGame(nom);
+  return (plateformes || []).map(p => {
+    const c = platColor(p);
+    const label = (ffxiv && p.toLowerCase() === 'pc') ? 'FFXIV (launcher officiel)' : p;
+    return `<span class="plat-chip" style="background:${c}22;border-color:${c}66;color:${c}" title="${esc(label)}">${platIconSvg(p, ffxiv)}</span>`;
+  }).join('');
+}
+function platBadgesHtml(plateformes, nom) { return `<div class="plat-badges">${platChipsRaw(plateformes, nom)}</div>`; }
+function platBadgesInlineHtml(plateformes, nom) { return `<div style="display:flex;gap:5px;flex-shrink:0">${platChipsRaw(plateformes, nom)}</div>`; }
+
+function jeuHue(nom) {
+  let h = 0;
+  for (let i = 0; i < nom.length; i++) h = (h * 31 + nom.charCodeAt(i)) % 360;
+  return h;
+}
+function isFfxivGame(nom) {
+  return (nom || '').toLowerCase().includes('final fantasy xiv');
+}
+
+// Beaucoup de jeux AAA listent une dizaine de studios régionaux d'une même
+// maison mère (ex: "Ubisoft Kyiv", "Ubisoft Montpellier"...). On ne garde
+// que le nom le plus court d'un groupe quand l'un est le préfixe des autres
+// (ex: "Ubisoft" avale "Ubisoft Kyiv") — un seul logo au lieu d'une dizaine.
+function collapseStudios(companies) {
+  const swallowed = new Set();
+  companies.forEach((c, i) => {
+    const isSub = companies.some((other, j) => i !== j && other.name.length < c.name.length && c.name.toLowerCase().startsWith(other.name.toLowerCase() + ' '));
+    if (isSub) swallowed.add(c.name);
+  });
+  const kept = companies.filter(c => !swallowed.has(c.name));
+  const byName = {};
+  kept.forEach(c => { byName[c.name.toLowerCase()] = { ...c }; });
+  companies.forEach(c => {
+    if (!swallowed.has(c.name)) return;
+    const parentKey = Object.keys(byName).find(k => c.name.toLowerCase().startsWith(k + ' '));
+    if (!parentKey) return;
+    byName[parentKey].developer = byName[parentKey].developer || c.developer;
+    byName[parentKey].publisher = byName[parentKey].publisher || c.publisher;
+    if (!byName[parentKey].logo && c.logo) byName[parentKey].logo = c.logo;
+  });
+  return Object.values(byName);
+}
+
+// Jaquette : Steam si liée, sinon IGDB, sinon icône PSN, sinon emoji. Les
+// candidats sont enchaînés (pas figés sur le premier) : pour un jeu tout
+// juste sorti, la jaquette Steam library_600x900.jpg peut ne pas encore
+// exister alors qu'une jaquette IGDB est bien liée — sans ce correctif,
+// l'échec silencieux de l'image Steam masquait complètement ce choix
+// (retombait direct sur l'emoji). Même correctif que côté panneau
+// (tasks-editor.html), qui a le même bug d'origine.
+function coverCandidatesFor(j) {
+  return [
+    (j.steamImages && j.steamImages.portrait) || null,   // jeux Steam récents : adresse publiée par la boutique
+    j.steamAppId ? `https://cdn.cloudflare.steamstatic.com/steam/apps/${j.steamAppId}/library_600x900.jpg` : null,
+    j.igdbCover || null,
+    (j.progression && j.progression.PlayStation && j.progression.PlayStation.icon) || null
+  ].filter(Boolean);
+}
+function coverImgFallback(img) {
+  let remaining = [];
+  try { remaining = JSON.parse(img.dataset.coverCandidates || '[]'); } catch (e) {}
+  if (remaining.length) {
+    img.src = remaining.shift();
+    img.dataset.coverCandidates = JSON.stringify(remaining);
+  } else {
+    // parentElement lu AVANT remove() : une fois détaché, l'élément n'a
+    // plus de parent (l'ancien onerror inline faisait remove() puis lisait
+    // parentElement — déjà null à ce moment, l'emoji ne s'affichait jamais).
+    const parent = img.parentElement;
+    img.remove();
+    if (parent) parent.textContent = '🎮';
+  }
+}
+function coverInnerHtml(j) {
+  const candidates = coverCandidatesFor(j);
+  if (!candidates.length) return '🎮';
+  return `<img src="${esc(candidates[0])}" data-cover-candidates='${esc(JSON.stringify(candidates.slice(1)))}' alt="" onerror="coverImgFallback(this)">`;
+}
+
+// ── Pourcentages : formule officielle PlayStation (bronze 15, argent 30, or 90 ;
+// le platine ne compte pas), Steam en simple ratio. ──
+const TROPHY_POINTS = { bronze: 15, argent: 30, or: 90 };
+function calcPercentPS(t) {
+  if (!t) return null;
+  let earned = 0, total = 0;
+  Object.keys(TROPHY_POINTS).forEach(k => {
+    const d = t[k] || {};
+    earned += (parseInt(d.earned) || 0) * TROPHY_POINTS[k];
+    total += (parseInt(d.total) || 0) * TROPHY_POINTS[k];
+  });
+  return total > 0 ? Math.round(earned / total * 100) : null;
+}
+function calcPercentSteam(s) {
+  if (!s || !(parseInt(s.total) > 0)) return null;
+  return Math.round((parseInt(s.earned) || 0) / parseInt(s.total) * 100);
+}
+function calcPercentXbox(x) {
+  if (!x || !(parseInt(x.total) > 0)) return null;
+  return Math.round((parseInt(x.earned) || 0) / parseInt(x.total) * 100);
+}
+
+const STEAM_100_BADGE_SVG = '<svg viewBox="0 0 24 24"><path d="M12.0,0.5 L14.07,2.93 L16.99,1.64 L17.8,4.73 L20.99,4.83 L20.38,7.96 L23.21,9.44 L21.3,12.0 L23.21,14.56 L20.38,16.04 L20.99,19.17 L17.8,19.27 L16.99,22.36 L14.07,21.07 L12.0,23.5 L9.93,21.07 L7.01,22.36 L6.2,19.27 L3.01,19.17 L3.62,16.04 L0.79,14.56 L2.7,12.0 L0.79,9.44 L3.62,7.96 L3.01,4.83 L6.2,4.73 L7.01,1.64 L9.93,2.93 Z" fill="#3B82F6"/><circle cx="12" cy="12" r="7" fill="#FFC93D"/><path d="M8.5 12.2l2.3 2.3 4.7-4.9" stroke="#7A5300" stroke-width="1.9" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+// Badges « 100 % » : les vraies icônes (trophée platine de Sony, succès « Mythique » de Xbox), incluses à la publication.
+const PLATINUM_BADGE_IMG = '<img src="data:image/png;base64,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" alt="Platine" title="Trophée platine" class="badge-platine">';
+const MYTHIQUE_BADGE_IMG = '<img src="data:image/png;base64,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" alt="Mythique" title="Succès Mythique : jeu à 100 %" class="badge-mythique">';
+const XBOX_COLOR = '#107C10';
+const XBOX_ICON_SVG = '<img src="../xbox.png" alt="Xbox" style="width:100%;height:100%;object-fit:contain" onerror="this.parentElement.textContent=\'Xbox\'">';
+
+function progressRowHtml(iconHtml, pct, color) {
+  return `<div class="jeu-progress-row">
+    <span class="jeu-progress-plat-icon" style="color:${color}">${iconHtml}</span>
+    <div class="jeu-progress-bar"><div class="jeu-progress-fill" style="width:${pct}%;background:${color}"></div></div>
+    <span class="jeu-progress-pct">${pct}%</span>
+  </div>`;
+}
+// ── Progression affichée sur une CARTE : UNE seule barre ──
+//  • MMO (FFXIV, Elder Scrolls Online) : la progression INTERNE au jeu — hauts faits (Lodestone) / succès ESO (addon en jeu) — jamais les succès Steam ni les trophées PlayStation,
+//    peu représentatifs pour un MMO. Sans donnée interne publiée : pas de barre plutôt qu'un chiffre de plateforme trompeur.
+//  • Les autres jeux, sur plusieurs plateformes (PlayStation + Steam…) : seule la plus avancée est affichée (en cas d'égalité : celle qui a le plus de succès obtenus, puis l'ordre
+//    PlayStation, Steam, Xbox, Nintendo). Le badge « 100 % » de la carte suit la même plateforme. La fiche détaillée, elle, montre toutes les plateformes.
+const isEsoGame = (nom) => /elder scrolls online/i.test(nom || '');
+const estMmo = (j) => isFfxivGame(j.nom) || isEsoGame(j.nom);
+const ESO_COLOR = '#B63A4C';
+function progressionInterneMmo(j) {
+  const ffxiv = isFfxivGame(j.nom);
+  const src = ffxiv ? (j.ffxiv && j.ffxiv.achievements) : (isEsoGame(j.nom) ? (j.eso && j.eso.achievements) : null);
+  if (!src || src.earned === null || src.earned === undefined || !src.total) return null;
+  return { cle: ffxiv ? 'ffxiv' : 'eso', pct: Math.round(src.earned / src.total * 100), earned: src.earned, total: src.total };
+}
+function candidatesProgression(j) {
+  const prog = j.progression || {}, switchAch = j.achievements && j.achievements.switch;
+  const c = [];
+  if (prog.PlayStation) {
+    const pct = calcPercentPS(prog.PlayStation);
+    if (pct !== null) {
+      const platine = !!prog.PlayStation.platine;
+      const earned = ['bronze', 'argent', 'or'].reduce((s, k) => s + (parseInt(prog.PlayStation[k] && prog.PlayStation[k].earned) || 0), 0) + (platine ? 1 : 0);
+      c.push({ icone: PLAT_ICON_SVG.playstation, pct, couleur: platColor('PlayStation'), rang: platine ? 100 : pct, earned, badge: (pct === 100 || platine) ? PLATINUM_BADGE_IMG : '' });
+    }
+  }
+  if (prog.PC) {
+    const pct = calcPercentSteam(prog.PC);
+    if (pct !== null) c.push({ icone: PLAT_ICON_SVG.steam, pct, couleur: platColor('PC'), rang: pct, earned: parseInt(prog.PC.earned) || 0, badge: pct === 100 ? steamBadgeSvg(prog.PC.steamState === 'full' ? 'full' : 'base') : '' });
+  }
+  if (prog.Xbox) {
+    const pct = calcPercentXbox(prog.Xbox);
+    if (pct !== null) c.push({ icone: XBOX_ICON_SVG, pct, couleur: XBOX_COLOR, rang: pct, earned: parseInt(prog.Xbox.earned) || 0, badge: pct === 100 ? MYTHIQUE_BADGE_IMG : '' });
+  }
+  // Nintendo (Switch/Switch 2) : succès via le système de tâches, déjà synchronisés dans jeu.achievements.switch — couleur rouge officielle.
+  if (switchAch && switchAch.length) {
+    const earned = switchAch.filter(a => a.earned).length;
+    const pct = Math.round(earned / switchAch.length * 100);
+    c.push({ icone: PLAT_ICON_SVG.nintendo, pct, couleur: platColor('nintendo'), rang: pct, earned, badge: earned === switchAch.length ? PLAT_ICON_SVG.nintendo : '' });
+  }
+  return c.map((x, i) => ({ ...x, ordre: i }));
+}
+function progressionCarte(j) {
+  if (estMmo(j)) {
+    const m = progressionInterneMmo(j);
+    return m ? { icone: m.cle === 'ffxiv' ? '🏆' : PLAT_ICON_SVG.eso, pct: m.pct, couleur: m.cle === 'ffxiv' ? 'var(--go)' : ESO_COLOR, badge: '' } : null;
+  }
+  const c = candidatesProgression(j);
+  if (!c.length) return null;
+  return c.sort((a, b) => (b.rang - a.rang) || (b.earned - a.earned) || (a.ordre - b.ordre))[0];
+}
+function progressBarsHtml(choix) {
+  return choix ? `<div class="jeu-progress-wrap">${progressRowHtml(choix.icone, choix.pct, choix.couleur)}</div>` : '';
+}
+// Badge « ensemble terminé » OFFICIEL de Steam (rosace à engrenage sur son socle) : tracé et couleurs extraits du client Steam
+// (steamui/sp.js + sp.css, viewBox 30×45). Gris = pas terminé · bleu = jeu de base à 100 % · violet = DLC compris.
+// Même dessin que le site local (tasks-editor.html) ; couleurs unies (visibles même dans un <svg> masqué).
+const STEAM_BADGE_COLORS = { none: '#48505E', base: '#1A9FFF', full: '#B658C4', set: '#1A9FFF' };
+const STEAM_BADGE_TITLES = { none: 'Pas encore à 100 %', base: 'Jeu de base à 100 %', full: '100 % : jeu de base et DLC', set: 'Ensemble à 100 %' };
+const STEAM_BADGE_TRACES = [
+  ['M25.4278 43.2456V44.1845H4.21729V43.2456H25.4278ZM23.8378 40.4288H5.8073V42.3066H23.8378V40.4288ZM17.4343 38.3771H20.7699L24.612 29.7202H21.3489L17.4343 31.9455L17.4363 38.377L17.4343 38.3771Z', true],
+  ['M12.2118 38.3771H8.87618L5.03307 29.7202H9.07046L12.2118 31.9455V38.3771Z', false],
+  ['M19.0231 4.20573H25.1627V10.3453L29.3684 14.6842L25.1627 19.0231V25.1627H19.0231L14.6842 29.3684L10.3453 25.1627H4.20573V19.0231L0 14.6842L4.20573 10.3453V4.20573H10.3453L14.6842 0L19.0231 4.20573ZM17.0933 8.87034C15.9436 8.39411 14.6777 8.26919 13.4571 8.51184C12.2363 8.75467 11.1148 9.35458 10.2347 10.2347C9.35458 11.1148 8.75467 12.2363 8.51184 13.4571C8.26919 14.6777 8.39411 15.9436 8.87034 17.0933C9.34661 18.2427 10.1529 19.225 11.1873 19.9163C12.2222 20.6078 13.4395 20.9774 14.6842 20.9774C15.5112 20.9793 16.331 20.8178 17.0954 20.5022C17.8595 20.1866 18.5532 19.7224 19.1378 19.1378C19.7224 18.5532 20.1866 17.8595 20.5022 17.0954C20.8178 16.331 20.9793 15.5112 20.9774 14.6842C20.9774 13.4395 20.6078 12.2222 19.9163 11.1873C19.225 10.1529 18.2427 9.34661 17.0933 8.87034Z', true]
+];
+function steamBadgeSvg(state) {
+  const s = STEAM_BADGE_COLORS[state] ? state : 'none';
+  const traces = STEAM_BADGE_TRACES.map(([d, pairImpair]) => `<path d="${d}"${pairImpair ? ' fill-rule="evenodd" clip-rule="evenodd"' : ''}/>`).join('');
+  return `<svg viewBox="0 0 30 45" fill="${STEAM_BADGE_COLORS[s]}" class="steam-badge steam-badge-${s}" role="img" aria-label="${STEAM_BADGE_TITLES[s]}">${traces}</svg>`;
+}
+function steamSetBadgeSvg(kind, done) {
+  return steamBadgeSvg(!done ? 'none' : kind === 'dlc' ? 'full' : kind === 'set' ? 'set' : 'base');
+}
+// Résumé + faits de la fiche d'un jeu, EN FRANÇAIS UNIQUEMENT (fiche construite à la publication : Steam fr, Wikipédia FR, GOG/Xbox fr).
+// Les anciennes publications contenaient le résumé IGDB en anglais : tout texte qui n'a pas l'air français est écarté ici aussi.
+function textIsFrench(t) {
+  const s = ' ' + String(t || '').toLowerCase().replace(/[^a-zàâäçéèêëîïôöùûüÿœæ' ]+/g, ' ') + ' ';
+  const n = (ws) => ws.reduce((a, w) => a + (s.split(` ${w} `).length - 1), 0);
+  return n(['le', 'la', 'les', 'des', 'du', 'de', 'une', 'un', 'est', 'et', 'dans', 'pour', 'qui', 'que', 'sur', 'au', 'aux', 'vous', 'votre', 'nous', 'ce', 'cette', 'sont', 'il', 'elle', 'en', 'plus', 'pas'])
+       > n(['the', 'of', 'and', 'is', 'was', 'in', 'to', 'for', 'with', 'you', 'your', 'are', 'will', 'can', 'this', 'that', 'it', 'at', 'all', 'new', 'from', 'out', 'not', 'have', 'has', 'their', 'they', 'but', 'into', 'its']);
+}
+function gameFrPublicHtml(jeu) {
+  const fiche = jeu.ficheFr || {};
+  const resume = jeu.pitch && textIsFrench(jeu.pitch) ? `<div class="gfr-resume">${esc(jeu.pitch)}</div>` : '';
+  const faits = (fiche.faits || []).map(x => `<div class="gfr-fait"><span class="gfr-fait-l">${esc(x.label)}</span><span class="gfr-fait-v">${esc(x.value)}</span></div>`).join('');
+  const liens = (fiche.liens || []).filter(l => /^https?:\/\//.test(l.url || '')).map(l => `<a class="gfr-lien" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a>`).join('');
+  return `${resume}${faits ? `<div class="gfr-faits">${faits}</div>` : ''}${liens ? `<div class="gfr-pied">${liens}</div>` : ''}`;
+}
+const steamBadgeSpan = (state) => `<span class="jeu-detail-stat-badge" title="${STEAM_BADGE_TITLES[state] || ''}">${steamBadgeSvg(state)}</span>`;
+function cardBadgesHtml(choix) {
+  return choix && choix.badge ? `<div class="jeu-card-badges-col">${choix.badge}</div>` : '';
+}
+
+// ── Chargement des données ──
+async function loadJeux() {
+  try {
+    const r = await fetch('../jeux-public.json?t=' + Date.now()).then(r => r.json());
+    _jeuxData = { termines: r.termines || [], enCours: r.enCours || [], prochainement: r.prochainement || [] };
+    if (r.updatedAt) {
+      const d = new Date(r.updatedAt);
+      document.getElementById('site-updated').textContent = 'Mis à jour le ' + d.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' }) + ' à ' + d.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' });
+    }
+  } catch (e) {
+    document.getElementById('jeux-content').innerHTML = `<div class="jeux-empty">Impossible de charger la liste des jeux pour l'instant. Réessaie un peu plus tard.</div>`;
+    return;
+  }
+  renderJeux();
+  const wanted = new URLSearchParams(location.search).get('jeu');
+  if (wanted) {
+    const statut = ['enCours', 'termines', 'prochainement'].find(k => (_jeuxData[k] || []).some(j => j.id === wanted));
+    if (statut) openJeuDetailView(wanted, statut);
+    else if (document.documentElement.classList.contains('embed')) parent.postMessage({ type: 'jeu-introuvable', id: wanted }, '*');
+  }
+}
+
+// Étoiles miniatures sur une jaquette — seulement si le jeu a une note,
+// toujours 5 étoiles au total (pleines dorées jusqu'à la note, noires avec
+// contour visible ensuite). La note est déjà dans le JSON publié, pas
+// besoin d'appel séparé (site statique).
+function miniStarsHtml(rating){
+  if (!rating) return '';
+  const stars = [1,2,3,4,5].map(i => starIconHtml(i <= rating, 12)).join('');
+  return `<div class="jeu-card-ministars">${stars}</div>`;
+}
+function jeuCardHtml(j, statut) {
+  const hue = jeuHue(j.nom);
+  const choix = progressionCarte(j);
+  const badges = cardBadgesHtml(choix);
+  const textCol = `<div class="jeu-card-text-col">
+      <div class="jeu-card-label">${esc(j.nom)}</div>
+      ${miniStarsHtml(j.rating)}
+      ${progressBarsHtml(choix)}
+    </div>`;
+  const arreteRibbon = j.arrete ? `<div class="jeu-card-arrete-ribbon">Arrêté</div>` : '';
+  const occasionRibbon = j.occasion ? `<div class="jeu-card-occasion-ribbon">À l'occasion</div>` : '';
+  const jeuDuMomentRibbon = j.jeuDuMoment ? `<div class="jeu-card-jeudumoment-ribbon">Jeu du moment</div>` : '';
+  const fridayFantasyRibbon = j.fridayFantasy ? `<div class="jeu-card-fridayfantasy-ribbon">Friday Fantasy</div>` : '';
+  // Même ruban que "Prochainement" pour le même statut (voir
+  // prochainementCardHtml) — indique qu'un jeu "En cours" est diffusé
+  // exclusivement sur YouTube (pas de simulcast Twitch), au lieu de rien
+  // afficher comme avant (ce champ n'était pas encore connu ici).
+  const excluYoutubeRibbon = j.excluYoutube ? `<div class="jeu-card-exclu-youtube-ribbon">Exclu YouTube</div>` : '';
+  const enPauseRibbon = j.enPause ? `<div class="jeu-card-enpause-ribbon">En pause</div>` : '';
+  return `<div class="jeu-card${j.arrete?' jeu-card-arrete':''}" onclick="openJeuDetailView('${j.id}','${statut}')">
+    ${arreteRibbon}
+    ${occasionRibbon}
+    ${jeuDuMomentRibbon}
+    ${fridayFantasyRibbon}
+    ${excluYoutubeRibbon}
+    ${enPauseRibbon}
+    ${platBadgesHtml(j.plateformes, j.nom)}
+    <div class="jeu-card-cover" style="background:linear-gradient(145deg, hsl(${hue} 45% 18%), hsl(${hue} 45% 10%))${j.arrete?';filter:grayscale(.85) brightness(.75)':''}">${coverInnerHtml(j)}</div>
+    <div class="jeu-card-overlay">
+      ${badges ? `<div class="jeu-card-badge-row">${badges}${textCol}</div>` : textCol}
+    </div>
+  </div>`;
+}
+
+// Carte "Prochainement" — même habillage que jeuCardHtml (jaquette,
+// plateformes, ruban de diffusion) mais sans étoiles/barre de progression
+// (rien n'a encore été joué) ni clic (pas de fiche détail pour ces
+// intentions, juste une jaquette et un nom).
+function prochainementCardHtml(item) {
+  const hue = jeuHue(item.nom);
+  const ribbon = item.diffusion === 'exclu_youtube'
+    ? `<div class="jeu-card-exclu-youtube-ribbon">Exclu YouTube</div>`
+    : item.diffusion === 'twitch_vod'
+    ? `<div class="jeu-card-twitchvod-ribbon">Twitch &amp; VOD</div>`
+    : '';
+  // Pas coverInnerHtml (elle ne connaît que igdbCover/steamAppId/l'icône PSN,
+  // absents d'une entrée Prochainement) — celle-ci a son propre champ direct
+  // "cover" (voir /prochainement côté serveur).
+  const cover = item.cover
+    ? `<img src="${esc(item.cover)}" alt="" onerror="coverImgFallback(this)">`
+    : '🎮';
+  return `<div class="jeu-card" style="cursor:default">
+    ${ribbon}
+    ${platBadgesHtml(item.plateformes, item.nom)}
+    <div class="jeu-card-cover" style="background:linear-gradient(145deg, hsl(${hue} 45% 18%), hsl(${hue} 45% 10%))">${cover}</div>
+    <div class="jeu-card-overlay">
+      <div class="jeu-card-text-col">
+        <div class="jeu-card-label">${esc(item.nom)}</div>
+      </div>
+    </div>
+  </div>`;
+}
+
+function renderJeux() {
+  const q = (document.getElementById('jeux-search')?.value || '').toLowerCase().trim();
+  const body = document.getElementById('jeux-content');
+  let html = '';
+  let any = false;
+
+  const section = (title, badgeIcon, list, statut, subtitle) => {
+    if (!list.length) return;
+    any = true;
+    html += `<div class="jeux-section">
+      <div class="jeux-section-head"><span class="jeux-section-title">${badgeIcon} ${title}</span><span class="jeux-section-badge">${list.length}</span></div>
+      ${subtitle ? `<div class="jeux-section-sub">${subtitle}</div>` : ''}
+      <div class="jeux-grid">${list.map(j => jeuCardHtml(j, statut)).join('')}</div>
+    </div>`;
+  };
+
+  let enCours = _jeuxData.enCours;
+  if (q) enCours = enCours.filter(j => j.nom.toLowerCase().includes(q));
+  // Un jeu arrêté reste dans la même liste de données (toujours dans la
+  // bibliothèque) mais ne compte plus comme "en cours" à l'affichage — sa
+  // propre section, séparée. Pareil pour "à l'occasion" : sortie de "En
+  // cours" pour sa propre section (voir plus bas), pas mélangée dedans.
+  const aCompleter = enCours.filter(j => j.type === 'a_completer' && !j.arrete && !j.enPause);
+  // Jeu du moment, puis Friday Fantasy, puis le reste (dont Exclu YouTube) —
+  // tri stable, l'ordre relatif à l'intérieur de chaque groupe ne bouge pas.
+  const enCoursPriority = j => j.jeuDuMoment ? 0 : (j.fridayFantasy ? 1 : 2);
+  const normaux = enCours.filter(j => j.type !== 'a_completer' && !j.arrete && !j.occasion && !j.enPause).slice().sort((a, b) => enCoursPriority(a) - enCoursPriority(b));
+  const occasionGames = enCours.filter(j => j.occasion && !j.arrete && !j.enPause);
+  // « En pause » : jeux mis de côté pour un temps — leur propre section (et leur ruban), ni dans « En cours » ni dans « Histoire finie ».
+  const enPauseGames = enCours.filter(j => j.enPause && !j.arrete);
+  const arretes = enCours.filter(j => j.arrete);
+
+  // Ordre voulu en haut de page : En cours, puis À venir, puis À l'occasion
+  // — le reste (Histoire finie, Arrêtés, Terminés...) suit sans changer
+  // d'ordre relatif entre eux.
+  section('En cours', '🎯', normaux, 'enCours');
+
+  let prochainement = _jeuxData.prochainement || [];
+  if (q) prochainement = prochainement.filter(j => j.nom.toLowerCase().includes(q));
+  if (prochainement.length) {
+    any = true;
+    html += `<div class="jeux-section">
+      <div class="jeux-section-head"><span class="jeux-section-title">🔜 Prochainement en stream ou en vidéo</span><span class="jeux-section-badge">${prochainement.length}</span></div>
+      <div class="jeux-grid">${prochainement.map(prochainementCardHtml).join('')}</div>
+    </div>`;
+  }
+
+  section('À l\'occasion', '🎲', occasionGames, 'enCours');
+  section('En pause', '⏸', enPauseGames, 'enCours');
+  section('Histoire finie — à compléter', '✔', aCompleter, 'enCours');
+  section('Arrêtés', '🛑', arretes, 'enCours');
+
+  let termines = _jeuxData.termines;
+  if (q) termines = termines.filter(j => j.nom.toLowerCase().includes(q));
+  const annee = new Date().getFullYear();
+  const cetteAnnee = termines.filter(j => j.annee && Number(j.annee) === annee);
+  const archive = termines.filter(j => !j.annee || Number(j.annee) !== annee).slice().sort((a, b) => a.nom.localeCompare(b.nom, 'fr'));
+  section(`Terminés en ${annee}`, '🗓', cetteAnnee, 'termines');
+  section('Jeux terminés les années précédentes', '📚', archive, 'termines');
+
+  body.innerHTML = any ? html : `<div class="jeux-empty">${q ? 'Aucun jeu ne correspond à ta recherche.' : 'Rien à afficher pour l\'instant.'}</div>`;
+}
+
+// ── Popup détail — tout est déjà dans le JSON chargé, aucun appel réseau. ──
+function jeuDetailLogoFallback(el, nom) {
+  const parent = el.parentElement;   // gardé avant : une fois le contenu remplacé, `el` n'est plus dans la page
+  if (!parent) return;
+  parent.innerHTML = `<div class="jeu-detail-title-fallback"></div>`;
+  parent.firstChild.textContent = nom;
+}
+function jeuDetailStudioLogoFallback(el, nom) {
+  const span = document.createElement('span');
+  span.className = 'jeu-detail-studio-name';
+  span.textContent = nom;
+  el.replaceWith(span);
+}
+
+function openJeuDetailView(id, statut) {
+  const jeu = (_jeuxData[statut] || []).find(j => j.id === id);
+  if (!jeu) return;
+
+  const prog = jeu.progression || {};
+  const hue = jeuHue(jeu.nom);
+  const steamAppId = jeu.steamAppId;
+  const ffxiv = isFfxivGame(jeu.nom) && jeu.ffxiv;
+
+  const banner = document.getElementById('jeu-detail-banner');
+  const coverWrap = document.querySelector('.jeu-detail-cover-wrap');
+  const coverBox = document.getElementById('jeu-detail-cover');
+  const logoWrap = document.getElementById('jeu-detail-logo-wrap');
+  const ffxivBannerBox = document.getElementById('ffxiv-banner-container');
+
+  if (ffxiv) {
+    banner.style.backgroundImage = 'none';
+    banner.style.backgroundColor = 'transparent';
+    banner.style.webkitMaskImage = 'none';
+    banner.style.maskImage = 'none';
+    banner.style.height = 'auto';
+    coverWrap.style.display = 'none';
+    logoWrap.style.display = 'none';
+    ffxivBannerBox.style.display = 'block';
+    document.getElementById('jeu-detail-info').style.paddingTop = '18px';
+    ffxivBannerBox.innerHTML = ffxivBannerHtml(jeu.ffxiv);
+  } else {
+    banner.style.webkitMaskImage = '';
+    banner.style.maskImage = '';
+    banner.style.height = '';
+    coverWrap.style.display = '';
+    logoWrap.style.display = '';
+    ffxivBannerBox.style.display = 'none';
+    document.getElementById('jeu-detail-info').style.paddingTop = '';
+
+    banner.style.backgroundColor = `hsl(${hue} 40% 14%)`;
+    banner.style.backgroundImage = steamAppId
+      ? `url('${(jeu.steamImages && jeu.steamImages.hero) || `https://cdn.cloudflare.steamstatic.com/steam/apps/${steamAppId}/library_hero.jpg`}')`
+      : (jeu.artwork ? `url('${jeu.artwork}')` : 'none');
+
+    coverBox.style.background = `linear-gradient(145deg, hsl(${hue} 45% 18%), hsl(${hue} 45% 10%))`;
+    coverBox.innerHTML = coverInnerHtml(jeu);
+
+    if (steamAppId) {
+      logoWrap.innerHTML = `<img src="https://cdn.cloudflare.steamstatic.com/steam/apps/${steamAppId}/logo.png" alt="${esc(jeu.nom)}" onerror="jeuDetailLogoFallback(this, ${esc(JSON.stringify(jeu.nom))})">`;
+    } else {
+      logoWrap.innerHTML = `<div class="jeu-detail-title-fallback">${esc(jeu.nom)}</div>`;
+    }
+  }
+
+  const statusLabel = statut === 'termines'
+    ? (jeu.annee ? `🗓 Terminé en ${jeu.annee}` : '🏆 Terminé')
+    : (jeu.arrete ? '🛑 Arrêté' : (jeu.occasion ? '🎲 À l\'occasion' : (jeu.fridayFantasy ? '🎉 Friday Fantasy' : (jeu.enPause ? '⏸ En pause' : (jeu.jeuDuMoment ? '🎯 Jeu du moment' : (jeu.type === 'a_completer' ? '✔ Histoire finie — à compléter' : '🎯 En cours'))))));
+
+  let statsHtml = '';
+  // MMO : la progression INTERNE d'abord (hauts faits FFXIV / succès ESO), les succès et trophées de la plateforme ensuite.
+  const interne = estMmo(jeu) ? progressionInterneMmo(jeu) : null;
+  if (interne) statsHtml += `<div class="jeu-detail-stat"><strong style="color:${interne.cle === 'ffxiv' ? 'var(--go)' : ESO_COLOR}">${interne.pct}%</strong><span>${interne.cle === 'ffxiv' ? 'Hauts faits' : 'Succès du jeu'}</span></div>`;
+  if (prog.PlayStation) {
+    const pct = calcPercentPS(prog.PlayStation);
+    if (pct !== null) {
+      const complete = pct === 100 || !!prog.PlayStation.platine;
+      statsHtml += `<div class="jeu-detail-stat"><strong style="color:${platColor('PlayStation')}">${pct}%</strong><span>PlayStation</span>${complete ? `<span class="jeu-detail-stat-badge">${PLATINUM_BADGE_IMG}</span>` : ''}</div>`;
+    }
+  }
+  if (prog.PC && !ffxiv) {
+    const pct = calcPercentSteam(prog.PC);
+    if (pct !== null) statsHtml += `<div class="jeu-detail-stat"><strong style="color:${platColor('PC')}">${pct}%</strong><span>Steam</span>${steamBadgeSpan(pct === 100 ? (prog.PC.steamState === 'full' ? 'full' : 'base') : (prog.PC.steamState === 'base' ? 'base' : 'none'))}</div>`;
+  }
+  if (prog.Xbox) {
+    const pct = calcPercentXbox(prog.Xbox);
+    if (pct !== null) statsHtml += `<div class="jeu-detail-stat"><strong style="color:${XBOX_COLOR}">${pct}%</strong><span>Xbox</span>${pct === 100 ? `<span class="jeu-detail-stat-badge">${MYTHIQUE_BADGE_IMG}</span>` : ''}</div>`;
+  }
+
+  const seen = new Set();
+  const studios = ffxiv ? [] : collapseStudios(jeu.studios || []).filter(c => { if (seen.has(c.name)) return false; seen.add(c.name); return true; });
+  const studiosHtml = studios.map(c => c.logo
+    ? `<div class="jeu-detail-studio-chip"><img src="${esc(c.logo)}" alt="${esc(c.name)}" title="${esc(c.name)}" onerror="jeuDetailStudioLogoFallback(this, ${esc(JSON.stringify(c.name))})"></div>`
+    : `<span class="jeu-detail-studio-name">${esc(c.name)}</span>`
+  ).join('');
+
+  document.getElementById('jeu-detail-info').innerHTML = `
+    <div class="jeu-detail-info-row">
+      <span class="jeu-detail-status-badge"${jeu.arrete ? ' style="background:linear-gradient(135deg,#8a1f1f,#5c1414);border-color:rgba(255,255,255,.25);color:#fff"' : (jeu.occasion ? ' style="background:linear-gradient(135deg,#6d5be0,#43349e);border-color:rgba(255,255,255,.25);color:#fff"' : (jeu.fridayFantasy ? ' style="background:linear-gradient(135deg,#db2777,#831843);border-color:rgba(255,255,255,.25);color:#fff"' : (jeu.enPause ? ' style="background:linear-gradient(135deg,#d97706,#92400e);border-color:rgba(255,255,255,.25);color:#fff"' : (jeu.jeuDuMoment ? ' style="background:linear-gradient(135deg,#0d9488,#0f5952);border-color:rgba(255,255,255,.25);color:#fff"' : ''))))}>${statusLabel}</span>
+      ${platBadgesInlineHtml(jeu.plateformes, jeu.nom)}
+    </div>
+    <div class="jeu-detail-stats-row">
+      ${statsHtml ? `<div class="jeu-detail-stats">${statsHtml}</div>` : '<div></div>'}
+      <div class="jeu-detail-studios">${studiosHtml}</div>
+    </div>
+    ${ffxiv ? '' : gameFrPublicHtml(jeu)}
+  `;
+
+  renderPublicGameRating(jeu);
+
+  document.getElementById('modal-jeu-detail').classList.add('open');
+  document.body.style.overflow = 'hidden';
+
+  const body = document.getElementById('jeu-detail-body');
+  const ach = jeu.achievements || {};
+  let achHtml = '';
+  if (ach.steam && ach.steam.length) {
+    achHtml += `<div class="jeu-detail-section"><div class="jeu-detail-section-head">🎯 Succès Steam</div>${(ach.steamGroups && ach.steamGroups.length > 1) ? steamSetsHtml(ach.steam, ach.steamGroups) : achievementGridHtml(ach.steam, 'steam')}</div>`;
+  }
+  if (ach.psn && ach.psn.length) {
+    achHtml += `<div class="jeu-detail-section"><div class="jeu-detail-section-head">🏆 Trophées PlayStation</div>${psnTrophyGroupsHtml(ach.psn, ach.psnGroups)}</div>`;
+  }
+  if (ach.xbox && ach.xbox.length) {
+    achHtml += `<div class="jeu-detail-section"><div class="jeu-detail-section-head">🎮 Succès Xbox</div>${achievementGridHtml(ach.xbox, 'xbox')}</div>`;
+  }
+  if (ach.switch && ach.switch.length) {
+    achHtml += `<div class="jeu-detail-section"><div class="jeu-detail-section-head">🎮 Succès (via tâches)</div>${achievementGridHtml(ach.switch, 'switch')}</div>`;
+  }
+  if (!achHtml) achHtml = `<div class="jeu-detail-empty">Pas de détail de succès disponible pour ce jeu.</div>`;
+
+  if (ffxiv) {
+    body.innerHTML = `
+      <div class="jeu-detail-tabs">
+        <button class="jeu-detail-tab-btn active" onclick="switchJeuDetailTab('ingame', this)">🎮 In-game</button>
+        <button class="jeu-detail-tab-btn" onclick="switchJeuDetailTab('succes', this)">🏆 Succès</button>
+      </div>
+      <div class="jeu-detail-tab-pane active" id="jeu-detail-tab-ingame"></div>
+      <div class="jeu-detail-tab-pane" id="jeu-detail-tab-succes">${achHtml}</div>
+    `;
+    renderFfxivIngame(jeu.ffxiv);
+  } else if (isEsoGame(jeu.nom) && jeu.eso && jeu.eso.achievements && (jeu.eso.achievements.achievements || []).length) {
+    body.innerHTML = `
+      <div class="jeu-detail-tabs">
+        <button class="jeu-detail-tab-btn active" onclick="switchJeuDetailTab('ingame', this)">🎮 In-game</button>
+        <button class="jeu-detail-tab-btn" onclick="switchJeuDetailTab('succes', this)">🏆 Plateformes</button>
+      </div>
+      <div class="jeu-detail-tab-pane active" id="jeu-detail-tab-ingame">${esoIngameHtml(jeu.eso.achievements)}</div>
+      <div class="jeu-detail-tab-pane" id="jeu-detail-tab-succes">${achHtml}</div>
+    `;
+  } else {
+    body.innerHTML = achHtml;
+  }
+}
+
+// Onglet « In-game » d'Elder Scrolls Online — les succès INTERNES du jeu (addon en jeu), dans le même explorateur que l'éditeur local : catégories, sous-catégories, obtenus ET non
+// obtenus. Tout est déjà dans jeu.eso.achievements (liste complète publiée, voir pourSitePublic dans js/eso.js), aucun appel réseau ici.
+function esoIngameHtml(a) {
+  const pct = a.total ? Math.round(a.earned / a.total * 100) : 0;
+  const nombre = (n) => Number(n || 0).toLocaleString('fr-FR');
+  const flat = (a.achievements || []).map(x => ({ ...x, groupId: x.category || 'Autre' }));
+  const groups = [...new Set(flat.map(x => x.groupId))].map(name => ({ id: name, name }));
+  return `<div class="jeu-detail-section"><div class="jeu-detail-section-head">🏆 Succès du jeu — ${pct}% · ${nombre(a.earned)} / ${nombre(a.total)} · ${nombre(a.earnedPoints)} / ${nombre(a.totalPoints)} points${a.characterName ? ' · ' + esc(a.characterName) : ''}</div>${achievementExplorerHtml(flat, groups, 'eso')}</div>`;
+}
+
+function switchJeuDetailTab(tab, btn) {
+  document.querySelectorAll('.jeu-detail-tab-btn').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.jeu-detail-tab-pane').forEach(p => p.classList.remove('active'));
+  btn.classList.add('active');
+  const pane = document.getElementById('jeu-detail-tab-' + tab);
+  if (pane) pane.classList.add('active');
+}
+
+const FFXIV_ROLE_LABELS = { tank: 'Tank', healer: 'Healer', melee: 'Mêlée', ranged: 'Distance physique', caster: 'Distance magique', craft: 'Artisanat', gather: 'Récolte' };
+const FFXIV_ROLE_ORDER = ['tank', 'healer', 'melee', 'ranged', 'caster', 'craft', 'gather'];
+const FFXIV_ROLE_COLORS = { tank: '#3B82F6', healer: '#22C55E', melee: '#EF4444', ranged: '#F59E0B', caster: '#A855F7', craft: '#8B99A6', gather: '#8B99A6' };
+
+let _ffxivActivePanel = null;
+let _ffxivHfList = [];
+let _ffxivCurrentData = null;
+
+// Onglet "in-game" FFXIV — tout est déjà dans le JSON synchronisé
+// (jeu.ffxiv), aucun appel réseau ici contrairement au panneau local.
+// Photo = jobs, icônes = montures/mascottes, un seul panneau ouvert à la fois.
+// Bannière personnage FFXIV — inspirée de la bannière de profil du
+// Lodestone : portrait à droite, tous les niveaux de job visibles d'un
+// coup à gauche. Tout est déjà dans jeu.ffxiv (synchronisé), pas de
+// polling nécessaire ici contrairement au panneau local.
+function ffxivBannerHtml(d) {
+  const p = d.profile || {};
+  return `<div class="ffxiv-banner">
+    <div class="ffxiv-banner-info">
+      <div class="ffxiv-banner-name">${esc(p.name || '')}</div>
+      ${p.title ? `<div class="ffxiv-banner-title">${esc(p.title)}</div>` : ''}
+      <div class="ffxiv-banner-meta">
+        ${p.world ? `<span>🌐 ${esc(p.world)}</span>` : ''}
+        ${p.freeCompany ? `<span>🏠 ${esc(p.freeCompany)}</span>` : ''}
+        ${d.updatedAt ? `<span style="opacity:.65">Mis à jour le ${new Date(d.updatedAt).toLocaleDateString('fr-FR')}</span>` : ''}
+      </div>
+      ${ffxivMiniJobsHtml(d)}
+    </div>
+    ${(p.portrait || p.avatar) ? `<div class="ffxiv-banner-portrait">
+      <img src="${esc(p.portrait || p.avatar)}" alt="">
+      ${p.activeJobLevel ? `<div class="ffxiv-banner-active">
+        <div class="ffxiv-banner-active-lvl">Niv. ${p.activeJobLevel}</div>
+        ${p.activeJobIcon ? `<img class="ffxiv-banner-active-icon" src="${esc(p.activeJobIcon)}" alt="">` : ''}
+      </div>` : ''}
+    </div>` : ''}
+  </div>`;
+}
+
+function ffxivMiniJobIconFallback(el, abbr) {
+  const span = document.createElement('span');
+  span.className = 'ffxiv-mini-job-fallback';
+  span.textContent = abbr;
+  el.replaceWith(span);
+}
+
+function ffxivMiniJobsHtml(d) {
+  const combat = (d.jobs || []).filter(j => ['tank', 'healer', 'melee', 'ranged', 'caster'].includes(j.role));
+  const crafting = (d.jobs || []).filter(j => ['craft', 'gather'].includes(j.role));
+  const miniJob = j => `<div class="ffxiv-mini-job" title="${esc(j.abbr)} · niveau ${j.level || 0}">${j.icon ? `<img src="${esc(j.icon)}" alt="${esc(j.abbr)}" onerror="ffxivMiniJobIconFallback(this, ${esc(JSON.stringify(j.abbr))})">` : `<span class="ffxiv-mini-job-fallback">${esc(j.abbr)}</span>`}<span>${j.level || '—'}</span></div>`;
+  let special = '';
+  if (d.eureka) special += `<div class="ffxiv-mini-job" title="Eureka · niveau ${d.eureka.level}">${d.eureka.icon ? `<img src="${esc(d.eureka.icon)}" alt="Eureka" onerror="ffxivMiniJobIconFallback(this, 'EU')">` : `<span class="ffxiv-mini-job-fallback" style="color:var(--go)">EU</span>`}<span>${d.eureka.level}</span></div>`;
+  if (d.bozja) special += `<div class="ffxiv-mini-job" title="Bozja · niveau ${d.bozja.level}">${d.bozja.icon ? `<img src="${esc(d.bozja.icon)}" alt="Bozja" onerror="ffxivMiniJobIconFallback(this, 'BZ')">` : `<span class="ffxiv-mini-job-fallback" style="color:var(--go)">BZ</span>`}<span>${d.bozja.level}</span></div>`;
+  if (d.lunule) special += `<div class="ffxiv-mini-job" title="Île de Lunule · niveau de savoir ${d.lunule.level}">${d.lunule.icon ? `<img src="${esc(d.lunule.icon)}" alt="Lunule" onerror="ffxivMiniJobIconFallback(this, '🌙')">` : `<span class="ffxiv-mini-job-fallback" style="color:var(--go)">🌙</span>`}<span>${d.lunule.level}</span></div>`;
+  return `<div class="ffxiv-banner-jobs">
+    <div class="ffxiv-banner-jobs-row">${combat.map(miniJob).join('')}</div>
+    <div class="ffxiv-banner-jobs-row">${crafting.map(miniJob).join('')}${special}</div>
+  </div>`;
+}
+
+// Onglet "in-game" simplifié : les jobs sont dans la bannière, il ne reste
+// ici que les "faux onglets" hauts faits/montures/mascottes.
+function renderFfxivIngame(d) {
+  const pane = document.getElementById('jeu-detail-tab-ingame');
+  if (!pane) return;
+  _ffxivCurrentData = d;
+  _ffxivActivePanel = null;
+  pane.innerHTML = `
+    <div class="ffxiv-triggers-row">
+      <button class="ffxiv-trigger-btn" data-panel="hf" onclick="toggleFfxivPanel('hf')">🏆 Hauts faits</button>
+      <button class="ffxiv-trigger-btn" data-panel="mounts" onclick="toggleFfxivPanel('mounts')">🐴 Montures (${(d.mounts || []).length})</button>
+      <button class="ffxiv-trigger-btn" data-panel="minions" onclick="toggleFfxivPanel('minions')">🐾 Mascottes (${(d.minions || []).length})</button>
+    </div>
+    <div class="ffxiv-panel" id="ffxiv-panel-content"></div>`;
+  toggleFfxivPanel('hf'); // les hauts faits obtenus s'ouvrent directement, pas besoin de cliquer
+}
+
+function toggleFfxivPanel(panel) {
+  _ffxivActivePanel = (_ffxivActivePanel === panel) ? null : panel;
+  document.querySelectorAll('.ffxiv-trigger-btn[data-panel]').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.panel === _ffxivActivePanel);
+  });
+  const box = document.getElementById('ffxiv-panel-content');
+  if (!box || !_ffxivCurrentData) return;
+  if (!_ffxivActivePanel) { box.innerHTML = ''; return; }
+  if (_ffxivActivePanel === 'mounts') box.innerHTML = ffxivCollectHtml(_ffxivCurrentData.mounts, 'Aucune monture récupérée.');
+  else if (_ffxivActivePanel === 'minions') box.innerHTML = ffxivCollectHtml(_ffxivCurrentData.minions, 'Aucune mascotte récupérée.');
+  else if (_ffxivActivePanel === 'hf') { box.innerHTML = `<div id="ffxiv-hf-section"></div>`; renderFfxivAchievements(); }
+}
+
+function ffxivCollectHtml(list, emptyLabel) {
+  return (list && list.length)
+    ? `<div class="ffxiv-collect-grid">${list.map(m => `<div class="ffxiv-collect-item">${m.icon ? `<img src="${esc(m.icon)}" alt="">` : ''}<span title="${esc(m.name)}">${esc(m.name)}</span></div>`).join('')}</div>`
+    : `<div class="jeu-detail-empty">${emptyLabel}</div>`;
+}
+
+// ── Explorateur de succès par catégorie / sous-catégorie / liste — même composant que le panneau local (voir achievementExplorerHtml dans tasks-editor.html) : une vraie
+// navigation, obtenus ET non obtenus, avec une ligne des derniers débloqués au-dessus. 3 colonnes (catégorie / sous-catégorie / liste) si les données ont une vraie
+// sous-catégorie (ESO, via l'addon), 2 sinon (FFXIV : pas de sous-catégorie côté Lodestone) — déduit des données. Filtre « Tous / Manquants » pour ESO. Pas de fiche dépliable
+// (celle de FFXIV vient d'un catalogue chargé seulement en local).
+const ESO_CATEGORY_ICON = {
+  'Personnage': '🧝', 'Joueur contre Joueur': '⚔️', 'Artisanat': '🛠️',
+  'Donjons': '🗝️', 'Donjons de Pack de jeu': '🗝️', 'Épreuves': '🐲', 'Arènes': '🛡️',
+  'Exploration': '🧭', 'Quêtes': '📜', 'Marché nocturne': '🌙', 'Archive infinie': '📚',
+  'Hébergement': '🏠', 'Événements des fêtes': '🎉', 'Solstice': '☀️', 'Saisons récentes': '🗓️',
+  'Necrom': '💀', 'Greymoor': '🩸', 'Elsweyr': '🐉', 'Summerset': '🌊', 'Morrowind': '🌋',
+  'Murkmire': '🐊', 'Clockwork City': '⚙️', 'Imperial City': '🏛️', 'Orsinium': '🪓',
+  'Dragonhold': '🏔️', 'Markarth': '⛏️', 'Deadlands': '🔥', 'Blackwood': '🐍',
+  'High Isle': '⛵', 'Gold Road': '🛤️', 'Firesong': '🎶', 'Thieves Guild': '🗡️', 'Dark Brotherhood': '🔪'
+};
+const FFXIV_CATEGORY_ICON = {
+  'Combats': '⚔️', 'JcJ': '🚩', 'Personnage': '🧑', 'Objets': '🎒',
+  'Synthèse et récolte': '🛠️', 'Quêtes': '📜', 'Exploration': '🧭', 'Grandes compagnies': '🎖️'
+};
+function achExplorerCategoryIcon(kind, name) { return (kind === 'eso' ? ESO_CATEGORY_ICON : FFXIV_CATEGORY_ICON)[name] || '📖'; }
+// Certains noms de catégorie / sous-catégorie ESO portent un suffixe de marquage grammatical interne au jeu (ex : « Marché nocturne^md ») à ne jamais afficher tel quel — et
+// « General » (sous-catégorie par défaut côté jeu) se traduit en « Général ».
+function cleanAchLabel(s) {
+  let t = String(s || '').replace(/\^\w+$/, '').trim();
+  if (t === 'General') t = 'Général';
+  return t;
+}
+function jsStr(s) { return String(s || '').replace(/\\/g, '\\\\').replace(/'/g, "\\'"); }
+
+let _achExplorer = { kind: 'ffxiv', achievements: [], groups: [], hasSubcats: false, catId: null, subcatId: null, filter: 'all' };
+function achievementExplorerHtml(achievements, groups, kind) {
+  if (!achievements || !achievements.length) return `<div class="jeux-empty">Aucune donnée disponible.</div>`;
+  const groupList = (groups && groups.length) ? groups : [{ id: 'default', name: kind === 'eso' ? 'Succès' : 'Hauts faits' }];
+  const hasSubcats = achievements.some(a => a.subcategory);
+  _achExplorer = { kind, achievements, groups: groupList, hasSubcats, catId: groupList[0].id, subcatId: null, filter: 'all' };
+  if (hasSubcats) {
+    const subs = achExplorerSubcatList(_achExplorer.catId);
+    _achExplorer.subcatId = subs[0] ? subs[0].id : null;
+  }
+  requestAnimationFrame(fitAchExplorerRecentRow);
+  const toolbar = kind === 'eso' ? `<div class="ach-explorer-toolbar" id="ach-explorer-toolbar">${achExplorerToolbarHtml()}</div>` : '';
+  return `<div class="ach-explorer">${achExplorerRecentHtml()}${toolbar}<div id="ach-explorer-columns">${achExplorerColumnsHtml()}</div></div>`;
+}
+function achExplorerToolbarHtml() {
+  const all = _achExplorer.achievements.length;
+  const missing = _achExplorer.achievements.filter(a => !a.earned).length;
+  const on = f => _achExplorer.filter === f ? ' on' : '';
+  return `<div class="bib-segmented">
+    <button class="bib-seg-btn${on('all')}" onclick="setAchExplorerFilter('all')">Tous (${all})</button>
+    <button class="bib-seg-btn${on('missing')}" onclick="setAchExplorerFilter('missing')">Manquants (${missing})</button>
+  </div>`;
+}
+function achExplorerRefreshColumns() {
+  const box = document.getElementById('ach-explorer-columns');
+  if (box) box.innerHTML = achExplorerColumnsHtml();
+}
+function setAchExplorerFilter(filter) {
+  _achExplorer.filter = filter;
+  const root = document.querySelector('.ach-explorer');
+  if (root) root.classList.toggle('only-missing', filter === 'missing');
+  const tb = document.getElementById('ach-explorer-toolbar');
+  if (tb) tb.innerHTML = achExplorerToolbarHtml();
+  achExplorerRefreshColumns();
+}
+// N'affiche dans la ligne « derniers succès débloqués » que les cartes qui tiennent entièrement sur une ligne (largeur de carte et espacement fixes, voir
+// .ach-explorer-recent-item / -row) ; les autres sont retirées du DOM, le centrage CSS recentre celles qui restent.
+function fitAchExplorerRecentRow() {
+  const row = document.querySelector('.ach-explorer-recent-row');
+  if (!row || !row.children.length) return;
+  const ITEM_WIDTH = 260, GAP = 12;
+  const fitCount = Math.max(1, Math.floor((row.clientWidth + GAP) / (ITEM_WIDTH + GAP)));
+  Array.from(row.children).slice(fitCount).forEach(el => el.remove());
+}
+function findAchExplorerGroupName(groupId) {
+  const g = _achExplorer.groups.find(x => x.id === groupId);
+  return g ? g.name : '';
+}
+function achExplorerRecentHtml() {
+  const recent = _achExplorer.achievements
+    .filter(a => a.earned && a.date)
+    .sort((a, b) => (b.date || 0) - (a.date || 0))
+    .slice(0, 20);
+  if (!recent.length) return '';
+  return `<div class="ach-explorer-recent">
+    <div class="ach-explorer-recent-title">🕐 Derniers succès débloqués</div>
+    <div class="ach-explorer-recent-row">${recent.map(a => `
+      <div class="ach-explorer-recent-item" onclick="achExplorerJumpTo('${jsStr(a.groupId || 'default')}', ${a.subcategory ? `'${jsStr(a.subcategory)}'` : 'null'})">
+        ${a.icon
+          ? `<img class="ach-explorer-recent-icon-img" src="${esc(a.icon)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='<div class=&quot;ach-explorer-recent-icon&quot;>${achExplorerCategoryIcon(_achExplorer.kind, findAchExplorerGroupName(a.groupId))}</div>'">`
+          : `<div class="ach-explorer-recent-icon">${achExplorerCategoryIcon(_achExplorer.kind, findAchExplorerGroupName(a.groupId))}</div>`}
+        <div style="min-width:0">
+          <div class="ach-explorer-recent-name">${esc(a.name)}${a.points ? `<span class="ach-explorer-ach-points">${a.points} pts</span>` : ''}</div>
+          <div class="ach-explorer-recent-date">${new Date(a.date).toLocaleDateString('fr-FR')}</div>
+        </div>
+      </div>`).join('')}</div>
+  </div>`;
+}
+function achExplorerJumpTo(catId, subcatId) {
+  _achExplorer.catId = catId;
+  if (_achExplorer.hasSubcats) {
+    const subs = achExplorerSubcatList(catId);
+    _achExplorer.subcatId = subcatId && subs.some(s => s.id === subcatId) ? subcatId : (subs[0] ? subs[0].id : null);
+  }
+  achExplorerRefreshColumns();
+}
+function achExplorerCategoryList() {
+  return _achExplorer.groups.map(g => {
+    const items = _achExplorer.achievements.filter(a => (a.groupId || 'default') === g.id);
+    return { id: g.id, name: cleanAchLabel(g.name), count: items.length, earned: items.filter(a => a.earned).length };
+  }).filter(c => c.count > 0);
+}
+function achExplorerSubcatList(catId) {
+  const items = _achExplorer.achievements.filter(a => (a.groupId || 'default') === catId);
+  const order = [];
+  items.forEach(a => { const s = a.subcategory || 'General'; if (!order.includes(s)) order.push(s); });
+  return order.map(s => {
+    const subItems = items.filter(a => (a.subcategory || 'General') === s);
+    return { id: s, name: cleanAchLabel(s), count: subItems.length, earned: subItems.filter(a => a.earned).length };
+  });
+}
+function achExplorerAchievementList() {
+  const items = _achExplorer.achievements.filter(a => (a.groupId || 'default') === _achExplorer.catId);
+  if (!_achExplorer.hasSubcats) return items;
+  return items.filter(a => (a.subcategory || 'General') === _achExplorer.subcatId);
+}
+function achExplorerColHtml(items, activeId, onClickFn) {
+  return items.map(it => {
+    const pct = it.count ? Math.round(it.earned / it.count * 100) : 0;
+    return `<div class="ach-explorer-col-item ${it.id === activeId ? 'active' : ''}" onclick="${onClickFn}('${jsStr(it.id)}')">
+      <span class="ach-explorer-col-item-icon">${achExplorerCategoryIcon(_achExplorer.kind, it.name)}</span>
+      <div style="flex:1;min-width:0">
+        <div class="ach-explorer-col-item-name">${esc(it.name)}</div>
+        <div class="ach-explorer-col-item-bar"><div class="ach-explorer-col-item-bar-fill" style="width:${pct}%"></div></div>
+      </div>
+      <span class="ach-explorer-col-item-count">${it.earned}/${it.count}</span>
+    </div>`;
+  }).join('');
+}
+function achExplorerColumnsHtml() {
+  const cats = achExplorerCategoryList();
+  const cols = [`<div class="ach-explorer-col">${achExplorerColHtml(cats, _achExplorer.catId, 'selectAchExplorerCat')}</div>`];
+  if (_achExplorer.hasSubcats) {
+    const subs = achExplorerSubcatList(_achExplorer.catId);
+    cols.push(`<div class="ach-explorer-col">${achExplorerColHtml(subs, _achExplorer.subcatId, 'selectAchExplorerSubcat')}</div>`);
+  }
+  const list = achExplorerAchievementList();
+  cols.push(`<div class="ach-explorer-col ach-explorer-col-list">${achExplorerAchievementListHtml(list)}</div>`);
+  const gridCols = cols.length === 3 ? '220px 220px 1fr' : '240px 1fr';
+  return `<div class="ach-explorer-columns" style="grid-template-columns:${gridCols}">${cols.join('')}</div>`;
+}
+function achExplorerAchievementListHtml(list) {
+  if (_achExplorer.filter === 'missing') list = list.filter(a => !a.earned);
+  if (!list.length) return _achExplorer.filter === 'missing'
+    ? `<div class="jeux-empty">Aucun manquant ici — tout est validé 🎉</div>`
+    : `<div class="jeux-empty">Aucun succès dans cette catégorie.</div>`;
+  const sorted = list.slice().sort((a, b) => (b.earned ? 1 : 0) - (a.earned ? 1 : 0));
+  return sorted.map(a => {
+    // Vraie icône par succès : FFXIV (Lodestone) et ESO (icône du jeu en PNG, hébergée sur ce site dans eso-icones/ — adresse déjà publiée dans « icon »). Repli sur le badge obtenu / verrouillé si absente ou si elle ne charge pas.
+    const iconHtml = a.icon
+      ? `<div class="ach-explorer-ach-icon-wrap">
+          <img class="ach-explorer-ach-icon" src="${esc(a.icon)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentElement.outerHTML='<div class=&quot;ach-explorer-ach-badge ${a.earned ? 'earned' : 'locked'}&quot;>${a.earned ? '✓' : '🔒'}</div>'">
+          <span class="ach-explorer-ach-icon-badge ${a.earned ? 'earned' : 'locked'}">${a.earned ? '✓' : '🔒'}</span>
+        </div>`
+      : `<div class="ach-explorer-ach-badge ${a.earned ? 'earned' : 'locked'}">${a.earned ? '✓' : '🔒'}</div>`;
+    return `
+    <div class="ach-explorer-ach-row ${a.earned ? 'earned' : 'locked'}">
+      ${iconHtml}
+      <div style="flex:1;min-width:0">
+        <div class="ach-explorer-ach-name">${esc(a.name)}${a.points ? `<span class="ach-explorer-ach-points">${a.points} pts</span>` : ''}</div>
+        ${a.description ? `<div class="ach-explorer-ach-desc">${esc(a.description)}</div>` : ''}
+        ${a.earned && a.date ? `<div class="ach-explorer-ach-date">Obtenu le ${new Date(a.date).toLocaleDateString('fr-FR')}</div>` : ''}
+      </div>
+    </div>`;
+  }).join('');
+}
+function selectAchExplorerCat(catId) { achExplorerJumpTo(catId, null); }
+function selectAchExplorerSubcat(subcatId) {
+  _achExplorer.subcatId = subcatId;
+  achExplorerRefreshColumns();
+}
+
+function renderFfxivAchievements() {
+  const section = document.getElementById('ffxiv-hf-section');
+  if (!section || !_ffxivCurrentData) return;
+  const a = _ffxivCurrentData.achievements || {};
+  const head = `<div class="jeu-detail-section-head">🏆 Hauts faits${a.earned !== null && a.earned !== undefined ? ` — ${a.earned}${a.total ? ` / ~${a.total}` : ''}` : ''}${a.points ? ` · ${esc(a.points)}` : ''}</div>`;
+  if (a.categories && a.categories.length) {
+    const flat = [];
+    a.categories.forEach(c => c.achievements.forEach(x => flat.push({ ...x, groupId: c.id })));
+    const groups = a.categories.map(c => ({ id: c.id, name: c.name }));
+    section.innerHTML = head + achievementExplorerHtml(flat, groups, 'ffxiv');
+  } else {
+    _ffxivHfList = (a.recent || []).slice().sort((x, y) => (y.date || 0) - (x.date || 0));
+    section.innerHTML = `${head}<input type="text" class="ffxiv-hf-search" placeholder="Rechercher un haut fait..." oninput="filterFfxivHf(this.value)"><div id="ffxiv-hf-list">${ffxivHfRowsHtml(_ffxivHfList)}</div>`;
+  }
+}
+function ffxivHfRowsHtml(list) {
+  return list.length
+    ? `<div class="ffxiv-hf-grid">${list.map(h => `<div class="ffxiv-hf-row">
+        ${h.icon
+          ? `<img class="ffxiv-hf-icon" src="${esc(h.icon)}" alt="" onerror="this.outerHTML='<div class=&quot;ffxiv-hf-icon&quot;>🏆</div>'">`
+          : `<div class="ffxiv-hf-icon">🏆</div>`}
+        <div class="ffxiv-hf-text">
+          <div class="ffxiv-hf-name" title="${esc(h.name)}">${esc(h.name)}</div>
+          <div class="ffxiv-hf-date">${h.date ? new Date(h.date).toLocaleDateString('fr-FR') : ''}${(h.date && h.points !== undefined && h.points !== null) ? ' · ' : ''}${(h.points !== undefined && h.points !== null) ? `${h.points} pts` : ''}</div>
+        </div>
+      </div>`).join('')}</div>`
+    : `<div class="jeu-detail-empty">Aucun haut fait récupéré.</div>`;
+}
+function filterFfxivHf(q) {
+  const box = document.getElementById('ffxiv-hf-list');
+  if (!box) return;
+  const qn = q.toLowerCase().trim();
+  const filtered = qn ? _ffxivHfList.filter(h => h.name.toLowerCase().includes(qn)) : _ffxivHfList;
+  box.innerHTML = filtered.length ? ffxivHfRowsHtml(filtered) : `<div class="jeu-detail-empty">Aucun résultat pour "${esc(q)}".</div>`;
+}
+
+function closeJeuDetailModal() {
+  document.getElementById('modal-jeu-detail').classList.remove('open');
+  document.body.style.overflow = '';
+  if (document.documentElement.classList.contains('embed')) parent.postMessage({ type: 'fermer-jeu' }, '*');
+}
+
+// Où que la souris survole la popup (même la bannière/jaquette, fixes),
+// la molette fait défiler la liste de succès/trophées — jamais la page
+// derrière.
+document.getElementById('modal-jeu-detail').addEventListener('wheel', (e) => {
+  const feed = document.getElementById('jeu-detail-body');
+  if (!feed) return;
+  feed.scrollTop += e.deltaY;
+  e.preventDefault();
+}, { passive: false });
+
+function achievementGridHtml(list, kind) {
+  if (!list || !list.length) return `<div class="jeux-empty">Aucune donnée disponible.</div>`;
+  const CHECK_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>';
+  const LOCK_SVG = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 1a5 5 0 0 0-5 5v3H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-9a2 2 0 0 0-2-2h-1V6a5 5 0 0 0-5-5zm-3 8V6a3 3 0 0 1 6 0v3z"/></svg>';
+  const sorted = list.slice().sort((a, b) => (b.earned ? 1 : 0) - (a.earned ? 1 : 0));
+  return `<div class="jeu-detail-ach-grid">${sorted.map(a => {
+    const icon = kind === 'steam' ? (a.earned ? a.iconEarned : a.iconLocked) : a.icon;
+    const secret = kind === 'psn' && a.hidden && !a.earned;
+    const name = secret ? 'Trophée secret' : (a.name || '');
+    const desc = secret ? "Débloque-le pour découvrir de quoi il s'agit." : (a.description || '');
+    const iconHtml = icon
+      ? `<img src="${esc(icon)}" alt="" onerror="this.style.visibility='hidden'">`
+      : (kind === 'switch' ? `<div class="jeu-detail-ach-noicon">🏆</div>` : `<img src="" alt="" style="visibility:hidden">`);
+    return `<div class="jeu-detail-ach ${a.earned ? 'earned' : 'locked'}">
+      <div class="jeu-detail-ach-icon-wrap">
+        ${iconHtml}
+        <span class="jeu-detail-ach-badge ${a.earned ? 'earned' : 'locked'}" title="${a.earned ? 'Obtenu' : 'Verrouillé'}">${a.earned ? CHECK_SVG : LOCK_SVG}</span>
+      </div>
+      <div class="jeu-detail-ach-text">
+        <div class="jeu-detail-ach-name">${esc(name)}${kind === 'psn' && a.type ? ` <span style="color:var(--mu)">· ${esc(a.type)}</span>` : ''}</div>
+        <div class="jeu-detail-ach-desc">${esc(desc)}</div>
+      </div>
+      ${typeof a.points === 'number' ? `<span class="jeu-detail-ach-points">${a.points} G</span>` : ''}
+    </div>`;
+  }).join('')}</div>`;
+}
+
+// Regroupement des trophées PSN par extension — grille de cartes cliquables
+// (icône officielle Sony par groupe), même geste que les jaquettes de jeux.
+let _psnGroupsData = { trophies: [], groups: [] };
+function psnTrophyGroupsHtml(trophies, groups) {
+  if (!trophies || !trophies.length) return `<div class="jeux-empty">Aucune donnée disponible.</div>`;
+  const groupList = (groups && groups.length) ? groups : [{ id: 'default', name: 'Trophées' }];
+  _psnGroupsData = { trophies, groups: groupList };
+  return `<div class="psn-group-grid">${groupList.map(g => {
+    const groupTrophies = trophies.filter(t => (t.groupId || 'default') === g.id);
+    if (!groupTrophies.length) return '';
+    const earnedCount = groupTrophies.filter(t => t.earned).length;
+    const pct = Math.round(earnedCount / groupTrophies.length * 100);
+    return `<div class="psn-group-card" onclick="openPsnGroupModal('${esc(g.id)}')">
+      <div class="psn-group-card-cover">${g.icon ? `<img src="${esc(g.icon)}" alt="" onerror="this.style.visibility='hidden'">` : ''}</div>
+      <div class="psn-group-card-overlay">
+        <div class="psn-group-card-name">${esc(g.name)}</div>
+        <div class="psn-group-card-progress">${earnedCount}/${groupTrophies.length} · ${pct}%</div>
+        <div class="psn-group-card-bar"><div class="psn-group-card-bar-fill" style="width:${pct}%"></div></div>
+      </div>
+    </div>`;
+  }).join('')}</div>`;
+}
+function openPsnGroupModal(groupId) {
+  const g = _psnGroupsData.groups.find(x => x.id === groupId);
+  const groupTrophies = _psnGroupsData.trophies.filter(t => (t.groupId || 'default') === groupId);
+  if (!g) return;
+  const earnedCount = groupTrophies.filter(t => t.earned).length;
+  document.getElementById('psn-group-modal-header').innerHTML = `
+    <div class="psn-group-modal-cover">${g.icon ? `<img src="${esc(g.icon)}" alt="">` : '🏆'}</div>
+    <div>
+      <div class="psn-group-modal-title">${esc(_psnGroupsData.kind === 'steam' ? steamSetTitle(g) : g.name)}</div>
+      <div class="psn-group-modal-sub">${_psnGroupsData.kind === 'steam' ? steamSetModalSub(g, earnedCount, groupTrophies.length) : `${earnedCount}/${groupTrophies.length} trophées obtenus`}</div>
+    </div>`;
+  document.getElementById('psn-group-modal-body').innerHTML = achievementGridHtml(groupTrophies, _psnGroupsData.kind === 'steam' ? 'steam' : 'psn');
+  document.getElementById('modal-psn-group').classList.add('open');
+}
+function closePsnGroupModal() { document.getElementById('modal-psn-group').classList.remove('open'); }
+
+// ── Ensembles de succès Steam (bêta du client Steam) : le jeu de base et chaque DLC ont leur propre carte et leur progression,
+// comme les extensions des trophées PlayStation. Les DLC non possédés restent consultables mais ne comptent pas dans la
+// progression (comme sur la page des succès de Steam) — le serveur envoie déjà les chiffres : groups = [{ id, name, kind
+// 'base' | 'dlc' | 'set', owned, total, earned, dlcName, icon }] et chaque succès porte son groupId.
+// Titre d'une carte d'ensemble : « Jeu de base », « DLC : <nom du DLC> » (le type n'est plus répété en pastille en haut de la carte), ou le nom de l'ensemble.
+function steamSetTitle(g) {
+  const name = g.name || '';
+  if (g.kind === 'dlc') return /^dlc\b/i.test(name) ? name : 'DLC : ' + name;
+  return name;
+}
+function steamSetModalSub(g, earned, total) {
+  if (g.owned === false) return `${total} succès · DLC non possédé — non compté dans ta progression`;
+  return `${earned}/${total} succès obtenus`;
+}
+function steamSetsHtml(achievements, groups) {
+  const list = (groups || []).filter(g => g.total > 0).sort((a, b) => (a.owned === false ? 1 : 0) - (b.owned === false ? 1 : 0));
+  _psnGroupsData = { trophies: achievements || [], groups: list, kind: 'steam' };
+  const counted = list.filter(g => g.owned !== false);
+  const earned = counted.reduce((n, g) => n + (g.earned || 0), 0);
+  const total = counted.reduce((n, g) => n + (g.total || 0), 0);
+  const pct = total ? Math.round(earned / total * 100) : 0;
+  const locked = list.length - counted.length;
+  const kinds = new Set(counted.map(g => g.kind));
+  const legend = `<span class="steam-sets-legend"><i class="k-base"></i>Jeu de base${kinds.has('dlc') ? '<i class="k-dlc"></i>DLC' : ''}${kinds.has('set') ? '<i class="k-set"></i>Ensemble' : ''}${locked ? `<i class="k-locked"></i>${locked} non possédé${locked > 1 ? 's' : ''} (hors progression)` : ''}</span>`;
+  const cards = list.map(g => {
+    const isLocked = g.owned === false;
+    const done = !isLocked && g.total > 0 && g.earned === g.total;
+    const p = g.total ? Math.round(g.earned / g.total * 100) : 0;
+    return `<div class="psn-group-card steam-set kind-${esc(g.kind)}${isLocked ? ' locked' : ''}${done ? ' done' : ''}" onclick="openPsnGroupModal('${esc(g.id)}')" title="${esc(g.dlcName || g.name)}">
+      <div class="psn-group-card-cover">${g.icon ? `<img src="${esc(g.icon)}" alt="" onerror="this.style.visibility='hidden'">` : ''}</div>
+      ${g.owned === false ? '' : `<span class="steam-set-badge" title="${done ? (g.kind === 'dlc' ? 'DLC à 100 %' : g.kind === 'set' ? 'Ensemble à 100 %' : 'Jeu de base à 100 %') : 'Pas encore à 100 %'}">${steamSetBadgeSvg(g.kind, done)}</span>`}
+      <div class="psn-group-card-overlay">
+        <div class="psn-group-card-name">${esc(steamSetTitle(g))}</div>
+        ${isLocked
+          ? `<div class="steam-set-locked">🔒 DLC non possédé · ${g.total} succès</div>`
+          : `<div class="psn-group-card-progress">${g.earned}/${g.total} · ${p}%${done ? ' ✓' : ''}</div><div class="psn-group-card-bar"><div class="psn-group-card-bar-fill" style="width:${p}%"></div></div>`}
+      </div>
+    </div>`;
+  }).join('');
+  return `<div class="steam-sets-summary"><span><strong>${earned}/${total}</strong> succès · ${pct}%</span>${legend}</div><div class="psn-group-grid steam-sets">${cards}</div>`;
+}
+
+document.addEventListener('keydown', e => {
+  if (e.key !== 'Escape') return;
+  const psnOpen = document.getElementById('modal-psn-group').classList.contains('open');
+  document.querySelectorAll('.s-modal.open').forEach(m => m.classList.remove('open'));
+  if (!psnOpen && document.documentElement.classList.contains('embed')) parent.postMessage({ type: 'fermer-jeu' }, '*');
+});
+// Clic sur le fond assombri : ferme la fiche (comme la croix).
+document.getElementById('modal-jeu-detail').addEventListener('click', e => { if (e.target.id === 'modal-jeu-detail') closeJeuDetailModal(); });
+document.getElementById('modal-psn-group').addEventListener('click', e => { if (e.target.id === 'modal-psn-group') closePsnGroupModal(); });
+
+loadJeux();
+</script>
+</body>
+</html>
