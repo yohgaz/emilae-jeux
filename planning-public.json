@@ -1,4 +1,82 @@
 {
-  "events": [],
-  "publishedAt": "2026-12-06T22:37:02.348Z"
+  "events": [
+    {
+      "id": "bbc5cc71-b4c8-42f8-ba8e-bd337850ed5a",
+      "type": "twitch_live",
+      "channel": null,
+      "date": "2026-12-07",
+      "time": "14:00",
+      "gameId": "86f034e74ff04e9bb8c97d58e26a1574",
+      "title": "{ FR PC } Leveling et secondaire !rdv !jeux !rs !ffxiv !eau",
+      "notes": "",
+      "youtubeUrl": null,
+      "youtubeVideoId": null,
+      "durationSeconds": null,
+      "autoPosted": false,
+      "gameNom": "Xenoblade Chronicles_ Definitive Edition - Nintendo Switch 2 Edition",
+      "gameCovers": [
+        "https://images.igdb.com/igdb/image/upload/t_cover_big/coc7me.jpg"
+      ],
+      "liveNow": false
+    },
+    {
+      "id": "4622ab59-c404-4c87-bd03-b458103022ba",
+      "type": "twitch_live",
+      "channel": null,
+      "date": "2026-12-09",
+      "time": null,
+      "gameId": "86f034e74ff04e9bb8c97d58e26a1574",
+      "title": "{ FR PC } On entame la fin de Xenoblade !rdv !jeux !rs !ffxiv !eau",
+      "notes": "",
+      "youtubeUrl": null,
+      "youtubeVideoId": null,
+      "durationSeconds": null,
+      "autoPosted": false,
+      "gameNom": "Xenoblade Chronicles_ Definitive Edition - Nintendo Switch 2 Edition",
+      "gameCovers": [
+        "https://images.igdb.com/igdb/image/upload/t_cover_big/coc7me.jpg"
+      ],
+      "liveNow": false
+    },
+    {
+      "id": "c91b3381-0362-4491-a9e2-e73ddab63b2a",
+      "type": "twitch_live",
+      "channel": null,
+      "date": "2026-12-10",
+      "time": null,
+      "gameId": "86f034e74ff04e9bb8c97d58e26a1574",
+      "title": "{ FR PC } On termine Xenoblade !rdv !jeux !rs !ffxiv !eau",
+      "notes": "",
+      "youtubeUrl": null,
+      "youtubeVideoId": null,
+      "durationSeconds": null,
+      "autoPosted": false,
+      "gameNom": "Xenoblade Chronicles_ Definitive Edition - Nintendo Switch 2 Edition",
+      "gameCovers": [
+        "https://images.igdb.com/igdb/image/upload/t_cover_big/coc7me.jpg"
+      ],
+      "liveNow": false
+    },
+    {
+      "id": "30255014-160b-4094-93b8-312587ea3677",
+      "type": "twitch_live",
+      "channel": null,
+      "date": "2026-12-11",
+      "time": "14:00",
+      "gameId": "f6339030-7625-4b4c-bc0d-c2d7b6e81139",
+      "title": "{ FR PC } Adjuration et aléa !rdv !jeux !rs !ffxiv !eau",
+      "notes": "",
+      "youtubeUrl": null,
+      "youtubeVideoId": null,
+      "durationSeconds": null,
+      "autoPosted": false,
+      "gameNom": "FINAL FANTASY XIV",
+      "gameCovers": [
+        "https://images.igdb.com/igdb/image/upload/t_cover_big/cobl9m.jpg",
+        "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23141_00/48267367-6ce9-4720-9cb4-103e153bed85.png"
+      ],
+      "liveNow": false
+    }
+  ],
+  "publishedAt": "2026-12-07T11:26:24.045Z"
 }
