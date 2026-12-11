@@ -75,7 +75,46 @@
         "https://images.igdb.com/igdb/image/upload/t_cover_big/coc7me.jpg"
       ],
       "liveNow": false
+    },
+    {
+      "id": "dd17a162-6117-4ed1-8829-2215208a3a52",
+      "type": "youtube_video",
+      "channel": "main",
+      "date": "2026-12-12",
+      "time": "17:00",
+      "gameId": "f6339030-7625-4b4c-bc0d-c2d7b6e81139",
+      "title": "Jeu - Episode 05 - Le dédale, premier pas",
+      "notes": "",
+      "youtubeUrl": "https://www.youtube.com/watch?v=CGe43w09CDQ",
+      "youtubeVideoId": "CGe43w09CDQ",
+      "durationSeconds": 5000,
+      "autoPosted": false,
+      "gameNom": "FINAL FANTASY XIV",
+      "gameCovers": [
+        "https://images.igdb.com/igdb/image/upload/t_cover_big/cobl9m.jpg",
+        "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23141_00/48267367-6ce9-4720-9cb4-103e153bed85.png"
+      ],
+      "liveNow": false
+    },
+    {
+      "id": "f438ac99-96d4-4e44-80c3-0ae5394be83d",
+      "type": "youtube_video",
+      "channel": "etpourquoipasg",
+      "date": "2026-12-13",
+      "time": "15:00",
+      "gameId": "95fbc726-b02e-4735-a3d1-63bac458e09b",
+      "title": "Fire Emblem Fortune's Weave — Épisode 5 — Qualification",
+      "notes": "",
+      "youtubeUrl": "https://youtu.be/CRkKpL0YAlw",
+      "youtubeVideoId": "CRkKpL0YAlw",
+      "durationSeconds": 4729,
+      "autoPosted": false,
+      "gameNom": "Fire Emblem: Fortune's Weave",
+      "gameCovers": [
+        "https://atum-img-lp1.cdn.nintendo.net/i/c/db6052670de749f8a9f29748f7f2476f_1024"
+      ],
+      "liveNow": false
     }
   ],
-  "publishedAt": "2026-12-11T14:30:10.310Z"
+  "publishedAt": "2026-12-11T17:41:49.214Z"
 }
