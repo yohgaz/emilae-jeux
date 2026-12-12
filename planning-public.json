@@ -88,7 +88,9 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=CGe43w09CDQ",
       "youtubeVideoId": "CGe43w09CDQ",
       "durationSeconds": 5000,
-      "autoPosted": false,
+      "autoPosted": true,
+      "blueskyScheduled": true,
+      "blueskyScheduleId": "mxj9y6bq5tj6",
       "gameNom": "FINAL FANTASY XIV",
       "gameCovers": [
         "https://images.igdb.com/igdb/image/upload/t_cover_big/cobl9m.jpg",
@@ -109,6 +111,8 @@
       "youtubeVideoId": "CRkKpL0YAlw",
       "durationSeconds": 4729,
       "autoPosted": false,
+      "blueskyScheduled": true,
+      "blueskyScheduleId": "mxj9y4wqzihv",
       "gameNom": "Fire Emblem: Fortune's Weave",
       "gameCovers": [
         "https://atum-img-lp1.cdn.nintendo.net/i/c/db6052670de749f8a9f29748f7f2476f_1024"
@@ -116,5 +120,5 @@
       "liveNow": false
     }
   ],
-  "publishedAt": "2026-12-11T17:41:49.214Z"
+  "publishedAt": "2026-12-12T16:08:48.970Z"
 }
