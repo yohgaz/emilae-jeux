@@ -110,7 +110,7 @@
       "youtubeUrl": "https://youtu.be/CRkKpL0YAlw",
       "youtubeVideoId": "CRkKpL0YAlw",
       "durationSeconds": 4729,
-      "autoPosted": false,
+      "autoPosted": true,
       "blueskyScheduled": true,
       "blueskyScheduleId": "mxj9y4wqzihv",
       "gameNom": "Fire Emblem: Fortune's Weave",
@@ -120,5 +120,5 @@
       "liveNow": false
     }
   ],
-  "publishedAt": "2026-12-12T16:08:48.970Z"
+  "publishedAt": "2026-12-13T21:18:34.640Z"
 }
