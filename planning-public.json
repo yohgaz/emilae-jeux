@@ -19,7 +19,7 @@
         "https://cdn.cloudflare.steamstatic.com/steam/apps/2694490/library_600x900.jpg",
         "https://images.igdb.com/igdb/image/upload/t_cover_big/co8ae0.jpg"
       ],
-      "liveNow": true
+      "liveNow": false
     },
     {
       "id": "7478179e-8be4-42ab-9ef3-d21fabea59ed",
@@ -119,5 +119,5 @@
       "liveNow": false
     }
   ],
-  "publishedAt": "2026-12-14T13:28:00.867Z"
+  "publishedAt": "2026-12-14T15:20:47.176Z"
 }
