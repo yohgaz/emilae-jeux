@@ -321,7 +321,10 @@ const tuile = (j) => {
 // L'adresse d'une image posée en fond (jamais dans le HTML : pas de guillemets à échapper)
 const enFond = (element, url) => { if (element && url) element.style.backgroundImage = `url("${url.replace(/["\\\n]/g, encodeURIComponent)}")`; };
 
-function afficher(D) {
+// La page se met à jour toute seule sur le site local (voir « suivre » en bas) : afficher() est donc rappelée avec de nouvelles données.
+// La bannière tirée au hasard à l'ouverture et les écouteurs ne doivent alors ni changer ni se doubler.
+let banniereChoisie = null, fenetres = {}, ecouteursPoses = false, fenetreOuverte = null;
+function afficher(D, { miseAJour = false } = {}) {
   const plusJoue = D.tous[0];
   const duMoment = D.publiques.find((j) => j.etiquette === 'Jeu du moment');
   const champ = (t, v) => v ? `<div><small>${t}</small><b>${v}</b></div>` : '';
@@ -331,7 +334,8 @@ function afficher(D) {
   const favoris = D.favoris || [], derniers = D.derniers || [];
   // La bannière : à chaque visite, un jeu à 100 % tiré au hasard parmi ceux qui ont une image large
   const larges = D.cent.filter((j) => j.banniere);
-  const banniere = larges[Math.floor(Math.random() * larges.length)];
+  let banniere = larges.find((j) => j.nom === banniereChoisie);
+  if (!banniere) { banniere = larges[Math.floor(Math.random() * larges.length)]; banniereChoisie = banniere ? banniere.nom : null; }
 
   const spot = dernier ? `<div class="spot"><span class="etiq">Dernier 100 %</span><h3>${esc(dernier.nom)}</h3><p><span class="insignes">${dernier.badges.map((b) => BADGES[b]).join('')}</span><span>Terminé le ${jourMois(dernier.date)}${dernier.rarete === null ? '' : ` · ${fmt(dernier.rarete)} % des joueurs`}</span></p></div>` : '';
   const aimes = favoris.length ? `<div class="carte"><div class="etiq">Mes jeux favoris</div><div class="favoris">${favoris.map((j) => `<div title="${esc(j.nom)}">${couverture(j, j.badges.length ? `<div class="badges">${j.badges.map((b) => BADGES[b]).join('')}</div>` : '')}<b>${esc(court(j.nom))}</b></div>`).join('')}</div></div>` : '';
@@ -373,21 +377,32 @@ ${D.rares.length ? `<h2>Exploits<small>les plus rares, avec la part des joueurs 
 
   enFond(document.querySelector('.hero'), banniere && banniere.banniere);
   enFond(document.querySelector('.spot'), dernier && (dernier.banniere || dernier.image));
-  const toast = document.querySelector('.toast');
-  setTimeout(() => toast.classList.add('la'), 900);
-  setTimeout(() => toast.classList.remove('la'), 6500);
+  if (!miseAJour) annoncer(null, 900);          // le petit succès de bienvenue du visiteur, une seule fois
 
   // ── La fenêtre « tout voir » ──
   const legende = `<div class="legende">${[['platine', 'PlayStation'], ['steamBase', 'Steam, jeu de base'], ['steamDlc', 'Steam, DLC'], ['xbox', 'Xbox']].map(([b, nom]) => `<span>${BADGES[b]}${nom}<b>${D.cent.filter((j) => j.badges.includes(b)).length}</b></span>`).join('')}</div>`;
-  const FENETRES = {
+  fenetres = {
     cent: ['Vitrine des 100 %', `${fmt(D.cent.length)} jeux, les plus rares d'abord`, () => legende + `<div class="mur">${D.cent.map((j) => carteCent(j, true)).join('')}</div>`],
     jeux: ['Mes jeux', `${fmt(D.tous.length)} jeux, les plus joués d'abord`, () => `<div class="mur">${D.tous.map(carteJeu).join('')}</div>`]
   };
   const fenetre = document.getElementById('fenetre'), saisie = fenetre.querySelector('input'), corps = fenetre.querySelector('.m-corps');
+  const filtrer = () => { const t = saisie.value.trim().toLowerCase(); for (const f of corps.querySelectorAll('figure')) f.hidden = !f.dataset.nom.includes(t); };
+  if (miseAJour && fenetre.open && fenetreOuverte && fenetres[fenetreOuverte]) {         // fenêtre ouverte pendant la mise à jour : son contenu suit
+    const [titre, sousTitre, contenu] = fenetres[fenetreOuverte];
+    fenetre.querySelector('h3').textContent = titre;
+    fenetre.querySelector('small').textContent = sousTitre;
+    const defile = corps.scrollTop;
+    corps.innerHTML = contenu();
+    filtrer();
+    corps.scrollTop = defile;
+  }
+  if (ecouteursPoses) return;
+  ecouteursPoses = true;
   document.getElementById('p').addEventListener('click', (e) => {
     const c = e.target.closest('[data-ouvre]');
     if (!c) return;
-    const [titre, sousTitre, contenu] = FENETRES[c.dataset.ouvre];
+    const [titre, sousTitre, contenu] = fenetres[c.dataset.ouvre];
+    fenetreOuverte = c.dataset.ouvre;
     fenetre.querySelector('h3').textContent = titre;
     fenetre.querySelector('small').textContent = sousTitre;
     saisie.value = '';
@@ -398,16 +413,94 @@ ${D.rares.length ? `<h2>Exploits<small>les plus rares, avec la part des joueurs 
   });
   fenetre.querySelector('button').addEventListener('click', () => fenetre.close());
   fenetre.addEventListener('click', (e) => { if (e.target === fenetre) fenetre.close(); });       // clic à côté
-  fenetre.addEventListener('close', () => document.body.classList.remove('fenetre'));
-  saisie.addEventListener('input', () => {
-    const t = saisie.value.trim().toLowerCase();
-    for (const f of corps.querySelectorAll('figure')) f.hidden = !f.dataset.nom.includes(t);
-  });
+  fenetre.addEventListener('close', () => { fenetreOuverte = null; document.body.classList.remove('fenetre'); });
+  saisie.addEventListener('input', filtrer);
 }
 
-fetch('profil-public.json?t=' + Date.now())
-  .then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
-  .then(afficher)
+// Le petit bandeau en haut à droite : bienvenue au visiteur, et — sur le site local — ce qui vient de changer (succès, 100 %, nouveau jeu).
+let minuteurToast = null;
+function annoncer(texte, delai = 0) {
+  const toast = document.querySelector('.toast');
+  if (texte) { toast.querySelector('b').textContent = texte[0]; toast.querySelector('small').textContent = texte[1]; }
+  clearTimeout(minuteurToast);
+  minuteurToast = setTimeout(() => { toast.classList.add('la'); minuteurToast = setTimeout(() => toast.classList.remove('la'), 5600); }, delai);
+}
+
+// ── Mise à jour en direct ────────────────────────────────────────────────────────────────────────────────────────
+// Dès que la bibliothèque change (succès ou trophée débloqué, 100 %, nouveau jeu, reconstruction), la page relit ses données et se redessine
+// sans bouger : même défilement, même bannière, fenêtre « tout voir » ouverte mise à jour.
+//  • site LOCAL (/hub/…) : le serveur écrit une ligne dans « flux » à chaque changement → quelques secondes ;
+//  • site EN LIGNE (emilaetv.fr) : le serveur du PC envoie le profil à GitHub à chaque changement, GitHub Pages reconstruit le site (≈ 1 min) ;
+//    la page, ouverte et visible, vérifie toutes les 20 s si le fichier a changé (requête HEAD : quelques centaines d'octets) et ne le
+//    télécharge (90 Ko) que s'il a changé.
+const LOCAL = location.pathname.indexOf('/hub/') === 0;
+const EN_LIGNE = !LOCAL && /^https?:$/.test(location.protocol);
+let derniere = null, signature = null, relecture = false, encore = false;
+const signe = (r) => (r.headers.get('etag') || '') + '|' + (r.headers.get('last-modified') || '') + '|' + (r.headers.get('content-length') || '');
+// Adresse du fichier : en local une valeur unique à chaque fois ; en ligne une valeur par tranche de 20 s (les visiteurs d'une même tranche partagent la réponse).
+const adresseProfil = () => 'profil-public.json?t=' + (LOCAL ? Date.now() : Math.floor(Date.now() / 20000));
+const empreinte = (D) => JSON.stringify({ ...D, majLe: 0 });                  // « Relevé du » change à chaque calcul : on ne compare que le contenu
+function nouveautes(avant, apres) {
+  const connus = (liste, cle) => new Set((liste || []).map(cle));
+  const cent = connus(avant.cent, (j) => j.nom), jeux = connus(avant.tous, (j) => j.nom), succes = connus(avant.derniers, (d) => d.nom + '|' + d.jeu);
+  const c = (apres.cent || []).filter((j) => !cent.has(j.nom));
+  if (c.length) return ['Nouveau 100 % !', c.map((j) => j.nom).join(', ')];
+  const s = (apres.derniers || []).filter((d) => !succes.has(d.nom + '|' + d.jeu));
+  if (s.length) return ['Succès débloqué', s[0].nom + ' · ' + s[0].jeu + (s.length > 1 ? ' (+' + (s.length - 1) + ')' : '')];
+  const j = (apres.tous || []).filter((x) => !jeux.has(x.nom));
+  if (j.length) return ['Nouveau jeu', j.map((x) => x.nom).join(', ')];
+  return null;
+}
+async function rafraichir() {
+  if (relecture) { encore = true; return; }
+  relecture = true;
+  try {
+    const r = await fetch(adresseProfil(), { cache: 'no-store' });
+    if (!r.ok) throw new Error(r.status);
+    const D = await r.json();
+    signature = signe(r);
+    if (derniere === null || empreinte(D) !== empreinte(derniere)) {
+      const dit = derniere && nouveautes(derniere, D);
+      const y = window.scrollY;
+      afficher(D, { miseAJour: true });
+      window.scrollTo(0, y);
+      if (dit) annoncer(dit, 0);
+      derniere = D;
+    }
+  } catch (_) { /* le serveur redémarre : le flux se reconnecte tout seul et la page se remettra à jour */ }
+  relecture = false;
+  if (encore) { encore = false; rafraichir(); }
+}
+// Site en ligne : le fichier a-t-il changé ? (HEAD : pas de corps, on ne compare que les en-têtes de GitHub Pages.)
+async function sonder() {
+  if (document.hidden || relecture) return;
+  try {
+    const r = await fetch(adresseProfil(), { method: 'HEAD', cache: 'no-store' });
+    if (r.ok && signe(r) !== signature) rafraichir();
+  } catch (_) { /* hors ligne : on réessaiera */ }
+}
+function suivre() {
+  if (EN_LIGNE) {
+    setInterval(sonder, 20000);
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) sonder(); });
+    return;
+  }
+  if (!LOCAL || !window.EventSource) return;
+  let v0 = null;
+  const flux = new EventSource('flux');
+  flux.onmessage = (m) => {
+    let v = null;
+    try { v = JSON.parse(m.data).v; } catch (_) { /* ligne de service */ }
+    if (v === v0) return;
+    v0 = v;
+    rafraichir();                      // la première ligne aussi : un changement a pu arriver entre le chargement et la connexion
+  };
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) rafraichir(); });
+}
+
+fetch(adresseProfil(), { cache: 'no-store' })
+  .then((r) => { if (!r.ok) throw new Error(r.status); signature = signe(r); return r.json(); })
+  .then((D) => { afficher(D); derniere = D; suivre(); })
   .catch(() => { document.getElementById('p').innerHTML = '<p class="message">Le profil n\'est pas disponible pour le moment. <a href="jeu/">Voir les jeux</a></p>'; });
 </script>
 </body>
