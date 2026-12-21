@@ -12,13 +12,11 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=znnInkvy50g",
       "youtubeVideoId": "znnInkvy50g",
       "durationSeconds": 5004,
-      "autoPosted": false,
+      "autoPosted": true,
       "blueskyScheduled": true,
       "blueskyScheduleId": "mxx5n8y67w8b",
-      "gameNom": "Xenoblade Chronicles_ Definitive Edition - Nintendo Switch 2 Edition",
-      "gameCovers": [
-        "https://images.igdb.com/igdb/image/upload/t_cover_big/coc7me.jpg"
-      ],
+      "gameNom": null,
+      "gameCovers": [],
       "liveNow": false
     },
     {
@@ -36,10 +34,8 @@
       "autoPosted": false,
       "blueskyScheduled": true,
       "blueskyScheduleId": "mxx5na942bfy",
-      "gameNom": "Xenoblade Chronicles_ Definitive Edition - Nintendo Switch 2 Edition",
-      "gameCovers": [
-        "https://images.igdb.com/igdb/image/upload/t_cover_big/coc7me.jpg"
-      ],
+      "gameNom": null,
+      "gameCovers": [],
       "liveNow": false
     },
     {
@@ -55,6 +51,8 @@
       "youtubeVideoId": "ulwUqZz35rI",
       "durationSeconds": 2478,
       "autoPosted": false,
+      "blueskyScheduled": true,
+      "blueskyScheduleId": "mxx66j8q1luc",
       "gameNom": "FINAL FANTASY XIV",
       "gameCovers": [
         "https://images.igdb.com/igdb/image/upload/t_cover_big/cobl9m.jpg",
@@ -75,6 +73,8 @@
       "youtubeVideoId": "4qKNSOUdom4",
       "durationSeconds": 3231,
       "autoPosted": false,
+      "blueskyScheduled": true,
+      "blueskyScheduleId": "mxx66kngeqvz",
       "gameNom": "FINAL FANTASY XIV",
       "gameCovers": [
         "https://images.igdb.com/igdb/image/upload/t_cover_big/cobl9m.jpg",
@@ -83,5 +83,5 @@
       "liveNow": false
     }
   ],
-  "publishedAt": "2026-12-21T11:02:50.536Z"
+  "publishedAt": "2026-12-21T14:01:33.823Z"
 }
