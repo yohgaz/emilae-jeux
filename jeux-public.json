@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-21T11:39:44.181Z",
+  "updatedAt": "2026-12-22T09:34:20.038Z",
   "termines": [
     {
       "id": "83e8e1d7d9f24387bd4cef7b55052a59",
@@ -67592,8 +67592,8 @@
           "name": "Emilae Lord",
           "title": "Noirceur infinie",
           "world": "Louisoix [Chaos]",
-          "portrait": "https://img2.finalfantasyxiv.com/f/1b69df7ce6e735bbfd3774425aac0ccc_0a122616f3718d3f45cab10fd8fc1604fl0.jpg?1797852535",
-          "avatar": "https://img2.finalfantasyxiv.com/f/1b69df7ce6e735bbfd3774425aac0ccc_0a122616f3718d3f45cab10fd8fc1604fc0.jpg?1797852535",
+          "portrait": "https://img2.finalfantasyxiv.com/f/1b69df7ce6e735bbfd3774425aac0ccc_0a122616f3718d3f45cab10fd8fc1604fl0.jpg?1797931894",
+          "avatar": "https://img2.finalfantasyxiv.com/f/1b69df7ce6e735bbfd3774425aac0ccc_0a122616f3718d3f45cab10fd8fc1604fc0.jpg?1797931894",
           "activeJobIcon": "https://lds-img.finalfantasyxiv.com/h/I/jGRnjIlwWridqM-mIPNew6bhHM.png",
           "activeJobNameImg": "https://lds-img.finalfantasyxiv.com/h/N/PDXVdhHlv2qIkW6a0S-AupMC84.png",
           "activeJobLevel": 100,
@@ -67815,10 +67815,18 @@
           ]
         },
         "achievements": {
-          "earned": 1988,
+          "earned": 1989,
           "total": 3497,
-          "points": "17610",
+          "points": "17620",
           "recent": [
+            {
+              "id": "2949",
+              "name": "Féru de la hache VII",
+              "icon": "https://lds-img.finalfantasyxiv.com/itemicon/db/db96b6d6e1ca33b4faa69c745a1a47784c5e71b2.png?n7.58",
+              "points": 10,
+              "earned": true,
+              "date": 1797931262000
+            },
             {
               "id": "1314",
               "name": "De main de maître : forgeron IV",
@@ -69810,14 +69818,6 @@
               "points": 10,
               "earned": true,
               "date": 1743083315000
-            },
-            {
-              "id": "3465",
-              "name": "Mythe de la main",
-              "icon": "https://lds-img.finalfantasyxiv.com/itemicon/bd/bd9671bb2f7aa7e667d8d4670eb0e89c9a86f012.png?n7.58",
-              "points": 20,
-              "earned": true,
-              "date": 1742728094000
             }
           ],
           "categories": [
@@ -91288,7 +91288,7 @@
             {
               "id": "8",
               "name": "Quêtes",
-              "earned": 461,
+              "earned": 462,
               "total": 518,
               "achievements": [
                 {
@@ -94264,8 +94264,8 @@
                   "name": "Féru de la hache VII",
                   "icon": "https://lds-img.finalfantasyxiv.com/itemicon/db/db96b6d6e1ca33b4faa69c745a1a47784c5e71b2.png?n7.58",
                   "points": 10,
-                  "earned": false,
-                  "date": null
+                  "earned": true,
+                  "date": 1797931262000
                 },
                 {
                   "id": "3488",
@@ -99948,7 +99948,7 @@
           "level": 40,
           "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjM1LjUgLTkzMC41IDk0MS45IDEwOTQuOSI+PGcgdHJhbnNmb3JtPSJzY2FsZSgxLC0xKSI+PHBhdGggZD0iTTcyOSAzMzUgcTMgMTEgNCAyMyBxMSAxMSAxIDIzIHEtMiA5NyAtNjYgMTYxIHEtNjQgNjQgLTE2MCA2NiBxLTk2IC0yIC0xNjAgLTY2IHEtNjUgLTY0IC02NyAtMTYxIHEyIC05NiA2NyAtMTYwIHE2NCAtNjUgMTYwIC02NyBxNjUgMSAxMTYgMzMgcTUyIDMyIDgyIDg1IHEtMTcgLTI0IC00MyAtMzggcS0yNiAtMTQgLTU4IC0xNCBxLTUzIDEgLTg4IDM3IHEtMzYgMzUgLTM3IDg4IHExIDUzIDM3IDg4IHEzNSAzNiA4OCAzNyBxNTMgLTEgODggLTM3IHEzNiAtMzUgMzcgLTg4IHEwIC0yIDAgLTUgcTAgLTMgLTEgLTUgbDAgMCBaTTM2NCA2ODcgcTEzMyA1OCAyNjEgMTQgcTEyOCAtNDUgMTkxIC0xNzMgcTU3IC0xMzEgMTAgLTI1NyBxLTQ3IC0xMjcgLTE3NyAtMTkyIHEtMTMzIC01OCAtMjYxIC0xNCBxLTEyOCA0NCAtMTkxIDE3MiBxLTU3IDEzMSAtMTAgMjU4IHE0NyAxMjcgMTc3IDE5MiBsMCAwIFpNOTEyIDMzMiBxMTUgMTQ5IC02OSAyNjUgcS04MyAxMTcgLTIzMSAxNTkgcS0yIDYgLTEgNiBxMiAwIDIgMCBxNTEgNDIgNTAgNzMgcS0xIDMxIC01IDMzIHEtMTUgMTIgLTIwIDQgcS02IC04IC02IC0xMCBxLTExIC0zNSAtNDYgLTUzIHEtMzUgLTE3IC00MCAtMTcgcS05NiAtMTEgLTE0NyAtMjcgcS01MSAtMTYgLTUxIC0xOCBsLTUyIC0zMCBxLTIgLTEgLTQgLTIgcS0yIC0xIC0xIC0xIHEtNzcgLTQ0IC0xMjggLTExNiBxLTUwIC03MyAtNjIgLTE2NSBxLTE1IC0xNDcgNjggLTI2MyBxODMgLTExNiAyMjkgLTE1OSBxMyAtNyAyIC04IHEtMiAwIC0yIDAgcS01MSAtNDIgLTUwIC03MyBxMSAtMzEgNSAtMzMgcTE1IC0xMSAyMSAtMyBxNSA4IDUgMTAgcTExIDM1IDQ2IDUyIHEzNSAxNyA0MCAxNyBxOTUgMTEgMTQ2IDI3IHE1MSAxNiA1MiAxOCBsNTcgMzIgcTAgMCAwIDAgcS0xIDAgLTEgLTEgcTc4IDQ1IDEzMCAxMTggcTUxIDczIDYzIDE2NSBsMCAwIFoiIGZpbGw9IiNFOEI4NEQiLz48L2c+PC9zdmc+"
         },
-        "updatedAt": "2026-12-21T10:48:09.409Z"
+        "updatedAt": "2026-12-22T09:34:20.011Z"
       },
       "studios": [
         {
