@@ -33,8 +33,9 @@ h1,h2,h3,.num{font-family:var(--titre);font-weight:700;line-height:1.05}
 .etiq::before{content:'';width:7px;height:7px;border-radius:50%;background:var(--braise);flex:none}
 .etiq small{margin-left:auto;font-size:12px;letter-spacing:0;text-transform:none;font-weight:500}
 .carte{background:var(--surface);border:1px solid var(--trait);border-radius:22px;padding:20px}
-.barre{height:6px;border-radius:99px;background:rgba(255,255,255,.09);overflow:hidden}
-.barre i{display:block;height:100%;border-radius:99px;background:var(--avance)}
+/* Le dégradé s'étale sur la jauge entière (0 → 100 %) : la partie remplie n'en montre que la portion atteinte */
+.barre{height:6px;border-radius:99px;background:rgba(255,255,255,.09);overflow:hidden;container-type:inline-size}
+.barre i{display:block;height:100%;border-radius:99px;background:var(--avance) 0 0/100cqw 100%}
 .jaquette{object-fit:cover;background:var(--surface-2);border-radius:10px}
 .coupe{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
 .message{padding:60px 0;text-align:center;color:var(--t3)}
