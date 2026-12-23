@@ -130,16 +130,6 @@ h1,h2,h3,.num{font-family:var(--titre);font-weight:700;line-height:1.05}
 .corps p span{color:var(--t3);white-space:nowrap}
 .corps .barre{margin-top:9px}
 
-/* Le bandeau des nouveautés */
-.toast{position:fixed;right:20px;top:20px;z-index:30;display:flex;align-items:center;gap:14px;padding:12px 22px 12px 14px;border-radius:99px;background:#1C2130;border:1px solid rgba(255,179,107,.5);
-  box-shadow:0 18px 40px rgba(0,0,0,.6);transform:translateY(-160px);visibility:hidden;transition:transform .45s ease,visibility 0s .45s;pointer-events:none}
-.toast.la{transform:none;visibility:visible;transition:transform .45s ease}
-.toast i{width:46px;height:46px;flex:none;border-radius:50%;background:#11141D;border:2px solid var(--braise);display:grid;place-items:center}
-.toast i img{width:28px;height:28px;object-fit:contain}
-.toast b{display:block;font:700 18px var(--titre)}
-.toast small{display:block;color:var(--t3);font-size:13.5px}
-@media (prefers-reduced-motion:reduce){.toast,.toast.la{transition:none}}
-
 h2{font-size:24px;margin:34px 0 14px;display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 12px}
 h2 small{font:500 13.5px var(--police);color:var(--t4)}
 h2 button{margin-left:auto;align-self:center}
@@ -226,7 +216,6 @@ body.fenetre{overflow:hidden}
   .favoris{grid-template-columns:repeat(2,minmax(0,1fr))}
   .fil,.tuiles,.rares,.xb-jeux{grid-template-columns:minmax(0,1fr)}
   .xb-chiffres>div{flex:1 1 40%;padding:9px 14px}
-  .toast{left:10px;right:10px;top:10px}
   .rangs .carte{padding:16px 12px}
   .cases-rang{gap:5px}
   .rg{min-height:0;padding:11px 1px 10px}
@@ -270,7 +259,6 @@ body{padding-top:62px}
 <div class="page">
   <main id="p"><p class="message">Chargement du profil…</p></main>
 </div>
-<div class="toast" aria-hidden="true"><i><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjUxIDUwIDE0MCAxNDAiIHdpZHRoPSIxMDI0IiBoZWlnaHQ9IjEwMjQiPg0KICA8dGl0bGU+w4ltaWxhZSBUViDigJQgbWFycXVlIMKrIFRyYW5jaMOpIMK7PC90aXRsZT4NCiAgPGcgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSI1Ij4NCiAgICA8cGF0aCBkPSJNNzYgNjJIMTY2VjkwSDEwOFYxMDFINzZaIiBmaWxsPSIjRjRGMkVEIiBzdHJva2U9IiNGNEYyRUQiLz4NCiAgICA8cGF0aCBkPSJNOTYgMTA5SDE2MFYxMzFIOTZaIiBmaWxsPSIjRjA2NTNEIiBzdHJva2U9IiNGMDY1M0QiLz4NCiAgICA8cGF0aCBkPSJNNzYgMTM5SDEwOFYxNTBIMTY2VjE3OEg3NloiIGZpbGw9IiNGNEYyRUQiIHN0cm9rZT0iI0Y0RjJFRCIvPg0KICA8L2c+DQo8L3N2Zz4NCg==" alt=""></i><div><b></b><small></small></div></div>
 <dialog id="fenetre">
   <div class="m-tete"><h3></h3><small></small><input type="search" placeholder="Chercher un jeu" aria-label="Chercher un jeu"><button type="button">Fermer</button></div>
   <div class="m-corps"></div>
@@ -466,19 +454,10 @@ ${D.rares.length ? `<h2>Exploits<small>les plus rares, avec la part des joueurs 
   saisie.addEventListener('input', filtrer);
 }
 
-// Le petit bandeau en haut à droite : ce qui vient de changer pendant qu'on regarde la page (succès, 100 %, nouveau jeu). Rien à l'arrivée.
-let minuteurToast = null;
-function annoncer(texte, delai = 0) {
-  const toast = document.querySelector('.toast');
-  toast.querySelector('b').textContent = texte[0];
-  toast.querySelector('small').textContent = texte[1];
-  clearTimeout(minuteurToast);
-  minuteurToast = setTimeout(() => { toast.classList.add('la'); minuteurToast = setTimeout(() => toast.classList.remove('la'), 5600); }, delai);
-}
-
 // ── Mise à jour en direct ────────────────────────────────────────────────────────────────────────────────────────
 // Dès que la bibliothèque change (succès ou trophée débloqué, 100 %, nouveau jeu, reconstruction), la page relit ses données et se redessine
 // sans bouger : même défilement, même bannière, fenêtre « tout voir » ouverte mise à jour.
+// Sans bandeau ni notification : la page est un résumé ; les succès se montrent en stream (design Steam) et sur les consoles.
 //  • site LOCAL (/hub/…) : le serveur écrit une ligne dans « flux » à chaque changement → quelques secondes ;
 //  • site EN LIGNE (emilaetv.fr) : le serveur du PC envoie le profil à GitHub à chaque changement, GitHub Pages reconstruit le site (≈ 1 min) ;
 //    la page, ouverte et visible, vérifie toutes les 20 s si le fichier a changé (requête HEAD : quelques centaines d'octets) et ne le
@@ -490,17 +469,6 @@ const signe = (r) => (r.headers.get('etag') || '') + '|' + (r.headers.get('last-
 // Adresse du fichier : en local une valeur unique à chaque fois ; en ligne une valeur par tranche de 20 s (les visiteurs d'une même tranche partagent la réponse).
 const adresseProfil = () => 'profil-public.json?t=' + (LOCAL ? Date.now() : Math.floor(Date.now() / 20000));
 const empreinte = (D) => JSON.stringify({ ...D, majLe: 0 });                  // « Relevé du » change à chaque calcul : on ne compare que le contenu
-function nouveautes(avant, apres) {
-  const connus = (liste, cle) => new Set((liste || []).map(cle));
-  const cent = connus(avant.cent, (j) => j.nom), jeux = connus(avant.tous, (j) => j.nom), succes = connus(avant.derniers, (d) => d.nom + '|' + d.jeu);
-  const c = (apres.cent || []).filter((j) => !cent.has(j.nom));
-  if (c.length) return ['Nouveau 100 % !', c.map((j) => j.nom).join(', ')];
-  const s = (apres.derniers || []).filter((d) => !succes.has(d.nom + '|' + d.jeu));
-  if (s.length) return ['Succès débloqué', s[0].nom + ' · ' + s[0].jeu + (s.length > 1 ? ' (+' + (s.length - 1) + ')' : '')];
-  const j = (apres.tous || []).filter((x) => !jeux.has(x.nom));
-  if (j.length) return ['Nouveau jeu', j.map((x) => x.nom).join(', ')];
-  return null;
-}
 async function rafraichir() {
   if (relecture) { encore = true; return; }
   relecture = true;
@@ -510,11 +478,9 @@ async function rafraichir() {
     const D = await r.json();
     signature = signe(r);
     if (derniere === null || empreinte(D) !== empreinte(derniere)) {
-      const dit = derniere && nouveautes(derniere, D);
       const y = window.scrollY;
       afficher(D, { miseAJour: true });
       window.scrollTo(0, y);
-      if (dit) annoncer(dit, 0);
       derniere = D;
     }
   } catch (_) { /* le serveur redémarre : le flux se reconnecte tout seul et la page se remettra à jour */ }
