@@ -248,6 +248,9 @@ body::after{width:460px;height:460px;background:rgba(91,75,138,.16);bottom:-220p
 .steam-set.kind-base .psn-group-card-bar-fill { background: linear-gradient(90deg, #3B82F6, #6CB4FF); }
 .steam-set.kind-dlc .psn-group-card-bar-fill { background: linear-gradient(90deg, #8B5CF6, #C4A8FF); }
 .steam-set.kind-set .psn-group-card-bar-fill { background: linear-gradient(90deg, #14B8A6, #5EEAD4); }
+/* Le dégradé s'étale sur la jauge entière (0 → 100 %) : la partie remplie n'en montre que la portion atteinte */
+.ach-explorer-col-item-bar,.psn-group-card-bar{container-type:inline-size}
+.ach-explorer-col-item-bar-fill,.psn-group-card-bar-fill{background-size:100cqw 100%!important}
 .steam-set.done { border-color: rgba(111,218,154,.75); }
 .steam-set.locked { border-style: dashed; }
 .steam-set.locked .psn-group-card-cover { filter: grayscale(1) brightness(.5); }
