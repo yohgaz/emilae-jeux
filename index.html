@@ -39,14 +39,6 @@ h1,h2,h3,.num{font-family:var(--titre);font-weight:700;line-height:1.05}
 .coupe{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
 .message{padding:60px 0;text-align:center;color:var(--t3)}
 
-/* Barre du site : Profil · Jeux · Planning */
-.site{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:22px}
-.marque{display:flex;align-items:center;gap:10px;font:700 20px var(--titre)}
-.marque img{width:36px;height:36px}
-.onglets{display:flex;gap:3px;padding:5px;border-radius:99px;background:rgba(10,12,19,.82);border:1px solid var(--trait)}
-.onglets a{padding:7px 17px;border-radius:99px;font-weight:600;font-size:13.5px;color:var(--t3)}
-.onglets a.on{background:var(--braise-fond);color:var(--braise-texte)}
-
 /* Le haut du profil : bannière tirée au hasard parmi les jeux à 100 % */
 .hero{position:relative;overflow:hidden;min-height:440px;display:flex;flex-direction:column;justify-content:flex-end;padding-top:56px;border-radius:28px;border:1px solid rgba(255,255,255,.14);
   background:linear-gradient(135deg,#171B28 0%,#10131C 55%,#1A1216 100%);background-position:center;background-size:cover;box-shadow:0 30px 70px rgba(0,0,0,.45)}
@@ -78,6 +70,28 @@ h1,h2,h3,.num{font-family:var(--titre);font-weight:700;line-height:1.05}
 .champs>div{min-width:0;padding:13px 18px 14px;border-radius:18px;background:var(--surface);border:1px solid var(--trait)}
 .champs small{display:block;font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--t4)}
 .champs b{display:block;margin-top:4px;font:700 22px/1.15 var(--titre)}
+
+/* Le bloc Xbox : la chasse aux 100 % d'aujourd'hui, juste sous la bannière */
+.xbox{margin-top:16px;border-color:rgba(141,224,47,.28);background:linear-gradient(135deg,rgba(141,224,47,.09),rgba(141,224,47,0) 46%),var(--surface)}
+.xbox .etiq{color:#B9EC80}.xbox .etiq::before{background:#8DE02F}
+.xb-chiffres{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.xb-chiffres>div{display:flex;align-items:center;gap:12px;padding:10px 20px 11px;border-radius:16px;background:rgba(255,255,255,.05)}
+.xb-chiffres img,.xb-chiffres i{width:40px;height:40px;object-fit:contain;flex:none}
+.xb-chiffres i{background:#8DE02F;-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat}
+.xb-chiffres b{display:block;color:var(--ivoire);font:700 30px/1 var(--titre);font-variant-numeric:tabular-nums}
+.xb-chiffres span{font-size:12.5px;color:var(--t3)}
+.xb-jeux{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
+.xb-jeu{display:flex;gap:12px;align-items:center;min-width:0;padding:10px 12px 10px 10px;border-radius:14px;background:rgba(9,11,18,.45);border:1px solid var(--trait)}
+.xb-jeu.mythique{border-color:rgba(141,224,47,.45)}
+.xb-jeu .jaquette,.xb-jeu .vide{width:52px;height:70px;border-radius:8px;flex:none}
+.xb-jeu .vide{background:var(--surface-2)}
+.xb-jeu>div{flex:1;min-width:0}
+.xb-jeu b{display:block;font-weight:600}
+.xb-jeu small{display:block;margin-top:5px;font-size:12.5px;color:var(--t4)}
+.xb-jeu .barre{margin-top:6px}.xb-jeu .barre i{background:#8DE02F}
+.xb-jeu>img.insigne{width:38px;height:38px;flex:none;object-fit:contain}
+.xbox .voir{margin-top:12px}
+.m-corps .xb-jeux{margin-top:0}
 
 /* Dernier 100 % et jeux favoris */
 .duo{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:16px;margin-top:16px}
@@ -196,6 +210,7 @@ body.fenetre{overflow:hidden}
   .rangee{grid-template-columns:repeat(5,minmax(0,1fr))}
   .rangee>:nth-child(n+6){display:none}
   .rares{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .xb-jeux{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media (max-width:700px){
   .hero{min-height:560px;padding-top:64px}
@@ -209,7 +224,8 @@ body.fenetre{overflow:hidden}
   .champs{grid-template-columns:repeat(2,minmax(0,1fr))}
   .champs>div:last-child:nth-child(odd){grid-column:1/-1}
   .favoris{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .fil,.tuiles,.rares{grid-template-columns:minmax(0,1fr)}
+  .fil,.tuiles,.rares,.xb-jeux{grid-template-columns:minmax(0,1fr)}
+  .xb-chiffres>div{flex:1 1 40%;padding:9px 14px}
   .toast{left:10px;right:10px;top:10px}
   .rangs .carte{padding:16px 12px}
   .cases-rang{gap:5px}
@@ -227,15 +243,31 @@ body.fenetre{overflow:hidden}
   .m-tete button{margin-left:auto}
   .m-corps{padding:14px}
 }
-@media (max-width:480px){.marque{font-size:17px;gap:8px}.marque img{width:30px;height:30px}.onglets a{padding:7px 11px;font-size:13px}}
+/* ── MENU (identique sur les trois pages du site : test-menu-site.js le vérifie) ── */
+body{padding-top:62px}
+/* 100vw et non right:0 : la barre de défilement (plus ou moins large selon la page) ne décale pas le menu */
+.menu{position:fixed;left:0;width:100vw;top:0;z-index:20;height:62px;display:flex;align-items:center;justify-content:center;background:rgba(9,11,18,.9);
+  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,255,255,.09);font:600 14px/1.45 Barlow,'Segoe UI',system-ui,sans-serif}
+.menu *{font-family:Barlow,'Segoe UI',system-ui,sans-serif}
+.menu .menu-marque{position:absolute;left:18px;top:13px;display:flex;align-items:center;gap:10px;color:#F4F2ED;text-decoration:none;font-size:19px;font-weight:700;line-height:36px}
+.menu .menu-marque span{font-family:'Barlow Semi Condensed',Barlow,'Segoe UI',sans-serif}
+.menu-marque img{width:36px;height:36px;display:block}
+.menu-onglets{display:flex;gap:3px;padding:5px;border-radius:99px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09)}
+.menu .menu-onglets a{width:92px;padding:6px 0;border-radius:99px;text-align:center;color:#A9AFC1;text-decoration:none}
+.menu .menu-onglets a:hover{color:#F4F2ED}
+.menu .menu-onglets a.on{background:rgba(240,101,61,.17);color:#FFC4AE}
+@media (max-width:620px){.menu .menu-marque{left:10px}.menu .menu-marque span{display:none}.menu .menu-onglets a{width:74px;font-size:13px}}
+/* ── FIN MENU ── */
 </style>
 </head>
 <body>
+<!-- MENU -->
+<nav class="menu" aria-label="Pages du site">
+  <a class="menu-marque" href="./"><img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 240'><rect x='2' y='2' width='236' height='236' rx='60' fill='%2311141D'/><g transform='translate(120 120) scale(1.28) translate(-121 -120)'><g stroke-linejoin='round' stroke-width='5'><path d='M76 62H166V90H108V101H76Z' fill='%23F4F2ED' stroke='%23F4F2ED'/><path d='M96 109H160V131H96Z' fill='%23F0653D' stroke='%23F0653D'/><path d='M76 139H108V150H166V178H76Z' fill='%23F4F2ED' stroke='%23F4F2ED'/></g></g></svg>" alt=""><span>emilae_tv</span></a>
+  <div class="menu-onglets"><a class="on" href="./">Profil</a><a href="jeu/">Jeux</a><a href="planning/">Planning</a></div>
+</nav>
+<!-- FIN MENU -->
 <div class="page">
-  <nav class="site">
-    <a class="marque" href="./"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNDAgMjQwIiB3aWR0aD0iMTAyNCIgaGVpZ2h0PSIxMDI0Ij4NCiAgPHRpdGxlPsOJbWlsYWUgVFYg4oCUIHR1aWxlPC90aXRsZT4NCiAgPHJlY3QgeD0iMiIgeT0iMiIgd2lkdGg9IjIzNiIgaGVpZ2h0PSIyMzYiIHJ4PSI2MCIgZmlsbD0iIzExMTQxRCIvPg0KICA8cmVjdCB4PSIyLjUiIHk9IjIuNSIgd2lkdGg9IjIzNSIgaGVpZ2h0PSIyMzUiIHJ4PSI1OS41IiBmaWxsPSJub25lIiBzdHJva2U9InJnYmEoMjU1LDI1NSwyNTUsLjE0KSIvPg0KICA8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxMjAgMTIwKSBzY2FsZSgxLjI4KSB0cmFuc2xhdGUoLTEyMSAtMTIwKSI+DQogIDxnIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS13aWR0aD0iNSI+DQogICAgPHBhdGggZD0iTTc2IDYySDE2NlY5MEgxMDhWMTAxSDc2WiIgZmlsbD0iI0Y0RjJFRCIgc3Ryb2tlPSIjRjRGMkVEIi8+DQogICAgPHBhdGggZD0iTTk2IDEwOUgxNjBWMTMxSDk2WiIgZmlsbD0iI0YwNjUzRCIgc3Ryb2tlPSIjRjA2NTNEIi8+DQogICAgPHBhdGggZD0iTTc2IDEzOUgxMDhWMTUwSDE2NlYxNzhINzZaIiBmaWxsPSIjRjRGMkVEIiBzdHJva2U9IiNGNEYyRUQiLz4NCiAgPC9nPg0KICA8L2c+DQo8L3N2Zz4NCg==" alt="">emilae_tv</a>
-    <div class="onglets"><a class="on" href="./">Profil</a><a href="jeu/">Jeux</a><a href="planning/">Planning</a></div>
-  </nav>
   <main id="p"><p class="message">Chargement du profil…</p></main>
 </div>
 <div class="toast" aria-hidden="true"><i><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjUxIDUwIDE0MCAxNDAiIHdpZHRoPSIxMDI0IiBoZWlnaHQ9IjEwMjQiPg0KICA8dGl0bGU+w4ltaWxhZSBUViDigJQgbWFycXVlIMKrIFRyYW5jaMOpIMK7PC90aXRsZT4NCiAgPGcgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSI1Ij4NCiAgICA8cGF0aCBkPSJNNzYgNjJIMTY2VjkwSDEwOFYxMDFINzZaIiBmaWxsPSIjRjRGMkVEIiBzdHJva2U9IiNGNEYyRUQiLz4NCiAgICA8cGF0aCBkPSJNOTYgMTA5SDE2MFYxMzFIOTZaIiBmaWxsPSIjRjA2NTNEIiBzdHJva2U9IiNGMDY1M0QiLz4NCiAgICA8cGF0aCBkPSJNNzYgMTM5SDEwOFYxNTBIMTY2VjE3OEg3NloiIGZpbGw9IiNGNEYyRUQiIHN0cm9rZT0iI0Y0RjJFRCIvPg0KICA8L2c+DQo8L3N2Zz4NCg==" alt=""></i><div><b>Succès débloqué</b><small>Visiteur : tu as trouvé mon profil</small></div></div>
@@ -245,8 +277,8 @@ body.fenetre{overflow:hidden}
 </dialog>
 <script>
 const BIO = 'Joueur et streamer. MMO, RPG et chasse aux trophées. En direct sur Twitch, en vidéo sur YouTube.';
-// Choisi à la main : les trophées désignent PlayStation, mais Yohann n'a plus la console.
-const TERRAIN = 'PC';
+// Choisi à la main : les trophées désignent PlayStation, mais Yohann n'a plus la console. Il chasse les 100 % sur Xbox, depuis le PC.
+const TERRAIN = 'Xbox sur PC';
 const IMG = {
   marque: 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjUxIDUwIDE0MCAxNDAiIHdpZHRoPSIxMDI0IiBoZWlnaHQ9IjEwMjQiPg0KICA8dGl0bGU+w4ltaWxhZSBUViDigJQgbWFycXVlIMKrIFRyYW5jaMOpIMK7PC90aXRsZT4NCiAgPGcgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSI1Ij4NCiAgICA8cGF0aCBkPSJNNzYgNjJIMTY2VjkwSDEwOFYxMDFINzZaIiBmaWxsPSIjRjRGMkVEIiBzdHJva2U9IiNGNEYyRUQiLz4NCiAgICA8cGF0aCBkPSJNOTYgMTA5SDE2MFYxMzFIOTZaIiBmaWxsPSIjRjA2NTNEIiBzdHJva2U9IiNGMDY1M0QiLz4NCiAgICA8cGF0aCBkPSJNNzYgMTM5SDEwOFYxNTBIMTY2VjE3OEg3NloiIGZpbGw9IiNGNEYyRUQiIHN0cm9rZT0iI0Y0RjJFRCIvPg0KICA8L2c+DQo8L3N2Zz4NCg==',
   platine: 'data:image/png;base64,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',
@@ -284,19 +316,19 @@ function cartesRangs(R) {
   const cartes = [];
   const ajoute = (existe, titre, total, cases) => { if (existe) cartes.push({ titre, total, cases }); };
   const psn = R.psn.n, steam = R.steam.n;
-  ajoute(R.psn.total, 'Trophées PlayStation', `${fmt(R.psn.total)} trophées`, [
-    [image(IMG.platine), psn.platinum, 'Platine'], [image(IMG.or), psn.gold, 'Or'], [image(IMG.argent), psn.silver, 'Argent'], [image(IMG.bronze), psn.bronze, 'Bronze']]);
+  ajoute(R.xbox.total, 'Succès Xbox', `${fmt(R.xbox.points)} G · ${fmt(R.xbox.total)} succès`, [
+    [image(IMG.mythique), R.xbox.mythiques, 'Mythique'], ...parValeur(R.xbox.n, teinte('m-xbox', XBOX), 'G')]);
   ajoute(R.steam.total, 'Succès Steam', `${fmt(R.steam.total)} succès · part des joueurs`, [
     [BADGES.steamBase, R.steam.jeux100, 'Jeux à 100&nbsp;%'], [BADGES.steamDlc, R.steam.dlc100, 'DLC à 100&nbsp;%'],
     [teinte('m-steam', OR), steam.moins3, '&lt; 3 %'],[teinte('m-steam', VIOLET), steam.de3a10, '3 à 10 %'],
     [teinte('m-steam', BLEU), steam.de10a30, '10 à 30 %'], [teinte('m-steam', VERT), steam.plus30, '30 % et +']]);
   ajoute(R.ffxiv.total, 'Hauts faits FFXIV', `${fmt(R.ffxiv.total)} hauts faits`, parValeur(R.ffxiv.n, image(IMG.hautFait), 'pts'));
   ajoute(R.eso.total, 'Succès Elder Scrolls Online', `${fmt(R.eso.total)} succès`, parValeur(R.eso.n, LOGOS.eso, 'pts'));
-  ajoute(R.xbox.total, 'Succès Xbox', `${fmt(R.xbox.points)} G · ${fmt(R.xbox.total)} succès`, [
-    [image(IMG.mythique), R.xbox.mythiques, 'Mythique'], ...parValeur(R.xbox.n, teinte('m-xbox', XBOX), 'G')]);
   if (R.gog) ajoute(R.gog.total, 'Succès GOG', `${fmt(R.gog.total)} succès · part des joueurs`, [
     [teinte('m-gog', OR), R.gog.n.legendary, '&lt; 0,5 %'], [teinte('m-gog', VIOLET), R.gog.n.epic, '0,5 à 2,5 %'], [teinte('m-gog', BLEU), R.gog.n.rare, '2,5 à 10 %'],
     [teinte('m-gog', VERT), R.gog.n.uncommon, '10 à 30 %'], [teinte('m-gog', GRIS), R.gog.n.common, '30 % et +']]);
+  ajoute(R.psn.total, 'Trophées PlayStation', `${fmt(R.psn.total)} trophées`, [
+    [image(IMG.platine), psn.platinum, 'Platine'], [image(IMG.or), psn.gold, 'Or'], [image(IMG.argent), psn.silver, 'Argent'], [image(IMG.bronze), psn.bronze, 'Bronze']]);
   // Deux cartes par ligne ; une carte chargée, ou seule sur sa ligne, prend toute la largeur
   let aGauche = true;
   cartes.forEach((c, i) => {
@@ -311,6 +343,22 @@ function cartesRangs(R) {
 // ── Les jaquettes ──
 const couverture = (j, dessus) => `<div class="couv">${j.image ? `<img class="jaquette" loading="lazy" referrerpolicy="no-referrer" src="${esc(j.image)}" alt="">` : `<div class="jaquette vide">${esc(j.nom)}</div>`}${dessus}</div>`;
 const carteCent = (j, avecDate) => `<figure data-nom="${esc(j.nom.toLowerCase())}" title="${esc(j.nom)}">${couverture(j, `<div class="badges">${j.badges.map((b) => BADGES[b]).join('')}</div>`)}<figcaption><b class="coupe">${esc(j.nom)}</b>${j.rarete === null ? '' : `${fmt(j.rarete)} % des joueurs`}${avecDate && j.date ? ' · ' + moisAn(j.date) : ''}</figcaption></figure>`;
+// Un jeu Xbox : sa progression en Gamerscore, comme dans l'application Xbox, et le Mythique quand le jeu de base est fini
+const carteXbox = (j) => `<figure class="xb-jeu${j.mythique ? ' mythique' : ''}" data-nom="${esc(j.nom.toLowerCase())}" title="${esc(j.nom)}">${j.image ? `<img class="jaquette" loading="lazy" referrerpolicy="no-referrer" src="${esc(j.image)}" alt="">` : '<span class="vide"></span>'}<div><b class="coupe">${esc(court(j.nom))}</b><small class="coupe">${j.pourcent} % · ${fmt(j.g)} / ${fmt(j.gTotal)} G</small><div class="barre"><i style="width:${j.pourcent}%"></i></div></div>${j.mythique ? `<img class="insigne" src="${IMG.mythique}" alt="Mythique">` : ''}</figure>`;
+function blocXbox(X) {
+  if (!X || !X.jeux.length) return '';
+  const chiffre = (dessin, valeur, nom) => `<div>${dessin}<span><b>${fmt(valeur)}</b><span>${nom}</span></span></div>`;
+  return `<section class="carte xbox">
+  <div class="etiq">Xbox<small>${X.jeux.length} jeux · les Mythiques, puis les plus proches</small></div>
+  <div class="xb-chiffres">
+    ${chiffre('<i class="m-xbox"></i>', X.g, 'Gamerscore')}
+    ${chiffre(image(IMG.mythique), X.mythiques, X.mythiques > 1 ? 'Mythiques' : 'Mythique')}
+    ${chiffre('', X.succes, 'succès débloqués')}
+  </div>
+  <div class="xb-jeux">${X.jeux.slice(0, 6).map(carteXbox).join('')}</div>
+  ${X.jeux.length > 6 ? `<button class="voir" type="button" data-ouvre="xbox">Voir les ${X.jeux.length} jeux Xbox</button>` : ''}
+</section>`;
+}
 const carteJeu = (j) => `<figure data-nom="${esc(j.nom.toLowerCase())}" title="${esc(j.nom)}">${couverture(j, j.heures ? `<span class="heures">${fmt(j.heures)} h</span>` : '')}<figcaption><b class="coupe">${esc(j.nom)}</b></figcaption></figure>`;
 // Une quête : son image large, sinon sa jaquette posée sur un fond flou
 const tuile = (j) => {
@@ -357,6 +405,7 @@ function afficher(D, { miseAJour = false } = {}) {
     <small>Relevé du ${jourMois(D.majLe)}</small>
   </div>
 </section>
+${blocXbox(D.xbox)}
 <div class="champs">
   ${champ('Succès débloqués', D.succes ? fmt(D.succes) : '')}
   ${champ('Heures de jeu', D.heures ? fmt(D.heures) + ' h' : '')}
@@ -367,10 +416,10 @@ function afficher(D, { miseAJour = false } = {}) {
 ${spot || aimes ? `<div class="duo">${spot}${aimes}</div>` : ''}
 ${quetes('Quêtes publiques', 'en stream et sur YouTube', D.publiques)}
 ${quetes('Quêtes en cours', 'de mon côté', D.quetes)}
-${derniers.length ? `<h2>Derniers déblocages<small>toutes plateformes</small></h2><div class="fil">${derniers.map((d) => `<div class="coup"><img referrerpolicy="no-referrer" src="${esc(d.icone)}" alt=""><div><b>${esc(d.nom)}</b><small class="coupe">${esc(court(d.jeu))}</small><small>${jourMois(d.date)}</small></div></div>`).join('')}</div>` : ''}
+${derniers.length ? `<h2>Derniers déblocages<small>toutes plateformes</small></h2><div class="fil">${derniers.map((d) => `<div class="coup"><img referrerpolicy="no-referrer" src="${esc(d.icone)}" alt=""><div><b>${esc(d.nom)}</b><small class="coupe">${esc(court(d.jeu))}</small><small>${d.g ? d.g + ' G · ' : ''}${jourMois(d.date)}</small></div></div>`).join('')}</div>` : ''}
 <h2>Trophées et succès<small>par plateforme</small></h2>
 <div class="rangs">${cartesRangs(D.rangs)}</div>
-${section('cent', 'Vitrine des 100&nbsp;%', 'les plus rares', D.cent.length, D.cent.slice(0, 7).map((j) => carteCent(j)).join(''))}
+${section('cent', 'Vitrine des 100&nbsp;%', 'Xbox d\'abord, puis les plus rares', D.cent.length, D.cent.slice(0, 7).map((j) => carteCent(j)).join(''))}
 ${section('jeux', 'Mes jeux', 'les plus joués', D.tous.length, D.tous.slice(0, 7).map(carteJeu).join(''))}
 ${D.rares.length ? `<h2>Exploits<small>les plus rares, avec la part des joueurs qui les ont</small></h2>
 <div class="rares">${D.rares.map((r) => `<div class="rare">${r.icone ? `<img src="${esc(r.icone)}" referrerpolicy="no-referrer" alt="">` : ''}<div><b class="coupe">${esc(r.nom)}</b><small class="coupe">${esc(r.jeu)}</small></div><span class="num">${fmt(r.rarete)} %</span></div>`).join('')}</div>` : ''}`;
@@ -380,9 +429,10 @@ ${D.rares.length ? `<h2>Exploits<small>les plus rares, avec la part des joueurs 
   if (!miseAJour) annoncer(null, 900);          // le petit succès de bienvenue du visiteur, une seule fois
 
   // ── La fenêtre « tout voir » ──
-  const legende = `<div class="legende">${[['platine', 'PlayStation'], ['steamBase', 'Steam, jeu de base'], ['steamDlc', 'Steam, DLC'], ['xbox', 'Xbox']].map(([b, nom]) => `<span>${BADGES[b]}${nom}<b>${D.cent.filter((j) => j.badges.includes(b)).length}</b></span>`).join('')}</div>`;
+  const legende = `<div class="legende">${[['xbox', 'Xbox'], ['steamBase', 'Steam, jeu de base'], ['steamDlc', 'Steam, DLC'], ['platine', 'PlayStation']].map(([b, nom]) => `<span>${BADGES[b]}${nom}<b>${D.cent.filter((j) => j.badges.includes(b)).length}</b></span>`).join('')}</div>`;
   fenetres = {
-    cent: ['Vitrine des 100 %', `${fmt(D.cent.length)} jeux, les plus rares d'abord`, () => legende + `<div class="mur">${D.cent.map((j) => carteCent(j, true)).join('')}</div>`],
+    xbox: ['Mes jeux Xbox', 'les Mythiques, puis les plus proches', () => `<div class="xb-jeux">${D.xbox.jeux.map(carteXbox).join('')}</div>`],
+    cent: ['Vitrine des 100 %', `${fmt(D.cent.length)} jeux, Xbox d'abord puis les plus rares`, () => legende + `<div class="mur">${D.cent.map((j) => carteCent(j, true)).join('')}</div>`],
     jeux: ['Mes jeux', `${fmt(D.tous.length)} jeux, les plus joués d'abord`, () => `<div class="mur">${D.tous.map(carteJeu).join('')}</div>`]
   };
   const fenetre = document.getElementById('fenetre'), saisie = fenetre.querySelector('input'), corps = fenetre.querySelector('.m-corps');
