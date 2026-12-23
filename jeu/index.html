@@ -45,10 +45,6 @@ body::after{width:460px;height:460px;background:rgba(91,75,138,.16);bottom:-220p
 /* ── Navigation Jeux / Planning — commune aux deux pages publiques, même
    style de pastille segmentée que le panneau admin (.bib-segmented /
    .bib-seg-btn dans tasks-editor.html) plutôt que 2 pilules séparées. ── */
-.site-nav{display:inline-flex;background:var(--glass-fill);border:1px solid var(--glass-border);border-radius:10px;padding:3px;gap:3px;margin-bottom:18px}
-.site-tab{border:none;background:transparent;color:var(--mu);text-decoration:none;font-size:13px;font-weight:800;padding:8px 18px;border-radius:7px;transition:all .15s}
-.site-tab:hover{color:var(--tx)}
-.site-tab.on{background:var(--cy);color:#0B0D14}
 
 .site-header{display:flex;align-items:center;justify-content:space-between;gap:22px;flex-wrap:wrap;margin-bottom:26px}
 .site-title{font-size:19px;font-weight:900;display:flex;flex-direction:column;gap:6px}
@@ -410,9 +406,6 @@ body::before,body::after{display:none}
 .site-title span.chan{font-size:12px;letter-spacing:.3px}
 
 /* Navigation Jeux / Planning : pastille sombre, l'onglet actif en orange doux (comme les points de pagination de l'overlay) */
-.site-nav{background:#14161F;border-radius:12px}
-.site-tab{border-radius:9px}
-.site-tab.on{background:rgba(240,101,61,.16);color:var(--cy)}
 #jeux-search{background:#0F111A;border:1px solid rgba(255,255,255,.13);border-radius:12px}
 #jeux-search:focus{box-shadow:0 0 0 3px rgba(240,101,61,.14)}
 
@@ -468,9 +461,6 @@ body::after{width:640px;height:520px;bottom:-260px;left:-200px;right:auto;backgr
 .site-title,.site-title *{font-family:var(--police-titre);font-weight:700;letter-spacing:0}
 .site-title{font-size:24px}
 .site-title span.chan{font-family:var(--police);font-weight:500;font-size:13px}
-.site-nav{background:rgba(10,12,19,.82);border-radius:999px;padding:5px}
-.site-tab{border-radius:999px;font-weight:600}
-.site-tab.on{background:rgba(240,101,61,.17);color:#FFC4AE}
 #jeux-search{background:var(--c1);border-radius:999px;padding-left:18px}
 .jeux-section-title{font-weight:600;letter-spacing:.18em}
 .jeux-section-badge{font-family:var(--police-titre);font-weight:700}
@@ -484,9 +474,32 @@ body::after{width:640px;height:520px;bottom:-260px;left:-200px;right:auto;backgr
 .jeu-detail-stat strong{font-family:var(--police-titre);font-weight:700;font-size:28px}
 .jeu-detail-stat span{font-weight:600}
 .s-modal-box h1,.s-modal-box h2,.s-modal-box h3,.person-modal-name,.jeu-detail-title,.jeu-detail-logo-wrap span{font-family:var(--police-titre);font-weight:700}
+/* ── MENU (identique sur les trois pages du site : test-menu-site.js le vérifie) ── */
+body{padding-top:62px}
+/* 100vw et non right:0 : la barre de défilement (plus ou moins large selon la page) ne décale pas le menu */
+.menu{position:fixed;left:0;width:100vw;top:0;z-index:20;height:62px;display:flex;align-items:center;justify-content:center;background:rgba(9,11,18,.9);
+  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,255,255,.09);font:600 14px/1.45 Barlow,'Segoe UI',system-ui,sans-serif}
+.menu *{font-family:Barlow,'Segoe UI',system-ui,sans-serif}
+.menu .menu-marque{position:absolute;left:18px;top:13px;display:flex;align-items:center;gap:10px;color:#F4F2ED;text-decoration:none;font-size:19px;font-weight:700;line-height:36px}
+.menu .menu-marque span{font-family:'Barlow Semi Condensed',Barlow,'Segoe UI',sans-serif}
+.menu-marque img{width:36px;height:36px;display:block}
+.menu-onglets{display:flex;gap:3px;padding:5px;border-radius:99px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09)}
+.menu .menu-onglets a{width:92px;padding:6px 0;border-radius:99px;text-align:center;color:#A9AFC1;text-decoration:none}
+.menu .menu-onglets a:hover{color:#F4F2ED}
+.menu .menu-onglets a.on{background:rgba(240,101,61,.17);color:#FFC4AE}
+@media (max-width:620px){.menu .menu-marque{left:10px}.menu .menu-marque span{display:none}.menu .menu-onglets a{width:74px;font-size:13px}}
+/* ── FIN MENU ── */
+html.embed body{padding-top:0}
 </style>
 </head>
 <body>
+
+<!-- MENU -->
+<nav class="menu" aria-label="Pages du site">
+  <a class="menu-marque" href="../"><img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 240'><rect x='2' y='2' width='236' height='236' rx='60' fill='%2311141D'/><g transform='translate(120 120) scale(1.28) translate(-121 -120)'><g stroke-linejoin='round' stroke-width='5'><path d='M76 62H166V90H108V101H76Z' fill='%23F4F2ED' stroke='%23F4F2ED'/><path d='M96 109H160V131H96Z' fill='%23F0653D' stroke='%23F0653D'/><path d='M76 139H108V150H166V178H76Z' fill='%23F4F2ED' stroke='%23F4F2ED'/></g></g></svg>" alt=""><span>emilae_tv</span></a>
+  <div class="menu-onglets"><a href="../">Profil</a><a class="on" href="../jeu/">Jeux</a><a href="../planning/">Planning</a></div>
+</nav>
+<!-- FIN MENU -->
 
 <div class="page">
   <div class="site-header">
@@ -494,12 +507,6 @@ body::after{width:640px;height:520px;bottom:-260px;left:-200px;right:auto;backgr
       <div class="site-title-row">🎮 Bibliothèque de jeux en cours ou terminés en stream ou sur YouTube</div>
       <div class="site-updated" id="site-updated"></div>
     </div>
-  </div>
-
-  <div class="site-nav">
-    <a class="site-tab" href="../">👤 Profil</a>
-    <a class="site-tab on" href="/jeu/">🎮 Jeux</a>
-    <a class="site-tab" href="/planning/">📅 Planning</a>
   </div>
 
   <div class="jeux-toolbar">
@@ -613,7 +620,7 @@ function platIconSvg(p, ffxiv) {
 }
 function platChipsRaw(plateformes, nom) {
   const ffxiv = isFfxivGame(nom);
-  return (plateformes || []).map(p => {
+  return [...(plateformes || [])].sort((a, b) => (b === 'Xbox') - (a === 'Xbox')).map(p => {
     const c = platColor(p);
     const label = (ffxiv && p.toLowerCase() === 'pc') ? 'FFXIV (launcher officiel)' : p;
     return `<span class="plat-chip" style="background:${c}22;border-color:${c}66;color:${c}" title="${esc(label)}">${platIconSvg(p, ffxiv)}</span>`;
@@ -708,7 +715,9 @@ function calcPercentSteam(s) {
   if (!s || !(parseInt(s.total) > 0)) return null;
   return Math.round((parseInt(s.earned) || 0) / parseInt(s.total) * 100);
 }
+// Xbox : en Gamerscore quand on le connaît, comme l'application Xbox (et comme la page profil), sinon en nombre de succès
 function calcPercentXbox(x) {
+  if (x && parseInt(x.gTotal) > 0) return Math.round((parseInt(x.g) || 0) / parseInt(x.gTotal) * 100);
   if (!x || !(parseInt(x.total) > 0)) return null;
   return Math.round((parseInt(x.earned) || 0) / parseInt(x.total) * 100);
 }
@@ -731,7 +740,8 @@ function progressRowHtml(iconHtml, pct, color) {
 //  • MMO (FFXIV, Elder Scrolls Online) : la progression INTERNE au jeu — hauts faits (Lodestone) / succès ESO (addon en jeu) — jamais les succès Steam ni les trophées PlayStation,
 //    peu représentatifs pour un MMO. Sans donnée interne publiée : pas de barre plutôt qu'un chiffre de plateforme trompeur.
 //  • Les autres jeux, sur plusieurs plateformes (PlayStation + Steam…) : seule la plus avancée est affichée (en cas d'égalité : celle qui a le plus de succès obtenus, puis l'ordre
-//    PlayStation, Steam, Xbox, Nintendo). Le badge « 100 % » de la carte suit la même plateforme. La fiche détaillée, elle, montre toutes les plateformes.
+//    PlayStation, Steam, Xbox, Nintendo). Exception : Xbox passe devant dès qu'on y a des succès (voir progressionCarte).
+//    Le badge « 100 % » de la carte suit la même plateforme. La fiche détaillée, elle, montre toutes les plateformes.
 const isEsoGame = (nom) => /elder scrolls online/i.test(nom || '');
 const estMmo = (j) => isFfxivGame(j.nom) || isEsoGame(j.nom);
 const ESO_COLOR = '#B63A4C';
@@ -758,7 +768,10 @@ function candidatesProgression(j) {
   }
   if (prog.Xbox) {
     const pct = calcPercentXbox(prog.Xbox);
-    if (pct !== null) c.push({ icone: XBOX_ICON_SVG, pct, couleur: XBOX_COLOR, rang: pct, earned: parseInt(prog.Xbox.earned) || 0, badge: pct === 100 ? MYTHIQUE_BADGE_IMG : '' });
+    if (pct !== null) {
+      const fini = !!prog.Xbox.mythic || pct === 100;   // Xbox décerne le Mythique quand le jeu de base est fini, DLC ou pas
+      c.push({ xbox: true, icone: XBOX_ICON_SVG, pct, couleur: XBOX_COLOR, rang: fini ? 100 : pct, earned: parseInt(prog.Xbox.earned) || 0, badge: fini ? MYTHIQUE_BADGE_IMG : '' });
+    }
   }
   // Nintendo (Switch/Switch 2) : succès via le système de tâches, déjà synchronisés dans jeu.achievements.switch — couleur rouge officielle.
   if (switchAch && switchAch.length) {
@@ -775,6 +788,9 @@ function progressionCarte(j) {
   }
   const c = candidatesProgression(j);
   if (!c.length) return null;
+  // Xbox d'abord : c'est là que les 100 % se chassent aujourd'hui. Sauf si le jeu est déjà fini ailleurs et pas sur Xbox.
+  const x = c.find((k) => k.xbox);
+  if (x && x.earned > 0 && (x.badge || !c.some((k) => k.badge))) return x;
   return c.sort((a, b) => (b.rang - a.rang) || (b.earned - a.earned) || (a.ordre - b.ordre))[0];
 }
 function progressBarsHtml(choix) {
@@ -819,10 +835,24 @@ function cardBadgesHtml(choix) {
 }
 
 // ── Chargement des données ──
+// La progression Xbox de chaque jeu (points, Mythique) vient de profil-public.json, republié tout seul à chaque succès : cette page-ci
+// n'est republiée qu'à la main. Sans lui, on garde ce que dit la liste des jeux.
+function appliquerXbox(data, xbox) {
+  const parFiche = new Map();
+  for (const x of (xbox && xbox.jeux) || []) for (const id of x.fiches || []) parFiche.set(id, x);
+  for (const liste of [data.enCours, data.termines]) for (const j of liste) {
+    const x = parFiche.get(j.id);
+    if (!x) continue;
+    j.progression = { ...(j.progression || {}), Xbox: { ...((j.progression || {}).Xbox || {}), titleId: x.titleId, earned: x.n, total: x.total, g: x.g, gTotal: x.gTotal, mythic: x.mythique } };
+    if (!(j.plateformes || []).includes('Xbox')) j.plateformes = [...(j.plateformes || []), 'Xbox'];
+  }
+  return data;
+}
 async function loadJeux() {
   try {
+    const profil = fetch('../profil-public.json?t=' + Date.now()).then(r => r.json()).catch(() => null);
     const r = await fetch('../jeux-public.json?t=' + Date.now()).then(r => r.json());
-    _jeuxData = { termines: r.termines || [], enCours: r.enCours || [], prochainement: r.prochainement || [] };
+    _jeuxData = appliquerXbox({ termines: r.termines || [], enCours: r.enCours || [], prochainement: r.prochainement || [] }, ((await profil) || {}).xbox);
     if (r.updatedAt) {
       const d = new Date(r.updatedAt);
       document.getElementById('site-updated').textContent = 'Mis à jour le ' + d.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' }) + ' à ' + d.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' });
@@ -1047,6 +1077,10 @@ function openJeuDetailView(id, statut) {
   // MMO : la progression INTERNE d'abord (hauts faits FFXIV / succès ESO), les succès et trophées de la plateforme ensuite.
   const interne = estMmo(jeu) ? progressionInterneMmo(jeu) : null;
   if (interne) statsHtml += `<div class="jeu-detail-stat"><strong style="color:${interne.cle === 'ffxiv' ? 'var(--go)' : ESO_COLOR}">${interne.pct}%</strong><span>${interne.cle === 'ffxiv' ? 'Hauts faits' : 'Succès du jeu'}</span></div>`;
+  if (prog.Xbox) {
+    const pct = calcPercentXbox(prog.Xbox);
+    if (pct !== null) statsHtml += `<div class="jeu-detail-stat"><strong style="color:${XBOX_COLOR}">${pct}%</strong><span>Xbox</span>${prog.Xbox.mythic || pct === 100 ? `<span class="jeu-detail-stat-badge">${MYTHIQUE_BADGE_IMG}</span>` : ''}</div>`;
+  }
   if (prog.PlayStation) {
     const pct = calcPercentPS(prog.PlayStation);
     if (pct !== null) {
@@ -1057,10 +1091,6 @@ function openJeuDetailView(id, statut) {
   if (prog.PC && !ffxiv) {
     const pct = calcPercentSteam(prog.PC);
     if (pct !== null) statsHtml += `<div class="jeu-detail-stat"><strong style="color:${platColor('PC')}">${pct}%</strong><span>Steam</span>${steamBadgeSpan(pct === 100 ? (prog.PC.steamState === 'full' ? 'full' : 'base') : (prog.PC.steamState === 'base' ? 'base' : 'none'))}</div>`;
-  }
-  if (prog.Xbox) {
-    const pct = calcPercentXbox(prog.Xbox);
-    if (pct !== null) statsHtml += `<div class="jeu-detail-stat"><strong style="color:${XBOX_COLOR}">${pct}%</strong><span>Xbox</span>${pct === 100 ? `<span class="jeu-detail-stat-badge">${MYTHIQUE_BADGE_IMG}</span>` : ''}</div>`;
   }
 
   const seen = new Set();
@@ -1090,14 +1120,14 @@ function openJeuDetailView(id, statut) {
   const body = document.getElementById('jeu-detail-body');
   const ach = jeu.achievements || {};
   let achHtml = '';
+  if (ach.xbox && ach.xbox.length) {
+    achHtml += `<div class="jeu-detail-section"><div class="jeu-detail-section-head">🎮 Succès Xbox</div>${achievementGridHtml(ach.xbox, 'xbox')}</div>`;
+  }
   if (ach.steam && ach.steam.length) {
     achHtml += `<div class="jeu-detail-section"><div class="jeu-detail-section-head">🎯 Succès Steam</div>${(ach.steamGroups && ach.steamGroups.length > 1) ? steamSetsHtml(ach.steam, ach.steamGroups) : achievementGridHtml(ach.steam, 'steam')}</div>`;
   }
   if (ach.psn && ach.psn.length) {
     achHtml += `<div class="jeu-detail-section"><div class="jeu-detail-section-head">🏆 Trophées PlayStation</div>${psnTrophyGroupsHtml(ach.psn, ach.psnGroups)}</div>`;
-  }
-  if (ach.xbox && ach.xbox.length) {
-    achHtml += `<div class="jeu-detail-section"><div class="jeu-detail-section-head">🎮 Succès Xbox</div>${achievementGridHtml(ach.xbox, 'xbox')}</div>`;
   }
   if (ach.switch && ach.switch.length) {
     achHtml += `<div class="jeu-detail-section"><div class="jeu-detail-section-head">🎮 Succès (via tâches)</div>${achievementGridHtml(ach.switch, 'switch')}</div>`;
