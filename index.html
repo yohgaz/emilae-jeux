@@ -130,7 +130,7 @@ h1,h2,h3,.num{font-family:var(--titre);font-weight:700;line-height:1.05}
 .corps p span{color:var(--t3);white-space:nowrap}
 .corps .barre{margin-top:9px}
 
-/* La notification d'arrivée */
+/* Le bandeau des nouveautés */
 .toast{position:fixed;right:20px;top:20px;z-index:30;display:flex;align-items:center;gap:14px;padding:12px 22px 12px 14px;border-radius:99px;background:#1C2130;border:1px solid rgba(255,179,107,.5);
   box-shadow:0 18px 40px rgba(0,0,0,.6);transform:translateY(-160px);visibility:hidden;transition:transform .45s ease,visibility 0s .45s;pointer-events:none}
 .toast.la{transform:none;visibility:visible;transition:transform .45s ease}
@@ -270,7 +270,7 @@ body{padding-top:62px}
 <div class="page">
   <main id="p"><p class="message">Chargement du profil…</p></main>
 </div>
-<div class="toast" aria-hidden="true"><i><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjUxIDUwIDE0MCAxNDAiIHdpZHRoPSIxMDI0IiBoZWlnaHQ9IjEwMjQiPg0KICA8dGl0bGU+w4ltaWxhZSBUViDigJQgbWFycXVlIMKrIFRyYW5jaMOpIMK7PC90aXRsZT4NCiAgPGcgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSI1Ij4NCiAgICA8cGF0aCBkPSJNNzYgNjJIMTY2VjkwSDEwOFYxMDFINzZaIiBmaWxsPSIjRjRGMkVEIiBzdHJva2U9IiNGNEYyRUQiLz4NCiAgICA8cGF0aCBkPSJNOTYgMTA5SDE2MFYxMzFIOTZaIiBmaWxsPSIjRjA2NTNEIiBzdHJva2U9IiNGMDY1M0QiLz4NCiAgICA8cGF0aCBkPSJNNzYgMTM5SDEwOFYxNTBIMTY2VjE3OEg3NloiIGZpbGw9IiNGNEYyRUQiIHN0cm9rZT0iI0Y0RjJFRCIvPg0KICA8L2c+DQo8L3N2Zz4NCg==" alt=""></i><div><b>Succès débloqué</b><small>Visiteur : tu as trouvé mon profil</small></div></div>
+<div class="toast" aria-hidden="true"><i><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjUxIDUwIDE0MCAxNDAiIHdpZHRoPSIxMDI0IiBoZWlnaHQ9IjEwMjQiPg0KICA8dGl0bGU+w4ltaWxhZSBUViDigJQgbWFycXVlIMKrIFRyYW5jaMOpIMK7PC90aXRsZT4NCiAgPGcgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSI1Ij4NCiAgICA8cGF0aCBkPSJNNzYgNjJIMTY2VjkwSDEwOFYxMDFINzZaIiBmaWxsPSIjRjRGMkVEIiBzdHJva2U9IiNGNEYyRUQiLz4NCiAgICA8cGF0aCBkPSJNOTYgMTA5SDE2MFYxMzFIOTZaIiBmaWxsPSIjRjA2NTNEIiBzdHJva2U9IiNGMDY1M0QiLz4NCiAgICA8cGF0aCBkPSJNNzYgMTM5SDEwOFYxNTBIMTY2VjE3OEg3NloiIGZpbGw9IiNGNEYyRUQiIHN0cm9rZT0iI0Y0RjJFRCIvPg0KICA8L2c+DQo8L3N2Zz4NCg==" alt=""></i><div><b></b><small></small></div></div>
 <dialog id="fenetre">
   <div class="m-tete"><h3></h3><small></small><input type="search" placeholder="Chercher un jeu" aria-label="Chercher un jeu"><button type="button">Fermer</button></div>
   <div class="m-corps"></div>
@@ -349,7 +349,7 @@ function blocXbox(X) {
   if (!X || !X.jeux.length) return '';
   const chiffre = (dessin, valeur, nom) => `<div>${dessin}<span><b>${fmt(valeur)}</b><span>${nom}</span></span></div>`;
   return `<section class="carte xbox">
-  <div class="etiq">Xbox<small>${X.jeux.length} jeux · les Mythiques, puis les plus proches</small></div>
+  <div class="etiq">Xbox</div>
   <div class="xb-chiffres">
     ${chiffre('<i class="m-xbox"></i>', X.g, 'Gamerscore')}
     ${chiffre(image(IMG.mythique), X.mythiques, X.mythiques > 1 ? 'Mythiques' : 'Mythique')}
@@ -426,7 +426,6 @@ ${D.rares.length ? `<h2>Exploits<small>les plus rares, avec la part des joueurs 
 
   enFond(document.querySelector('.hero'), banniere && banniere.banniere);
   enFond(document.querySelector('.spot'), dernier && (dernier.banniere || dernier.image));
-  if (!miseAJour) annoncer(null, 900);          // le petit succès de bienvenue du visiteur, une seule fois
 
   // ── La fenêtre « tout voir » ──
   const legende = `<div class="legende">${[['xbox', 'Xbox'], ['steamBase', 'Steam, jeu de base'], ['steamDlc', 'Steam, DLC'], ['platine', 'PlayStation']].map(([b, nom]) => `<span>${BADGES[b]}${nom}<b>${D.cent.filter((j) => j.badges.includes(b)).length}</b></span>`).join('')}</div>`;
@@ -467,11 +466,12 @@ ${D.rares.length ? `<h2>Exploits<small>les plus rares, avec la part des joueurs 
   saisie.addEventListener('input', filtrer);
 }
 
-// Le petit bandeau en haut à droite : bienvenue au visiteur, et — sur le site local — ce qui vient de changer (succès, 100 %, nouveau jeu).
+// Le petit bandeau en haut à droite : ce qui vient de changer pendant qu'on regarde la page (succès, 100 %, nouveau jeu). Rien à l'arrivée.
 let minuteurToast = null;
 function annoncer(texte, delai = 0) {
   const toast = document.querySelector('.toast');
-  if (texte) { toast.querySelector('b').textContent = texte[0]; toast.querySelector('small').textContent = texte[1]; }
+  toast.querySelector('b').textContent = texte[0];
+  toast.querySelector('small').textContent = texte[1];
   clearTimeout(minuteurToast);
   minuteurToast = setTimeout(() => { toast.classList.add('la'); minuteurToast = setTimeout(() => toast.classList.remove('la'), 5600); }, delai);
 }
