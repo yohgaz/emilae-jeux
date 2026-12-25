@@ -32,10 +32,6 @@ body::after{width:460px;height:460px;background:rgba(91,75,138,.16);bottom:-220p
 /* ── Navigation Jeux / Planning — commune aux deux pages publiques, même
    style de pastille segmentée que le panneau admin (.bib-segmented /
    .bib-seg-btn dans tasks-editor.html) plutôt que 2 pilules séparées. ── */
-.site-nav{display:inline-flex;background:var(--glass-fill);border:1px solid var(--glass-border);border-radius:10px;padding:3px;gap:3px;margin-bottom:18px}
-.site-tab{border:none;background:transparent;color:var(--mu);text-decoration:none;font-size:13px;font-weight:800;padding:8px 18px;border-radius:7px;transition:all .15s}
-.site-tab:hover{color:var(--tx)}
-.site-tab.on{background:var(--cy);color:#0B0D14}
 
 .site-header{display:flex;align-items:center;justify-content:space-between;gap:22px;flex-wrap:wrap;margin-bottom:28px}
 .site-title-block{display:flex;align-items:center;gap:12px;max-width:100%}
@@ -136,9 +132,6 @@ body::before,body::after{display:none}
 .site-title span.chan{font-size:12px;letter-spacing:.3px}
 
 /* Navigation Jeux / Planning : pastille sombre, l'onglet actif en orange doux (comme les points de pagination de l'overlay) */
-.site-nav{background:#14161F;border-radius:12px}
-.site-tab{border-radius:9px}
-.site-tab.on{background:rgba(240,101,61,.16);color:var(--cy)}
 #jeux-search{background:#0F111A;border:1px solid rgba(255,255,255,.13);border-radius:12px}
 #jeux-search:focus{box-shadow:0 0 0 3px rgba(240,101,61,.14)}
 
@@ -197,9 +190,6 @@ body::after{width:640px;height:520px;bottom:-260px;left:-200px;right:auto;backgr
 .site-title,.site-title *{font-family:var(--police-titre);font-weight:700;letter-spacing:0}
 .site-title{font-size:24px}
 .site-title span.chan{font-family:var(--police);font-weight:500;font-size:13px}
-.site-nav{background:rgba(10,12,19,.82);border-radius:999px;padding:5px}
-.site-tab{border-radius:999px;font-weight:600}
-.site-tab.on{background:rgba(240,101,61,.17);color:#FFC4AE}
 .week-title{font-family:var(--police-titre);font-weight:700;font-size:28px;letter-spacing:0}
 .day-title,.grid-day-name{font-weight:600;letter-spacing:.18em}
 .grid-day-num{font-family:var(--police-titre);font-weight:700;font-size:24px}
@@ -210,9 +200,31 @@ body::after{width:640px;height:520px;bottom:-260px;left:-200px;right:auto;backgr
 .event-kind,.grid-event-kind{font-weight:600}
 .event-time,.grid-event-time{font-family:var(--police-titre);font-weight:600}
 .grid-day-empty,.empty-state{border-radius:22px}
+/* ── MENU (identique sur les trois pages du site : test-menu-site.js le vérifie) ── */
+body{padding-top:62px}
+/* 100vw et non right:0 : la barre de défilement (plus ou moins large selon la page) ne décale pas le menu */
+.menu{position:fixed;left:0;width:100vw;top:0;z-index:20;height:62px;display:flex;align-items:center;justify-content:center;background:rgba(9,11,18,.9);
+  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,255,255,.09);font:600 14px/1.45 Barlow,'Segoe UI',system-ui,sans-serif}
+.menu *{font-family:Barlow,'Segoe UI',system-ui,sans-serif}
+.menu .menu-marque{position:absolute;left:18px;top:13px;display:flex;align-items:center;gap:10px;color:#F4F2ED;text-decoration:none;font-size:19px;font-weight:700;line-height:36px}
+.menu .menu-marque span{font-family:'Barlow Semi Condensed',Barlow,'Segoe UI',sans-serif}
+.menu-marque img{width:36px;height:36px;display:block}
+.menu-onglets{display:flex;gap:3px;padding:5px;border-radius:99px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09)}
+.menu .menu-onglets a{width:92px;padding:6px 0;border-radius:99px;text-align:center;color:#A9AFC1;text-decoration:none}
+.menu .menu-onglets a:hover{color:#F4F2ED}
+.menu .menu-onglets a.on{background:rgba(240,101,61,.17);color:#FFC4AE}
+@media (max-width:620px){.menu .menu-marque{left:10px}.menu .menu-marque span{display:none}.menu .menu-onglets a{width:74px;font-size:13px}}
+/* ── FIN MENU ── */
 </style>
 </head>
 <body>
+
+<!-- MENU -->
+<nav class="menu" aria-label="Pages du site">
+  <a class="menu-marque" href="../"><img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 240'><rect x='2' y='2' width='236' height='236' rx='60' fill='%2311141D'/><g transform='translate(120 120) scale(1.28) translate(-121 -120)'><g stroke-linejoin='round' stroke-width='5'><path d='M76 62H166V90H108V101H76Z' fill='%23F4F2ED' stroke='%23F4F2ED'/><path d='M96 109H160V131H96Z' fill='%23F0653D' stroke='%23F0653D'/><path d='M76 139H108V150H166V178H76Z' fill='%23F4F2ED' stroke='%23F4F2ED'/></g></g></svg>" alt=""><span>emilae_tv</span></a>
+  <div class="menu-onglets"><a href="../">Profil</a><a href="../jeu/">Jeux</a><a class="on" href="../planning/">Planning</a></div>
+</nav>
+<!-- FIN MENU -->
 
 <div class="page">
   <div class="site-header">
@@ -223,12 +235,6 @@ body::after{width:640px;height:520px;bottom:-260px;left:-200px;right:auto;backgr
         <div class="site-updated" id="site-updated"></div>
       </div>
     </div>
-  </div>
-
-  <div class="site-nav">
-    <a class="site-tab" href="../">👤 Profil</a>
-    <a class="site-tab" href="/jeu/">🎮 Jeux</a>
-    <a class="site-tab on" href="/planning/">📅 Planning</a>
   </div>
 
   <div id="planning-content"><div class="empty-state">Chargement…</div></div>
