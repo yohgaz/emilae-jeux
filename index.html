@@ -81,6 +81,8 @@ h1,h2,h3,.num{font-family:var(--titre);font-weight:700;line-height:1.05}
 .xb-chiffres i{background:#8DE02F;-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat}
 .xb-chiffres b{display:block;color:var(--ivoire);font:700 30px/1 var(--titre);font-variant-numeric:tabular-nums}
 .xb-chiffres span{font-size:12.5px;color:var(--t3)}
+/* Complétion de toute la plateforme : un anneau à la place de l'image */
+.xb-chiffres i.xb-anneau{border-radius:50%;background:conic-gradient(#8DE02F calc(var(--p)*1%),rgba(255,255,255,.12) 0);-webkit-mask:radial-gradient(closest-side,transparent 66%,#000 68%);mask:radial-gradient(closest-side,transparent 66%,#000 68%)}
 .xb-jeux{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
 .xb-jeu{display:flex;gap:12px;align-items:center;min-width:0;padding:10px 12px 10px 10px;border-radius:14px;background:rgba(9,11,18,.45);border:1px solid var(--trait)}
 .xb-jeu.mythique{border-color:rgba(141,224,47,.45)}
@@ -340,10 +342,14 @@ const carteXbox = (j) => `<figure class="xb-jeu${j.mythique ? ' mythique' : ''}"
 function blocXbox(X) {
   if (!X || !X.jeux.length) return '';
   const chiffre = (dessin, valeur, nom) => `<div>${dessin}<span><b>${fmt(valeur)}</b><span>${nom}</span></span></div>`;
+  // Complétion sur Xbox, tous les jeux réunis : Gamerscore obtenu sur Gamerscore possible, jeux de base et extensions entamées (gCompte)
+  const somme = (cle) => X.jeux.reduce((s, j) => s + (j[cle] || 0), 0), gPossible = X.jeux.reduce((s, j) => s + (j.gCompte || j.gTotal || 0), 0);
+  const completion = gPossible ? Math.round(somme('g') / gPossible * 100) : 0;
   return `<section class="carte xbox">
   <div class="etiq">Xbox</div>
   <div class="xb-chiffres">
     ${chiffre('<i class="m-xbox"></i>', X.g, 'Gamerscore')}
+    ${gPossible ? `<div title="${fmt(somme('g'))} G obtenus sur ${fmt(gPossible)} (jeux de base et DLC entamés)"><i class="xb-anneau" style="--p:${completion}"></i><span><b>${completion}&nbsp;%</b><span>de complétion</span></span></div>` : ''}
     ${chiffre(image(IMG.mythique), X.mythiques, X.mythiques > 1 ? 'Mythiques' : 'Mythique')}
     ${chiffre('', X.succes, 'succès débloqués')}
   </div>
@@ -373,7 +379,7 @@ function afficher(D, { miseAJour = false } = {}) {
   const dernier = D.cent.find((j) => j.nom === D.dernier);
   const favoris = D.favoris || [], derniers = D.derniers || [];
   // La bannière : à chaque visite, un jeu à 100 % tiré au hasard parmi ceux qui ont une image large
-  const larges = D.cent.filter((j) => j.banniere);
+  const larges = D.cent.filter((j) => j.banniere && !j.discret);   // discret : js/pas-en-avant.js
   let banniere = larges.find((j) => j.nom === banniereChoisie);
   if (!banniere) { banniere = larges[Math.floor(Math.random() * larges.length)]; banniereChoisie = banniere ? banniere.nom : null; }
 
