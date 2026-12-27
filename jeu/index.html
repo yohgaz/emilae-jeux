@@ -11,8 +11,16 @@
 // serveur stream, qui l'ouvre par-dessus sa page.
 if (/[?&]embed=1/.test(location.search)) document.documentElement.classList.add('embed');
 </script>
-<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800;900&display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Semi+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<!-- Polices hébergées sur le site : aucune requête vers Google, l'adresse du visiteur ne part nulle part ailleurs. -->
+<link rel="preload" href="/polices/sofia/sofia-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/polices/sofia/sofia-sans-extra-condensed-latin.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="color-scheme" content="dark">
+<style>
+@font-face{font-family:'Sofia Sans';font-weight:400 900;font-style:normal;font-display:swap;size-adjust:106%;src:url('/polices/sofia/sofia-sans-latin.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Sofia Sans';font-weight:400 900;font-style:normal;font-display:swap;size-adjust:106%;src:url('/polices/sofia/sofia-sans-latin-ext.woff2') format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Sofia Sans Extra Condensed';font-weight:600 800;font-style:normal;font-display:swap;size-adjust:109%;src:url('/polices/sofia/sofia-sans-extra-condensed-latin.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Sofia Sans Extra Condensed';font-weight:600 800;font-style:normal;font-display:swap;size-adjust:109%;src:url('/polices/sofia/sofia-sans-extra-condensed-latin-ext.woff2') format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+</style>
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 :root{--bg:#0B0D14;--c1:#14161F;--c2:#191C27;--c3:#1F2230;--cy:#F0653D;--mt:#6FDA9A;--go:#E8B84D;--tx:#F4F2ED;--mu:#A6A29B;--br:rgba(255,255,255,.16);
@@ -22,7 +30,7 @@ if (/[?&]embed=1/.test(location.search)) document.documentElement.classList.add(
   --glass-highlight:rgba(255,255,255,.3);
   --blur:24px;
   --radius-lg:26px;--radius-md:16px;--radius-sm:10px}
-body{font-family:'Nunito',sans-serif;background:var(--bg);color:var(--tx);min-height:100vh;padding:0;position:relative;overflow-x:hidden}
+body{font-family:'Sofia Sans',sans-serif;background:var(--bg);color:var(--tx);min-height:100vh;padding:0;position:relative;overflow-x:hidden}
 
 html.embed,html.embed body{background:transparent!important}
 html.embed body>*:not(.s-modal):not(script){display:none!important}
@@ -50,7 +58,7 @@ body::after{width:460px;height:460px;background:rgba(91,75,138,.16);bottom:-220p
 .site-title{font-size:19px;font-weight:900;display:flex;flex-direction:column;gap:6px}
 .site-title-row{display:flex;align-items:center;gap:10px;line-height:1.35}
 .site-title span.chan{font-size:13.5px;font-weight:800;color:var(--mu);background:var(--glass-fill-strong);padding:5px 12px;border-radius:999px;border:1px solid var(--glass-border)}
-.site-updated{font-size:11.5px;color:var(--mu)}
+.site-updated{font-size:13px;color:var(--mu)}
 
 
 .jeux-toolbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:24px}
@@ -62,9 +70,9 @@ body::after{width:460px;height:460px;background:rgba(91,75,138,.16);bottom:-220p
 .jeux-section:last-child{margin-bottom:0}
 .jeux-section-head{display:flex;align-items:center;gap:10px;margin-bottom:12px}
 .jeux-section-title{font-weight:900;font-size:13.5px;color:var(--tx)}
-.jeux-section-badge{font-family:monospace;font-size:11.5px;font-weight:900;color:var(--mu);background:rgba(255,255,255,.05);padding:2px 8px;border-radius:20px}
-.jeux-section-sub{font-size:11.5px;color:var(--mu);margin:-6px 0 12px;line-height:1.5}
-.jeux-empty{color:var(--mu);font-size:12px;padding:22px 16px;text-align:center;border:1.5px dashed var(--glass-border);border-radius:var(--radius-md)}
+.jeux-section-badge{font-family:monospace;font-size:13px;font-weight:900;color:var(--mu);background:rgba(255,255,255,.05);padding:2px 8px;border-radius:20px}
+.jeux-section-sub{font-size:13px;color:var(--mu);margin:-6px 0 12px;line-height:1.5}
+.jeux-empty{color:var(--mu);font-size:13.5px;padding:22px 16px;text-align:center;border:1.5px dashed var(--glass-border);border-radius:var(--radius-md)}
 
 .jeux-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px}
 .jeu-card{position:relative;cursor:pointer;border-radius:var(--radius-sm);overflow:hidden;background:var(--glass-fill);border:1px solid var(--glass-border);transition:transform .15s,border-color .15s;aspect-ratio:2/3}
@@ -81,7 +89,7 @@ body::after{width:460px;height:460px;background:rgba(91,75,138,.16);bottom:-220p
 .jeu-card-badges-col>.badge-platine{width:32px}
 .jeu-card-badges-col>svg.steam-badge{width:27px}
 .jeu-card-text-col{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center}
-.jeu-card-note{font-size:11.5px;color:var(--mu);padding-top:2px;white-space:pre-line;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.jeu-card-note{font-size:13px;color:var(--mu);padding-top:2px;white-space:pre-line;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 
 .plat-badges{position:absolute;top:9px;right:9px;display:flex;flex-direction:column;gap:5px;align-items:flex-end}
 .plat-chip{display:flex;align-items:center;justify-content:center;width:27px;height:27px;padding:0;border-radius:8px;background:rgba(6,7,12,.72)!important;backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.22)!important;box-shadow:0 3px 10px rgba(0,0,0,.55)}
@@ -90,11 +98,11 @@ body::after{width:460px;height:460px;background:rgba(91,75,138,.16);bottom:-220p
 
 .jeu-progress-wrap{display:flex;flex-direction:column;gap:5px;margin-top:6px}
 .jeu-progress-row{display:flex;align-items:center;gap:7px}
-.jeu-progress-plat-icon{width:16px;height:16px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:12px}
+.jeu-progress-plat-icon{width:16px;height:16px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:13.5px}
 .jeu-progress-plat-icon svg,.jeu-progress-plat-icon img{width:100%;height:100%;display:block;object-fit:contain}
 .jeu-progress-bar{flex:1;height:6px;border-radius:4px;background:rgba(255,255,255,.08);overflow:hidden}
 .jeu-progress-fill{height:100%;border-radius:4px;transition:width .3s}
-.jeu-progress-pct{font-family:monospace;font-size:11.5px;color:var(--mu);min-width:32px;text-align:right}
+.jeu-progress-pct{font-family:monospace;font-size:13px;color:var(--mu);min-width:32px;text-align:right}
 
 /* ── Popup détail ── */
 .s-modal{position:fixed;inset:0;background:rgba(4,5,10,.7);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;z-index:100;padding:20px}
@@ -110,42 +118,42 @@ body::after{width:460px;height:460px;background:rgba(91,75,138,.16);bottom:-220p
 .jeu-detail-cover img{width:100%;height:100%;object-fit:cover;display:block}
 .jeu-detail-logo-wrap{position:absolute;left:174px;right:60px;bottom:16px;z-index:2;display:flex;align-items:flex-end}
 .jeu-detail-logo-wrap img{max-height:76px;max-width:100%;object-fit:contain;object-position:left bottom;filter:drop-shadow(0 4px 16px rgba(0,0,0,.65))}
-.jeu-detail-title-fallback{font-family:'Nunito',sans-serif;font-weight:900;font-size:26px;color:var(--tx);text-shadow:0 3px 14px rgba(0,0,0,.75);line-height:1.15}
+.jeu-detail-title-fallback{font-family:'Sofia Sans',sans-serif;font-weight:900;font-size:26px;color:var(--tx);text-shadow:0 3px 14px rgba(0,0,0,.75);line-height:1.15}
 .jeu-detail-info{padding:58px 28px 18px;flex-shrink:0}
 .jeu-detail-info-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.jeu-detail-status-badge{font-family:'Nunito',sans-serif;font-size:11.5px;font-weight:900;padding:5px 13px;border-radius:999px;background:var(--glass-fill-strong);border:1px solid var(--glass-border);color:var(--tx)}
+.jeu-detail-status-badge{font-family:'Sofia Sans',sans-serif;font-size:13px;font-weight:900;padding:5px 13px;border-radius:999px;background:var(--glass-fill-strong);border:1px solid var(--glass-border);color:var(--tx)}
 .jeu-detail-stats-row{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;padding-top:12px;margin-top:14px;border-top:1px solid var(--glass-border)}
 .jeu-detail-stats{display:flex;gap:26px}
 .jeu-detail-stat{display:flex;flex-direction:column;position:relative;padding-right:24px}
-.jeu-detail-stat strong{font-family:'Nunito',sans-serif;font-size:19px;font-weight:900}
-.jeu-detail-stat span{font-size:11.5px;color:var(--mu);margin-top:3px;text-transform:uppercase;letter-spacing:.04em}
+.jeu-detail-stat strong{font-family:'Sofia Sans',sans-serif;font-size:19px;font-weight:900}
+.jeu-detail-stat span{font-size:13px;color:var(--mu);margin-top:3px;text-transform:uppercase;letter-spacing:.04em}
 .jeu-detail-stat-badge{position:absolute;top:-3px;right:0}
 .jeu-detail-stat-badge img,.jeu-detail-stat-badge svg{width:22px;height:22px;display:block;object-fit:contain;filter:drop-shadow(0 1px 3px rgba(0,0,0,.6))}
 .jeu-detail-stat-badge img.badge-platine{width:24px;height:30px;margin-top:-4px}
 .jeu-detail-stat-badge img.badge-mythique{width:24px;height:24px;margin-top:-2px}
 .jeu-detail-stat-badge svg.steam-badge{width:20px;height:30px;top:-6px}
-.jeu-detail-pitch{font-size:12px;color:var(--tx);line-height:1.6;opacity:.85;margin-top:14px}
+.jeu-detail-pitch{font-size:13.5px;color:var(--tx);line-height:1.6;opacity:.85;margin-top:14px}
 .gfr-resume{font-size:15px;line-height:1.65;color:var(--tx);margin-top:14px}
 .gfr-faits{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:14px}
 .gfr-fait{display:flex;flex-direction:column;gap:2px;min-width:0}
-.gfr-fait-l{font-size:11.5px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:var(--mu)}
+.gfr-fait-l{font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:var(--mu)}
 .gfr-fait-v{font-size:14.5px;color:var(--tx);font-weight:600;max-width:460px}
 .gfr-pied{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:14px}
-.gfr-lien{font-size:12.5px;padding:4px 12px;border-radius:999px;border:1px solid var(--glass-border);background:rgba(255,255,255,.04);text-decoration:none;color:inherit}
+.gfr-lien{font-size:14px;padding:4px 12px;border-radius:999px;border:1px solid var(--glass-border);background:rgba(255,255,255,.04);text-decoration:none;color:inherit}
 .jeu-detail-studios{display:flex;align-items:center;gap:10px;margin-left:auto;flex-wrap:wrap}
 .jeu-detail-studio-chip{background:rgba(255,255,255,.94);border-radius:8px;padding:6px 12px;display:flex;align-items:center;box-shadow:0 2px 8px rgba(0,0,0,.25)}
 .jeu-detail-studio-chip img{height:30px;max-width:130px;object-fit:contain;display:block}
-.jeu-detail-studio-name{font-size:12px;font-weight:700;color:var(--tx);background:var(--glass-fill-strong);padding:6px 12px;border-radius:8px}
+.jeu-detail-studio-name{font-size:13.5px;font-weight:700;color:var(--tx);background:var(--glass-fill-strong);padding:6px 12px;border-radius:8px}
 .jeu-detail-feed{flex:1;min-height:0;overflow-y:auto;border-top:1px solid var(--glass-border);padding:18px 28px 26px}
 
-.jeu-card-arrete-ribbon{position:absolute;top:21px;left:-23px;z-index:4;width:106px;transform:rotate(-45deg);text-align:center;background:linear-gradient(135deg,#8a1f1f,#5c1414);color:#fff;font-size:11.5px;font-weight:900;letter-spacing:1px;padding:3px 0;box-shadow:0 3px 8px rgba(0,0,0,.5);text-transform:uppercase}
-.jeu-card-occasion-ribbon{position:absolute;top:33px;left:-29px;z-index:4;width:143px;transform:rotate(-45deg);text-align:center;white-space:nowrap;background:linear-gradient(135deg,#6d5be0,#43349e);color:#fff;font-size:11.5px;font-weight:900;letter-spacing:.5px;padding:3px 0;box-shadow:0 3px 8px rgba(0,0,0,.5);text-transform:uppercase}
-.jeu-card-jeudumoment-ribbon{position:absolute;top:37px;left:-30px;z-index:4;width:153px;transform:rotate(-45deg);text-align:center;white-space:nowrap;background:linear-gradient(135deg,#0d9488,#0f5952);color:#fff;font-size:11.5px;font-weight:900;letter-spacing:.2px;padding:3px 0;box-shadow:0 3px 8px rgba(0,0,0,.5);text-transform:uppercase}
-.jeu-card-fridayfantasy-ribbon{position:absolute;top:37px;left:-30px;z-index:4;width:154px;transform:rotate(-45deg);text-align:center;white-space:nowrap;background:linear-gradient(135deg,#db2777,#831843);color:#fff;font-size:11.5px;font-weight:900;letter-spacing:.2px;padding:3px 0;box-shadow:0 3px 8px rgba(0,0,0,.5);text-transform:uppercase}
+.jeu-card-arrete-ribbon{position:absolute;top:21px;left:-23px;z-index:4;width:106px;transform:rotate(-45deg);text-align:center;background:linear-gradient(135deg,#8a1f1f,#5c1414);color:#fff;font-size:13px;font-weight:900;letter-spacing:1px;padding:3px 0;box-shadow:0 3px 8px rgba(0,0,0,.5);text-transform:uppercase}
+.jeu-card-occasion-ribbon{position:absolute;top:33px;left:-29px;z-index:4;width:143px;transform:rotate(-45deg);text-align:center;white-space:nowrap;background:linear-gradient(135deg,#6d5be0,#43349e);color:#fff;font-size:13px;font-weight:900;letter-spacing:.5px;padding:3px 0;box-shadow:0 3px 8px rgba(0,0,0,.5);text-transform:uppercase}
+.jeu-card-jeudumoment-ribbon{position:absolute;top:37px;left:-30px;z-index:4;width:153px;transform:rotate(-45deg);text-align:center;white-space:nowrap;background:linear-gradient(135deg,#0d9488,#0f5952);color:#fff;font-size:13px;font-weight:900;letter-spacing:.2px;padding:3px 0;box-shadow:0 3px 8px rgba(0,0,0,.5);text-transform:uppercase}
+.jeu-card-fridayfantasy-ribbon{position:absolute;top:37px;left:-30px;z-index:4;width:154px;transform:rotate(-45deg);text-align:center;white-space:nowrap;background:linear-gradient(135deg,#db2777,#831843);color:#fff;font-size:13px;font-weight:900;letter-spacing:.2px;padding:3px 0;box-shadow:0 3px 8px rgba(0,0,0,.5);text-transform:uppercase}
 .jeu-card-arrete{border:1px solid rgba(140,40,40,.5)!important}
-.jeu-card-exclu-youtube-ribbon{position:absolute;top:38px;left:-30px;z-index:4;width:156px;transform:rotate(-45deg);text-align:center;white-space:nowrap;background:linear-gradient(135deg,#ff0000,#a30000);color:#fff;font-size:11.5px;font-weight:900;letter-spacing:.3px;padding:3px 0;box-shadow:0 3px 8px rgba(0,0,0,.5);text-transform:uppercase}
-.jeu-card-enpause-ribbon{position:absolute;top:33px;left:-29px;z-index:4;width:143px;transform:rotate(-45deg);text-align:center;white-space:nowrap;background:linear-gradient(135deg,#d97706,#92400e);color:#fff;font-size:11.5px;font-weight:900;letter-spacing:.5px;padding:3px 0;box-shadow:0 3px 8px rgba(0,0,0,.5);text-transform:uppercase}
-.jeu-card-twitchvod-ribbon{position:absolute;top:34px;left:-29px;z-index:4;width:145px;transform:rotate(-45deg);text-align:center;white-space:nowrap;background:linear-gradient(to top right,#9146FF,#ff0000);color:#fff;font-size:11.5px;font-weight:900;letter-spacing:.3px;padding:3px 0;box-shadow:0 3px 8px rgba(0,0,0,.5);text-transform:uppercase}
+.jeu-card-exclu-youtube-ribbon{position:absolute;top:38px;left:-30px;z-index:4;width:156px;transform:rotate(-45deg);text-align:center;white-space:nowrap;background:linear-gradient(135deg,#ff0000,#a30000);color:#fff;font-size:13px;font-weight:900;letter-spacing:.3px;padding:3px 0;box-shadow:0 3px 8px rgba(0,0,0,.5);text-transform:uppercase}
+.jeu-card-enpause-ribbon{position:absolute;top:33px;left:-29px;z-index:4;width:143px;transform:rotate(-45deg);text-align:center;white-space:nowrap;background:linear-gradient(135deg,#d97706,#92400e);color:#fff;font-size:13px;font-weight:900;letter-spacing:.5px;padding:3px 0;box-shadow:0 3px 8px rgba(0,0,0,.5);text-transform:uppercase}
+.jeu-card-twitchvod-ribbon{position:absolute;top:34px;left:-29px;z-index:4;width:145px;transform:rotate(-45deg);text-align:center;white-space:nowrap;background:linear-gradient(to top right,#9146FF,#ff0000);color:#fff;font-size:13px;font-weight:900;letter-spacing:.3px;padding:3px 0;box-shadow:0 3px 8px rgba(0,0,0,.5);text-transform:uppercase}
 
 /* ── Note (étoiles + points +/-) — affichage seul ici (site statique, sans
    backend pour enregistrer une modification) ; le clic déplie/replie
@@ -154,7 +162,7 @@ body::after{width:460px;height:460px;background:rgba(91,75,138,.16);bottom:-220p
 .game-rating-header{display:flex;align-items:center;justify-content:center;gap:10px;padding:14px 18px;cursor:pointer;user-select:none}
 .game-rating-stars{display:flex;gap:5px}
 .game-rating-star{display:inline-flex;filter:drop-shadow(0 0 6px rgba(240,101,61,.35))}
-.game-rating-chevron{font-size:12px;color:var(--mu);transition:transform .3s ease;margin-left:2px}
+.game-rating-chevron{font-size:13.5px;color:var(--mu);transition:transform .3s ease;margin-left:2px}
 .game-rating-widget.expanded .game-rating-chevron{transform:rotate(180deg)}
 .game-rating-body{max-height:0;opacity:0;overflow:hidden;transition:max-height .38s cubic-bezier(.4,0,.2,1),opacity .28s ease}
 .game-rating-widget.expanded .game-rating-body{max-height:640px;opacity:1}
@@ -162,14 +170,14 @@ body::after{width:460px;height:460px;background:rgba(91,75,138,.16);bottom:-220p
 .game-rating-col{border-radius:var(--radius-sm);padding:12px}
 .game-rating-col-pros{background:rgba(111,218,154,.09);border:1px solid rgba(111,218,154,.32)}
 .game-rating-col-cons{background:rgba(255,107,107,.09);border:1px solid rgba(255,107,107,.32)}
-.game-rating-col-title{font-size:11.5px;font-weight:900;letter-spacing:1.2px;margin-bottom:9px;text-transform:uppercase}
+.game-rating-col-title{font-size:13px;font-weight:900;letter-spacing:1.2px;margin-bottom:9px;text-transform:uppercase}
 .game-rating-col-pros .game-rating-col-title{color:var(--mt)}
 .game-rating-col-cons .game-rating-col-title{color:#FF6B6B}
-.game-rating-item{font-size:12px;color:var(--tx);margin-bottom:7px;line-height:1.4}
-.game-rating-empty-hint{font-size:11.5px;color:var(--mu);font-style:italic}
+.game-rating-item{font-size:13.5px;color:var(--tx);margin-bottom:7px;line-height:1.4}
+.game-rating-empty-hint{font-size:13px;color:var(--mu);font-style:italic}
 .game-rating-comment-wrap{padding:0 16px 16px}
-.game-rating-comment-title{font-size:11.5px;font-weight:900;letter-spacing:1.2px;margin-bottom:8px;text-transform:uppercase;color:var(--mu)}
-.game-rating-comment-text{font-size:12px;color:var(--tx);line-height:1.5;white-space:pre-wrap;background:rgba(0,0,0,.22);border:1px solid var(--glass-border);border-radius:var(--radius-sm);padding:10px 12px}
+.game-rating-comment-title{font-size:13px;font-weight:900;letter-spacing:1.2px;margin-bottom:8px;text-transform:uppercase;color:var(--mu)}
+.game-rating-comment-text{font-size:13.5px;color:var(--tx);line-height:1.5;white-space:pre-wrap;background:rgba(0,0,0,.22);border:1px solid var(--glass-border);border-radius:var(--radius-sm);padding:10px 12px}
 .jeu-detail-empty{color:var(--mu);font-size:13.5px;padding:30px;text-align:center}
 .jeu-detail-section{margin-bottom:18px}
 .jeu-detail-section:last-child{margin-bottom:0}
@@ -185,7 +193,7 @@ body::after{width:460px;height:460px;background:rgba(91,75,138,.16);bottom:-220p
 .ach-explorer-recent-icon{font-size:38px;flex-shrink:0}
 .ach-explorer-recent-icon-img{width:56px;height:56px;border-radius:12px;object-fit:cover;flex-shrink:0;border:1px solid var(--glass-border);background:rgba(255,255,255,.04)}
 .ach-explorer-recent-name{font-size:13.5px;font-weight:800;color:var(--tx);line-height:1.3}
-.ach-explorer-recent-date{font-size:11.5px;color:var(--mu);margin-top:3px}
+.ach-explorer-recent-date{font-size:13px;color:var(--mu);margin-top:3px}
 .ach-explorer-columns{display:grid;gap:12px;height:540px}
 .ach-explorer-col{background:rgba(255,255,255,.025);border:1px solid var(--glass-border);border-radius:var(--radius-md);overflow-y:auto;min-height:0;padding:6px}
 .ach-explorer-col,.jeu-detail-feed{scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.18) transparent}
@@ -200,7 +208,7 @@ body::after{width:460px;height:460px;background:rgba(91,75,138,.16);bottom:-220p
 .ach-explorer-col-item-name{font-size:13.5px;font-weight:700;color:var(--tx);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .ach-explorer-col-item-bar{height:4px;border-radius:999px;background:rgba(255,255,255,.12);overflow:hidden;margin-top:5px}
 .ach-explorer-col-item-bar-fill{height:100%;border-radius:999px;background:linear-gradient(90deg,var(--go),var(--mt))}
-.ach-explorer-col-item-count{font-size:11.5px;color:var(--mu);font-family:monospace;flex-shrink:0}
+.ach-explorer-col-item-count{font-size:13px;color:var(--mu);font-family:monospace;flex-shrink:0}
 .ach-explorer-col-list{padding:4px}
 .ach-explorer-ach-row{display:flex;gap:12px;align-items:flex-start;padding:11px 10px;border-bottom:1px solid rgba(255,255,255,.05)}
 .ach-explorer-ach-row:last-child{border-bottom:none}
@@ -210,13 +218,13 @@ body::after{width:460px;height:460px;background:rgba(91,75,138,.16);bottom:-220p
 .ach-explorer-ach-badge.locked{background:rgba(255,255,255,.05);color:var(--mu);border:1px solid var(--glass-border)}
 .ach-explorer-ach-icon-wrap{position:relative;width:36px;height:36px;flex-shrink:0;margin-top:1px}
 .ach-explorer-ach-icon{width:100%;height:100%;border-radius:9px;object-fit:cover;border:1px solid var(--glass-border);display:block;background:rgba(255,255,255,.04)}
-.ach-explorer-ach-icon-badge{position:absolute;bottom:-4px;right:-4px;width:17px;height:17px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11.5px;border:2px solid #14161F}
+.ach-explorer-ach-icon-badge{position:absolute;bottom:-4px;right:-4px;width:17px;height:17px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;border:2px solid #14161F}
 .ach-explorer-ach-icon-badge.earned{background:var(--mt);color:#0B2410}
 .ach-explorer-ach-icon-badge.locked{background:#4a4d57;color:#ddd}
 .ach-explorer-ach-name{font-size:13.5px;font-weight:800;color:var(--tx)}
-.ach-explorer-ach-points{font-size:11.5px;font-weight:800;color:var(--go);font-family:monospace;margin-left:6px}
-.ach-explorer-ach-desc{font-size:12px;color:var(--mu);margin-top:3px;line-height:1.4}
-.ach-explorer-ach-date{font-size:11.5px;color:var(--mt);margin-top:3px}
+.ach-explorer-ach-points{font-size:13px;font-weight:800;color:var(--go);font-family:monospace;margin-left:6px}
+.ach-explorer-ach-desc{font-size:13.5px;color:var(--mu);margin-top:3px;line-height:1.4}
+.ach-explorer-ach-date{font-size:13px;color:var(--mt);margin-top:3px}
 @media (max-width:900px){.ach-explorer-columns{grid-template-columns:1fr !important;height:auto}.ach-explorer-col{max-height:260px}}
 
 /* ── Grille de cartes cliquables pour les trophées PSN par extension ── */
@@ -226,14 +234,14 @@ body::after{width:460px;height:460px;background:rgba(91,75,138,.16);bottom:-220p
 .psn-group-card-cover{position:absolute;inset:0}
 .psn-group-card-cover img{width:100%;height:100%;object-fit:cover}
 .psn-group-card-overlay{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(180deg,transparent,rgba(8,9,14,.92) 60%);padding:40px 14px 12px}
-.psn-group-card-name{font-family:'Nunito',sans-serif;font-weight:800;font-size:13.5px;color:#fff;line-height:1.3}
-.psn-group-card-progress{font-size:12px;color:var(--go);font-weight:800;margin-top:4px;font-family:monospace}
+.psn-group-card-name{font-family:'Sofia Sans',sans-serif;font-weight:800;font-size:13.5px;color:#fff;line-height:1.3}
+.psn-group-card-progress{font-size:13.5px;color:var(--go);font-weight:800;margin-top:4px;font-family:monospace}
 .psn-group-card-bar{margin-top:6px;height:5px;border-radius:999px;background:rgba(255,255,255,.14);overflow:hidden}
 .psn-group-card-bar-fill{height:100%;border-radius:999px;background:linear-gradient(90deg,var(--go),var(--mt));transition:width .3s ease}
 .psn-group-modal-header{display:flex;align-items:center;gap:20px;padding:26px 28px;background:rgba(255,255,255,.03)}
 .psn-group-modal-cover{width:84px;height:84px;border-radius:16px;background:var(--c2);flex-shrink:0;display:flex;align-items:center;justify-content:center;overflow:hidden;font-size:28px}
 .psn-group-modal-cover img{width:100%;height:100%;object-fit:cover}
-.psn-group-modal-title{font-family:'Nunito',sans-serif;font-weight:900;font-size:20px;color:var(--tx)}
+.psn-group-modal-title{font-family:'Sofia Sans',sans-serif;font-weight:900;font-size:20px;color:var(--tx)}
 .psn-group-modal-sub{font-size:13.5px;color:var(--mu);margin-top:4px}
 .psn-group-modal-body{padding:12px 28px 28px;max-height:58vh;overflow-y:auto}
 
@@ -260,10 +268,10 @@ body::after{width:460px;height:460px;background:rgba(91,75,138,.16);bottom:-220p
 .steam-set.done { border-color: rgba(111,218,154,.75); }
 .steam-set.locked { border-style: dashed; }
 .steam-set.locked .psn-group-card-cover { filter: grayscale(1) brightness(.5); }
-.steam-set-locked { margin-top: 4px; font-size: 12px; font-weight: 800; color: var(--mu); }
+.steam-set-locked { margin-top: 4px; font-size: 13.5px; font-weight: 800; color: var(--mu); }
 .steam-sets-summary { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 14px; margin: 2px 0 12px; font-size: 14px; color: var(--tx); }
 .steam-sets-summary strong { font-family: monospace; font-size: 15px; }
-.steam-sets-legend { display: inline-flex; align-items: center; flex-wrap: wrap; gap: 4px 4px; color: var(--mu); font-size: 12.5px; }
+.steam-sets-legend { display: inline-flex; align-items: center; flex-wrap: wrap; gap: 4px 4px; color: var(--mu); font-size: 14px; }
 .steam-sets-legend i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin: 0 4px 0 12px; }
 .steam-sets-legend .k-base { background: #3B82F6; } .steam-sets-legend .k-dlc { background: #8B5CF6; } .steam-sets-legend .k-set { background: #14B8A6; } .steam-sets-legend .k-locked { background: transparent; border: 1.5px dashed var(--mu); }
 .jeu-detail-ach{display:flex;align-items:center;gap:14px;padding:13px 14px;border-radius:12px;background:var(--glass-fill);border:1px solid var(--glass-border);transition:opacity .15s}
@@ -277,19 +285,19 @@ body::after{width:460px;height:460px;background:rgba(91,75,138,.16);bottom:-220p
 .jeu-detail-ach-badge svg{width:10px;height:10px}
 .jeu-detail-ach-text{flex:1;min-width:0}
 .jeu-detail-ach-name{font-weight:800;font-size:13.5px;color:var(--tx)}
-.jeu-detail-ach-points{flex-shrink:0;font-family:monospace;font-weight:900;font-size:12px;color:#107C10;background:rgba(16,124,16,.14);border:1px solid rgba(16,124,16,.35);border-radius:999px;padding:3px 10px;white-space:nowrap}
-.jeu-detail-ach-desc{font-size:12px;color:var(--mu);margin-top:3px;line-height:1.4}
+.jeu-detail-ach-points{flex-shrink:0;font-family:monospace;font-weight:900;font-size:13.5px;color:#107C10;background:rgba(16,124,16,.14);border:1px solid rgba(16,124,16,.35);border-radius:999px;padding:3px 10px;white-space:nowrap}
+.jeu-detail-ach-desc{font-size:13.5px;color:var(--mu);margin-top:3px;line-height:1.4}
 .jeu-detail-ach-noicon{width:42px;height:42px;border-radius:7px;background:rgba(255,255,255,.05);display:flex;align-items:center;justify-content:center;font-size:18px;opacity:.45}
 
 /* ── FFXIV : deux onglets dans la popup détail, uniquement pour ce jeu. ── */
 /* Filtre Tous / Manquants de l'explorateur de succès (ESO) — même pastille segmentée que l'éditeur local (.bib-segmented / .bib-seg-btn). */
 .bib-segmented{display:inline-flex;background:var(--glass-fill);border:1px solid var(--glass-border);border-radius:10px;padding:3px;gap:3px}
-.bib-seg-btn{border:none;background:transparent;color:var(--mu);font-family:'Nunito',sans-serif;font-size:12px;font-weight:800;padding:7px 16px;border-radius:7px;cursor:pointer}
+.bib-seg-btn{border:none;background:transparent;color:var(--mu);font-family:'Sofia Sans',sans-serif;font-size:13.5px;font-weight:800;padding:7px 16px;border-radius:7px;cursor:pointer}
 .bib-seg-btn.on{background:var(--cy);color:#0B0D14}
 .ach-explorer-toolbar{display:flex;align-items:center;gap:12px}
 .ach-explorer.only-missing .ach-explorer-recent{display:none}
 .jeu-detail-tabs{display:flex;gap:2px;padding:3px;background:var(--glass-fill);border-radius:999px;margin:0 auto 14px;width:fit-content}
-.jeu-detail-tab-btn{border:none;background:none;color:var(--mu);padding:8px 18px;border-radius:999px;font-family:'Nunito',sans-serif;font-weight:800;font-size:12px;cursor:pointer;transition:background .15s ease,color .15s ease}
+.jeu-detail-tab-btn{border:none;background:none;color:var(--mu);padding:8px 18px;border-radius:999px;font-family:'Sofia Sans',sans-serif;font-weight:800;font-size:13.5px;cursor:pointer;transition:background .15s ease,color .15s ease}
 .jeu-detail-tab-btn:hover{color:var(--tx)}
 .jeu-detail-tab-btn.active{background:var(--cy);color:#2B1207}
 .jeu-detail-tab-pane{display:none}
@@ -304,8 +312,8 @@ body::after{width:460px;height:460px;background:rgba(91,75,138,.16);bottom:-220p
 .ffxiv-banner-jobs-row{display:flex;gap:6px;flex-wrap:wrap}
 .ffxiv-mini-job{display:flex;flex-direction:column;align-items:center;width:36px;flex-shrink:0}
 .ffxiv-mini-job img{width:28px;height:28px;border-radius:6px;display:block}
-.ffxiv-mini-job-fallback{font-size:11.5px;font-weight:900;color:var(--go);line-height:28px}
-.ffxiv-mini-job span:last-child{font-size:12px;font-weight:800;color:var(--go);margin-top:2px}
+.ffxiv-mini-job-fallback{font-size:13px;font-weight:900;color:var(--go);line-height:28px}
+.ffxiv-mini-job span:last-child{font-size:13.5px;font-weight:800;color:var(--go);margin-top:2px}
 .ffxiv-banner-portrait{position:relative;flex-shrink:0;height:100%;width:220px;display:flex;align-items:flex-end;justify-content:center;z-index:1}
 .ffxiv-banner-portrait img{max-height:280px;max-width:100%;object-fit:contain;filter:drop-shadow(0 8px 20px rgba(0,0,0,.5))}
 .ffxiv-banner-active{position:absolute;bottom:6px;right:-6px;text-align:right}
@@ -313,12 +321,12 @@ body::after{width:460px;height:460px;background:rgba(91,75,138,.16);bottom:-220p
 .ffxiv-banner-active-icon{width:32px;height:32px;border-radius:8px;margin-top:3px}
 
 .ffxiv-triggers-row{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap}
-.ffxiv-trigger-btn{display:flex;align-items:center;gap:6px;padding:8px 15px;border-radius:999px;background:var(--glass-fill);border:1px solid var(--glass-border);color:var(--tx);font-family:'Nunito',sans-serif;font-size:12px;font-weight:800;cursor:pointer;transition:all .15s}
+.ffxiv-trigger-btn{display:flex;align-items:center;gap:6px;padding:8px 15px;border-radius:999px;background:var(--glass-fill);border:1px solid var(--glass-border);color:var(--tx);font-family:'Sofia Sans',sans-serif;font-size:13.5px;font-weight:800;cursor:pointer;transition:all .15s}
 .ffxiv-trigger-btn:hover{background:rgba(232,184,77,.1)}
 .ffxiv-trigger-btn.active{border-color:var(--go);background:rgba(232,184,77,.15);color:var(--go)}
 .ffxiv-panel{margin-bottom:16px}
 
-.ffxiv-hf-search{width:100%;background:var(--c2);border:1px solid var(--glass-border);border-radius:8px;padding:8px 12px;color:var(--tx);font-family:'Nunito',sans-serif;font-size:12px;margin-bottom:10px;outline:none}
+.ffxiv-hf-search{width:100%;background:var(--c2);border:1px solid var(--glass-border);border-radius:8px;padding:8px 12px;color:var(--tx);font-family:'Sofia Sans',sans-serif;font-size:13.5px;margin-bottom:10px;outline:none}
 .ffxiv-hf-search:focus{border-color:var(--go)}
 .ffxiv-hf-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px}
 .ffxiv-hf-row{display:flex;align-items:center;gap:13px;padding:11px 14px;border-radius:12px;background:var(--glass-fill);border:1px solid var(--glass-border);transition:background .15s,border-color .15s}
@@ -326,12 +334,12 @@ body::after{width:460px;height:460px;background:rgba(91,75,138,.16);bottom:-220p
 .ffxiv-hf-icon{width:44px;height:44px;border-radius:10px;background:rgba(232,184,77,.12);color:var(--go);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:18px;object-fit:cover}
 .ffxiv-hf-text{flex:1;min-width:0}
 .ffxiv-hf-name{font-size:13.5px;font-weight:800;color:var(--tx);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.ffxiv-hf-date{font-size:11.5px;color:var(--mu);font-family:monospace;margin-top:3px}
+.ffxiv-hf-date{font-size:13px;color:var(--mu);font-family:monospace;margin-top:3px}
 
 .ffxiv-collect-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
 .ffxiv-collect-item{display:flex;align-items:center;gap:8px;padding:6px 10px;border-radius:8px;background:var(--glass-fill);border:1px solid var(--glass-border)}
 .ffxiv-collect-item img{width:32px;height:32px;border-radius:6px;object-fit:cover;flex-shrink:0;background:rgba(255,255,255,.05)}
-.ffxiv-collect-item span{font-size:11.5px;font-weight:700;color:var(--tx);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ffxiv-collect-item span{font-size:13px;font-weight:700;color:var(--tx);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 
 @media (max-width:900px){
   .jeu-detail-box{width:94vw;min-width:0}
@@ -354,7 +362,7 @@ body::after{width:460px;height:460px;background:rgba(91,75,138,.16);bottom:-220p
   #jeux-search{flex:1 1 auto}
 
   .jeux-grid{grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:10px}
-  .jeu-card-label{font-size:11.5px}
+  .jeu-card-label{font-size:13px}
   .jeu-card-overlay{padding:16px 10px 10px}
 
   /* Sur téléphone, la fiche entière défile : l'en-tête fixe ne laissait qu'une bande de quelques dizaines de pixels aux succès.
@@ -384,7 +392,7 @@ body::after{width:460px;height:460px;background:rgba(91,75,138,.16);bottom:-220p
   .ffxiv-banner-active{position:static;text-align:center;margin-top:6px}
 
   .ffxiv-triggers-row{justify-content:center}
-  .jeu-detail-tab-btn{padding:8px 14px;font-size:11.5px}
+  .jeu-detail-tab-btn{padding:8px 14px;font-size:13px}
 }
 
 /* ── MODERNE ÉPURÉ — même habillage que le panneau local et l'overlay de stream : surfaces plates, filets fins,
@@ -396,7 +404,7 @@ body::before,body::after{display:none}
 .week-title{color:var(--tx)}
 .event-card{box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;border-left-width:3px}
 .event-card-clickable:hover,.grid-event-clickable:hover,.jeu-card:hover{transform:none}
-.event-time,.grid-event-time{font-family:'Nunito',sans-serif;font-variant-numeric:tabular-nums}
+.event-time,.grid-event-time{font-family:'Sofia Sans',sans-serif;font-variant-numeric:tabular-nums}
 .grid-event{box-shadow:none;border-top-width:2px}
 .grid-day.is-today .grid-day-head{border-bottom-width:2px}
 .s-modal-box{box-shadow:0 24px 60px rgba(0,0,0,.55)}
@@ -416,7 +424,7 @@ body::before,body::after{display:none}
 
 /* En-tête : carte des réseaux plate, titre sobre */
 .site-title{font-size:17px;letter-spacing:-.2px}
-.site-title span.chan{font-size:12px;letter-spacing:.3px}
+.site-title span.chan{font-size:13.5px;letter-spacing:.3px}
 
 /* Navigation Jeux / Planning : pastille sombre, l'onglet actif en orange doux (comme les points de pagination de l'overlay) */
 #jeux-search{background:#0F111A;border:1px solid rgba(255,255,255,.13);border-radius:12px}
@@ -424,9 +432,9 @@ body::before,body::after{display:none}
 
 /* Titres de section : « ● EN COURS 4 » */
 .jeux-section-head{gap:12px;margin-bottom:14px}
-.jeux-section-title{display:flex;align-items:center;gap:10px;font-size:11.5px;font-weight:900;letter-spacing:2.4px;text-transform:uppercase;color:var(--mu)}
+.jeux-section-title{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:900;letter-spacing:2.4px;text-transform:uppercase;color:var(--mu)}
 .jeux-section-title::before{display:none}
-.jeux-section-badge{font-family:'Nunito',sans-serif;font-variant-numeric:tabular-nums;background:rgba(255,255,255,.06);padding:2px 10px}
+.jeux-section-badge{font-family:'Sofia Sans',sans-serif;font-variant-numeric:tabular-nums;background:rgba(255,255,255,.06);padding:2px 10px}
 .jeux-empty{border-radius:18px;border-color:rgba(255,255,255,.1)}
 
 /* Cartes de jeux */
@@ -435,11 +443,11 @@ body::before,body::after{display:none}
 .jeu-card-overlay{background:linear-gradient(180deg,rgba(11,13,20,0) 0%,rgba(11,13,20,.78) 38%,rgba(11,13,20,.96) 100%);-webkit-backdrop-filter:none;backdrop-filter:none}
 .jeu-card-label{font-weight:900;text-shadow:none}
 .jeu-progress-bar{height:7px;background:rgba(255,255,255,.09)}
-.jeu-progress-pct{font-family:'Nunito',sans-serif;font-weight:800;font-variant-numeric:tabular-nums}
+.jeu-progress-pct{font-family:'Sofia Sans',sans-serif;font-weight:800;font-variant-numeric:tabular-nums}
 .plat-chip{border-radius:9px;border-color:rgba(255,255,255,.14)!important;box-shadow:none!important}
 
 /* Rubans → pastilles d'étiquette (mêmes teintes que « Jeu du moment », « Friday Fantasy »… sur l'overlay) */
-.jeu-card [class$="-ribbon"]{position:absolute;top:10px;left:10px;right:auto;width:auto;transform:none;padding:3px 11px;border-radius:999px;background:rgba(11,13,20,.88)!important;border:1px solid rgba(255,255,255,.14);box-shadow:none;font-size:10px;font-weight:900;letter-spacing:1.4px;text-transform:uppercase;white-space:nowrap;color:var(--mu)}
+.jeu-card [class$="-ribbon"]{position:absolute;top:10px;left:10px;right:auto;width:auto;transform:none;padding:3px 11px;border-radius:999px;background:rgba(11,13,20,.88)!important;border:1px solid rgba(255,255,255,.14);box-shadow:none;font-size:12.5px;font-weight:900;letter-spacing:1.4px;text-transform:uppercase;white-space:nowrap;color:var(--mu)}
 .jeu-card-jeudumoment-ribbon{color:#E8B84D!important}
 .jeu-card-fridayfantasy-ribbon{color:#6FDA9A!important}
 .jeu-card-exclu-youtube-ribbon{color:#22D3EE!important}
@@ -452,16 +460,16 @@ body::before,body::after{display:none}
 .s-modal{background:rgba(5,6,10,.72)}
 .s-modal-box{background:#14161F;border:1px solid rgba(255,255,255,.12);border-radius:24px;box-shadow:0 30px 80px rgba(0,0,0,.55)}
 .jeu-detail-cover{border-radius:16px}
-.jeu-detail-status-badge{font-size:10.5px;letter-spacing:1.4px;text-transform:uppercase;background:rgba(11,13,20,.88)}
+.jeu-detail-status-badge{font-size:12.5px;letter-spacing:1.4px;text-transform:uppercase;background:rgba(11,13,20,.88)}
 .jeu-detail-stats-row{border-top-color:rgba(255,255,255,.08)}
 .jeu-detail-stat strong{font-size:24px;font-variant-numeric:tabular-nums}
 .jeu-detail-stat span{letter-spacing:2px;font-weight:800}
 .jeu-detail-feed{border-top-color:rgba(255,255,255,.08)}
-.jeu-detail-section-head{display:flex;align-items:center;gap:10px;font-size:11.5px;font-weight:900;letter-spacing:2.4px;text-transform:uppercase;color:var(--mu)}
+.jeu-detail-section-head{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:900;letter-spacing:2.4px;text-transform:uppercase;color:var(--mu)}
 
 /* ── NUIT — le design des scènes du stream : Barlow, fond nuit à deux halos, cartes arrondies, pilules, titres condensés,
    logo « Tranché ». Supprimer ce bloc = design précédent. ── */
-:root{--police:Barlow,'Segoe UI',system-ui,sans-serif;--police-titre:'Barlow Semi Condensed',Barlow,'Segoe UI',sans-serif;
+:root{--police:'Sofia Sans','Segoe UI',system-ui,sans-serif;--police-titre:'Sofia Sans','Segoe UI',system-ui,sans-serif;
   --niveau:linear-gradient(90deg,#8FDCFF 0%,#FFB36B 72%,#F0653D 100%);
   --bg:#090B12;--c1:#11141D;--c2:#161A25;--c3:#1C2130;--tx:#F4F2ED;--mu:#9CA2B4;--cy:#F0653D;--mt:#6FDA9A;--go:#FFB547;
   --br:rgba(255,255,255,.09);--glass-fill:#11141D;--glass-fill-strong:#181C28;--glass-border:rgba(255,255,255,.09);
@@ -473,7 +481,7 @@ body::before{width:720px;height:520px;top:-260px;right:-160px;left:auto;backgrou
 body::after{width:640px;height:520px;bottom:-260px;left:-200px;right:auto;background:rgba(143,220,255,.06)}
 .site-title,.site-title *{font-family:var(--police-titre);font-weight:700;letter-spacing:0}
 .site-title{font-size:24px}
-.site-title span.chan{font-family:var(--police);font-weight:500;font-size:13px}
+.site-title span.chan{font-family:var(--police);font-weight:500;font-size:14px}
 #jeux-search{background:var(--c1);border-radius:999px;padding-left:18px}
 .jeux-section-title{font-weight:600;letter-spacing:.18em}
 .jeux-section-badge{font-family:var(--police-titre);font-weight:700}
@@ -491,18 +499,76 @@ body::after{width:640px;height:520px;bottom:-260px;left:-200px;right:auto;backgr
 body{padding-top:62px}
 /* 100vw et non right:0 : la barre de défilement (plus ou moins large selon la page) ne décale pas le menu */
 .menu{position:fixed;left:0;width:100vw;top:0;z-index:20;height:62px;display:flex;align-items:center;justify-content:center;background:rgba(9,11,18,.9);
-  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,255,255,.09);font:600 14px/1.45 Barlow,'Segoe UI',system-ui,sans-serif}
+  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,255,255,.09);font:600 14px/1.45 'Sofia Sans','Segoe UI',system-ui,sans-serif}
 .menu *{font-family:Barlow,'Segoe UI',system-ui,sans-serif}
 .menu .menu-marque{position:absolute;left:18px;top:13px;display:flex;align-items:center;gap:10px;color:#F4F2ED;text-decoration:none;font-size:19px;font-weight:700;line-height:36px}
-.menu .menu-marque span{font-family:'Barlow Semi Condensed',Barlow,'Segoe UI',sans-serif}
+.menu .menu-marque span{font-family:'Sofia Sans',Barlow,'Segoe UI',sans-serif}
 .menu-marque img{width:36px;height:36px;display:block}
 .menu-onglets{display:flex;gap:3px;padding:5px;border-radius:99px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09)}
 .menu .menu-onglets a{width:92px;padding:6px 0;border-radius:99px;text-align:center;color:#A9AFC1;text-decoration:none}
 .menu .menu-onglets a:hover{color:#F4F2ED}
 .menu .menu-onglets a.on{background:rgba(240,101,61,.17);color:#FFC4AE}
-@media (max-width:620px){.menu .menu-marque{left:10px}.menu .menu-marque span{display:none}.menu .menu-onglets a{width:74px;font-size:13px}}
+@media (max-width:620px){.menu .menu-marque{left:10px}.menu .menu-marque span{display:none}.menu .menu-onglets a{width:74px;font-size:14px}}
 /* ── FIN MENU ── */
 html.embed body{padding-top:0}
+</style>
+<style>
+/* Police de la maison (2026-12-27) : Sofia Sans, grands titres très serrés. */
+:root{--police-une:'Sofia Sans Extra Condensed','Sofia Sans',sans-serif}
+.site-title-row,.jeu-detail-title,.person-modal-name{font-family:var(--police-une);font-weight:800;text-transform:uppercase;font-size:40px}
+@media (max-width:640px){.site-title-row{font-size:28px}}
+</style>
+<style>
+/* Lisibilité (2026-12-27), mêmes règles que css/site-lisibilite.css. */
+:root{color-scheme:dark}
+h1,h2,h3{text-wrap:balance}
+p,li{text-wrap:pretty}
+body{font-variant-numeric:tabular-nums}
+:focus-visible{outline:3px solid #FF9B7A !important;outline-offset:2px}
+button{min-width:24px;min-height:24px}
+h1.site-title,h1.site-title-row{margin:0}
+/* Passage d'une page du site à l'autre en fondu (navigateurs récents ; les autres changent comme avant). */
+.site-sous-titre{margin:4px 0 0;font-size:16px;font-weight:600;color:var(--mu);line-height:1.5}
+@view-transition{navigation:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important;scroll-behavior:auto !important}@view-transition{navigation:none}}
+</style>
+<style>
+/* ── AFFICHE (2026-12-27) : l'image d'abord, de très gros titres, peu de cadres ── */
+:root{--une:'Sofia Sans Extra Condensed','Sofia Sans',sans-serif;--bord:clamp(16px,4vw,64px)}
+.affiche{position:relative;width:100vw;margin-left:calc(50% - 50vw);min-height:min(68vh,660px);display:flex;align-items:flex-end;overflow:hidden;isolation:isolate}
+.affiche-fond{position:absolute;inset:0;z-index:-2;background:var(--nuit,#090B12) center 25%/cover no-repeat}
+.affiche.sans-large .affiche-fond{filter:blur(34px) brightness(.55);transform:scale(1.15)}
+.affiche::after{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,var(--nuit,#090B12) 2%,rgba(9,11,18,.72) 34%,rgba(9,11,18,.12) 66%,rgba(9,11,18,.35) 100%),linear-gradient(90deg,rgba(9,11,18,.82),rgba(9,11,18,0) 62%)}
+.affiche-texte{width:100%;max-width:1680px;margin:0 auto;padding:64px var(--bord) 36px}
+.affiche-sur{display:flex;flex-wrap:wrap;align-items:center;gap:10px;font-weight:700;font-size:15px;letter-spacing:.14em;text-transform:uppercase;color:#FFC4AE}
+.affiche-titre{margin:8px 0 14px;max-width:16ch;font:800 clamp(48px,8.2vw,128px)/.92 var(--une);text-transform:uppercase;text-wrap:balance;text-shadow:0 6px 30px rgba(0,0,0,.6);color:#F4F2ED}
+.affiche-faits{display:flex;flex-wrap:wrap;align-items:center;gap:12px 22px;font-size:18px;font-weight:600;color:#E4E2DC}
+.affiche-faits .barre-large{width:min(360px,60vw);height:8px;border-radius:99px;background:rgba(255,255,255,.18);overflow:hidden}
+.affiche-faits .barre-large i{display:block;height:100%;border-radius:99px;background:#F0653D}
+.affiche-action{display:inline-flex;align-items:center;gap:10px;margin-top:22px;min-height:48px;padding:12px 30px;border:0;border-radius:99px;background:#F4F2ED;color:#0B0D13;font:700 17px 'Sofia Sans',sans-serif;cursor:pointer;text-decoration:none;transition:transform .18s ease}
+.affiche-action:hover{transform:translateY(-2px);background:#fff}
+@media (max-width:700px){.affiche{min-height:520px}.affiche-fond{background-position:center top}}
+/* Apparition douce à l'arrivée dans l'écran (navigateurs récents, coupée si « réduire les animations »). */
+@media (prefers-reduced-motion:no-preference){@supports (animation-timeline:view()){.monte{animation:monte linear both;animation-timeline:view();animation-range:entry 0% entry 28%}}}
+@keyframes monte{from{opacity:.6;translate:0 18px}to{opacity:1;translate:0 0}}
+
+/* Jeux : toute la largeur, titres de section en grand, cartes sans cadre */
+.page{max-width:1680px !important;padding-left:var(--bord) !important;padding-right:var(--bord) !important}
+body{padding-top:62px}
+.page{padding-top:0 !important;margin-top:0 !important}
+.site-header{margin:8px 0 6px !important;text-align:left}
+h1.site-title-row{font-size:clamp(34px,3vw,48px) !important}
+.site-header{display:flex !important;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px}
+.site-header .jeux-toolbar{margin:0 !important}
+.jeux-section{margin-top:40px}
+.jeux-section-head{align-items:baseline;gap:14px}
+.jeux-section-title{font:800 clamp(26px,2.2vw,34px)/1 var(--une) !important;text-transform:uppercase !important;letter-spacing:0 !important;color:#F4F2ED !important}
+.jeux-grid{display:grid !important;grid-template-columns:repeat(auto-fill,minmax(min(240px,44vw),1fr)) !important;gap:18px !important}
+.jeux-grid .jeu-card{width:auto !important;max-width:300px;border:0 !important;border-radius:14px;box-shadow:0 14px 34px rgba(0,0,0,.45);transition:transform .2s ease,box-shadow .2s ease}
+.jeux-grid .jeu-card:hover{transform:translateY(-6px);box-shadow:0 24px 50px rgba(0,0,0,.6),0 0 0 2px #F0653D}
+.page{width:100% !important}
+@media (max-width:700px){.site-header .jeux-toolbar,.site-header .jeux-toolbar input{width:100% !important;max-width:none !important}}
+body::before,body::after{display:none !important}
 </style>
 </head>
 <body>
@@ -515,15 +581,15 @@ html.embed body{padding-top:0}
 <!-- FIN MENU -->
 
 <div class="page">
+  <div id="jeux-affiche"></div>
   <div class="site-header">
     <div class="site-title">
-      <div class="site-title-row">🎮 Bibliothèque de jeux en cours ou terminés en stream ou sur YouTube</div>
+      <h1 class="site-title-row">Bibliothèque de jeux</h1>
       <div class="site-updated" id="site-updated"></div>
     </div>
-  </div>
-
-  <div class="jeux-toolbar">
-    <input type="text" id="jeux-search" placeholder="Rechercher un jeu..." oninput="renderJeux()">
+    <div class="jeux-toolbar">
+      <input type="text" id="jeux-search" aria-label="Rechercher un jeu" placeholder="Rechercher un jeu..." oninput="renderJeux()">
+    </div>
   </div>
 
   <div id="jeux-content"></div>
@@ -622,7 +688,7 @@ const PLAT_ICON_SVG = {
   nintendo: '<svg viewBox="0 0 24 24"><rect x="2" y="2" width="8" height="20" rx="4" fill="#E6002A"/><circle cx="6" cy="7" r="1.3" fill="#fff" opacity=".9"/><rect x="14" y="2" width="8" height="20" rx="4" fill="#2E9CE0"/><circle cx="18" cy="17" r="1.6" fill="#fff" opacity=".9"/></svg>',
   eso: '<svg viewBox="0 0 24 24"><path d="M12 1.4l7.5 2.8v5.9c0 5.4-3.2 9.5-7.5 11.3-4.3-1.8-7.5-5.9-7.5-11.3V4.2L12 1.4z" fill="#8A2432"/><path d="M12 4l5.2 1.95v4.3c0 3.9-2.2 6.95-5.2 8.35-3-1.4-5.2-4.45-5.2-8.35V5.95L12 4z" fill="none" stroke="#D9B45C" stroke-width="1.1"/><circle cx="12" cy="10.6" r="1.9" fill="#D9B45C"/></svg>'
 };
-const FFXIV_LOGO_IMG = '<img src="../ffxiv-logo.png" alt="FFXIV" style="width:100%;height:100%;object-fit:contain" onerror="this.parentElement.innerHTML=\'<span style=&quot;font-size:11.5px;font-weight:900&quot;>XIV</span>\'">';
+const FFXIV_LOGO_IMG = '<img src="../ffxiv-logo.png" alt="FFXIV" style="width:100%;height:100%;object-fit:contain" onerror="this.parentElement.innerHTML=\'<span style=&quot;font-size:13px;font-weight:900&quot;>XIV</span>\'">';
 function platIconSvg(p, ffxiv) {
   const k = (p || '').toLowerCase();
   if (k.includes('playstation')) return PLAT_ICON_SVG.playstation;
@@ -708,7 +774,7 @@ function coverImgFallback(img) {
 function coverInnerHtml(j) {
   const candidates = coverCandidatesFor(j);
   if (!candidates.length) return '🎮';
-  return `<img src="${esc(candidates[0])}" data-cover-candidates='${esc(JSON.stringify(candidates.slice(1)))}' alt="" onerror="coverImgFallback(this)">`;
+  return `<img loading="lazy" decoding="async" src="${esc(candidates[0])}" data-cover-candidates='${esc(JSON.stringify(candidates.slice(1)))}' alt="" onerror="coverImgFallback(this)">`;
 }
 
 // ── Pourcentages : formule officielle PlayStation (bronze 15, argent 30, or 90 ;
@@ -874,6 +940,7 @@ async function loadJeux() {
     document.getElementById('jeux-content').innerHTML = `<div class="jeux-empty">Impossible de charger la liste des jeux pour l'instant. Réessaie un peu plus tard.</div>`;
     return;
   }
+  renderAffiche();
   renderJeux();
   const wanted = new URLSearchParams(location.search).get('jeu');
   if (wanted) {
@@ -955,6 +1022,42 @@ function prochainementCardHtml(item) {
   </div>`;
 }
 
+// L'affiche du haut : le jeu du moment, sinon le Friday Fantasy, sinon le premier jeu en cours. Jamais un jeu « pas mis en avant ».
+const PAS_EN_AVANT = /harry\s*potter|hogwarts|poudlard|quidditch|wizarding\s*world|fantastic\s*beasts|animaux\s*fantastiques/i;
+function imageLarge(j) {
+  if (j.steamImages && j.steamImages.hero) return j.steamImages.hero;
+  const id = j.steamAppId || (isFfxivGame(j.nom) ? '39210' : isEsoGame(j.nom) ? '306130' : null);
+  return id ? 'https://cdn.cloudflare.steamstatic.com/steam/apps/' + id + '/library_hero.jpg' : null;
+}
+function renderAffiche() {
+  const zone = document.getElementById('jeux-affiche');
+  const rang = (j) => j.jeuDuMoment ? 0 : j.fridayFantasy ? 1 : 2;
+  const j = _jeuxData.enCours.filter((x) => !x.arrete && !x.enPause && !x.occasion && x.type !== 'a_completer' && !PAS_EN_AVANT.test(x.nom))
+    .slice().sort((a, b) => rang(a) - rang(b))[0];
+  if (!j) { zone.innerHTML = ''; return; }
+  const choix = progressionCarte(j);
+  const etiquette = j.jeuDuMoment ? 'Jeu du moment' : j.fridayFantasy ? 'Friday Fantasy' : j.excluYoutube ? 'Exclu YouTube' : 'En cours';
+  zone.innerHTML = `<section class="affiche" aria-label="${esc(etiquette)}">
+    <div class="affiche-fond"></div>
+    <div class="affiche-texte">
+      <div class="affiche-sur">${etiquette}</div>
+      <p class="affiche-titre">${esc(j.nom)}</p>
+      ${choix ? `<div class="affiche-faits"><span class="barre-large"><i style="width:${choix.pct}%"></i></span><span>${choix.pct} % des succès</span></div>` : ''}
+      <button type="button" class="affiche-action" onclick="openJeuDetailView('${j.id}','enCours')">Voir la fiche</button>
+    </div>
+  </section>`;
+  // Image large si elle existe, sinon la jaquette en fond flou.
+  const fond = zone.querySelector('.affiche-fond'), section = zone.querySelector('.affiche');
+  const poser = (u) => { fond.style.backgroundImage = 'url("' + String(u).replace(/"/g, '%22') + '")'; };
+  const flou = () => { section.classList.add('sans-large'); const c = coverCandidatesFor(j)[0]; if (c) poser(c); };
+  const large = imageLarge(j);
+  if (!large) return flou();
+  const essai = new Image();
+  essai.onload = () => poser(large);
+  essai.onerror = flou;
+  essai.src = large;
+}
+
 function renderJeux() {
   const q = (document.getElementById('jeux-search')?.value || '').toLowerCase().trim();
   const body = document.getElementById('jeux-content');
@@ -964,8 +1067,8 @@ function renderJeux() {
   const section = (title, badgeIcon, list, statut, subtitle) => {
     if (!list.length) return;
     any = true;
-    html += `<div class="jeux-section">
-      <div class="jeux-section-head"><span class="jeux-section-title">${badgeIcon} ${title}</span><span class="jeux-section-badge">${list.length}</span></div>
+    html += `<div class="jeux-section monte">
+      <div class="jeux-section-head"><span class="jeux-section-title">${title}</span><span class="jeux-section-badge">${list.length}</span></div>
       ${subtitle ? `<div class="jeux-section-sub">${subtitle}</div>` : ''}
       <div class="jeux-grid">${list.map(j => jeuCardHtml(j, statut)).join('')}</div>
     </div>`;

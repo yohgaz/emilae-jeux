@@ -5,8 +5,16 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 240'><rect x='2' y='2' width='236' height='236' rx='60' fill='%2311141D'/><rect x='2.5' y='2.5' width='235' height='235' rx='59.5' fill='none' stroke='rgba(255,255,255,.14)'/><g transform='translate(120 120) scale(1.28) translate(-121 -120)'><g stroke-linejoin='round' stroke-width='5'><path d='M76 62H166V90H108V101H76Z' fill='%23F4F2ED' stroke='%23F4F2ED'/><path d='M96 109H160V131H96Z' fill='%23F0653D' stroke='%23F0653D'/><path d='M76 139H108V150H166V178H76Z' fill='%23F4F2ED' stroke='%23F4F2ED'/></g></g></svg>">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Planning — emilae_tv</title>
-<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800;900&display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Semi+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<!-- Polices hébergées sur le site : aucune requête vers Google, l'adresse du visiteur ne part nulle part ailleurs. -->
+<link rel="preload" href="/polices/sofia/sofia-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/polices/sofia/sofia-sans-extra-condensed-latin.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="color-scheme" content="dark">
+<style>
+@font-face{font-family:'Sofia Sans';font-weight:400 900;font-style:normal;font-display:swap;size-adjust:106%;src:url('/polices/sofia/sofia-sans-latin.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Sofia Sans';font-weight:400 900;font-style:normal;font-display:swap;size-adjust:106%;src:url('/polices/sofia/sofia-sans-latin-ext.woff2') format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Sofia Sans Extra Condensed';font-weight:600 800;font-style:normal;font-display:swap;size-adjust:109%;src:url('/polices/sofia/sofia-sans-extra-condensed-latin.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Sofia Sans Extra Condensed';font-weight:600 800;font-style:normal;font-display:swap;size-adjust:109%;src:url('/polices/sofia/sofia-sans-extra-condensed-latin-ext.woff2') format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+</style>
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 :root{--bg:#0B0D14;--c1:#14161F;--c2:#191C27;--c3:#1F2230;--cy:#F0653D;--mt:#6FDA9A;--go:#E8B84D;--tx:#F4F2ED;--mu:#A6A29B;--br:rgba(255,255,255,.16);
@@ -16,7 +24,7 @@
   --glass-highlight:rgba(255,255,255,.3);
   --blur:24px;
   --radius-lg:26px;--radius-md:16px;--radius-sm:10px}
-body{font-family:'Nunito',sans-serif;background:var(--bg);color:var(--tx);min-height:100vh;padding:0;position:relative;overflow-x:hidden}
+body{font-family:'Sofia Sans',sans-serif;background:var(--bg);color:var(--tx);min-height:100vh;padding:0;position:relative;overflow-x:hidden}
 
 body::before,body::after{content:'';position:fixed;border-radius:50%;filter:blur(120px);z-index:0;pointer-events:none}
 body::before{width:520px;height:520px;background:rgba(240,101,61,.10);top:-200px;left:-160px;animation:glass-drift1 34s ease-in-out infinite}
@@ -38,7 +46,7 @@ body::after{width:460px;height:460px;background:rgba(91,75,138,.16);bottom:-220p
 .site-title-icon{font-size:32px;line-height:1;flex-shrink:0}
 .site-title{font-size:19px;font-weight:900;color:var(--tx)}
 @media (min-width:880px){.site-title{font-size:26px}.site-title-icon{font-size:42px}}
-.site-updated{font-size:11.5px;color:var(--mu);margin-top:6px}
+.site-updated{font-size:13px;color:var(--mu);margin-top:6px}
 
 /* ── Widget réseaux sociaux + progression — identique à la page Jeux ── */
 
@@ -60,10 +68,10 @@ body::after{width:460px;height:460px;background:rgba(91,75,138,.16);bottom:-220p
 .event-cover{flex-shrink:0;width:50px;height:50px;border-radius:10px;overflow:hidden;background:var(--c2);display:flex;align-items:center;justify-content:center;font-size:22px}
 .event-cover img{width:100%;height:100%;object-fit:cover;display:block}
 .event-info{min-width:0;flex:1}
-.event-kind{display:flex;align-items:center;gap:6px;font-size:11px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--evt-color, var(--cy));margin-bottom:3px}
+.event-kind{display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--evt-color, var(--cy));margin-bottom:3px}
 .event-kind svg{width:13px;height:13px;flex-shrink:0}
 .event-title{font-size:14.5px;font-weight:800;color:var(--tx);line-height:1.3;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.event-time{font-size:11.5px;color:var(--mu);margin-top:2px;font-family:monospace}
+.event-time{font-size:13px;color:var(--mu);margin-top:2px;font-family:monospace}
 
 /* ── Version bureau/large : calendrier en grille 7 colonnes, jaquettes en
    grand — masquée en dessous de 880px (voir .week-mobile ci-dessus). Le but
@@ -77,7 +85,7 @@ body::after{width:460px;height:460px;background:rgba(91,75,138,.16);bottom:-220p
 .week-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:16px}
 .grid-day{display:flex;flex-direction:column;gap:12px;min-width:0}
 .grid-day-head{display:flex;align-items:baseline;gap:8px;padding-bottom:10px;margin-bottom:2px;border-bottom:1px solid var(--glass-border)}
-.grid-day-name{font-weight:900;font-size:11.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--mu)}
+.grid-day-name{font-weight:900;font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:var(--mu)}
 .grid-day-num{font-weight:900;font-size:16px;color:var(--tx)}
 .grid-day.is-today .grid-day-name,.grid-day.is-today .grid-day-num{color:var(--cy)}
 .grid-day.is-today .grid-day-head{border-bottom-color:var(--cy)}
@@ -87,7 +95,7 @@ body::after{width:460px;height:460px;background:rgba(91,75,138,.16);bottom:-220p
 .grid-event-cover img{width:100%;height:100%;object-fit:cover;display:block}
 .grid-event-scrim{position:absolute;inset:0;background:linear-gradient(to top, rgba(0,0,0,.95) 0%, rgba(0,0,0,.65) 34%, rgba(0,0,0,.05) 68%, transparent 100%);z-index:1}
 .grid-event-body{position:absolute;left:0;right:0;bottom:0;padding:12px 13px;z-index:2}
-.grid-event-kind{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:800;letter-spacing:.03em;text-transform:uppercase;color:var(--evt-color,var(--cy));margin-bottom:6px}
+.grid-event-kind{display:flex;align-items:center;gap:6px;font-size:13.5px;font-weight:800;letter-spacing:.03em;text-transform:uppercase;color:var(--evt-color,var(--cy));margin-bottom:6px}
 .grid-event-kind svg{width:13px;height:13px;flex-shrink:0}
 .grid-event-title{font-size:16px;font-weight:800;color:#fff;line-height:1.28;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .grid-event-time{font-size:13.5px;color:rgba(255,255,255,.85);font-family:monospace;font-weight:700;margin-top:5px}
@@ -95,10 +103,10 @@ a.grid-event{display:block;text-decoration:none;color:inherit}
 .grid-event-clickable{cursor:pointer;transition:transform .15s,border-color .15s}
 .grid-event-clickable:hover{transform:translateY(-2px);border-color:var(--evt-color,var(--cy))}
 /* Pastille ▶ : signale qu'une carte mène à la vidéo (publiée), les autres cartes n'en ont pas. */
-.grid-event-clickable::after{content:'▶';position:absolute;top:8px;right:8px;z-index:3;width:26px;height:26px;border-radius:50%;background:rgba(0,0,0,.6);color:#fff;font-size:11px;display:flex;align-items:center;justify-content:center;padding-left:2px}
+.grid-event-clickable::after{content:'▶';position:absolute;top:8px;right:8px;z-index:3;width:26px;height:26px;border-radius:50%;background:rgba(0,0,0,.6);color:#fff;font-size:12.5px;display:flex;align-items:center;justify-content:center;padding-left:2px}
 .grid-day-empty{flex:1;min-height:150px;border:1.5px dashed var(--glass-border);border-radius:var(--radius-md);display:flex;align-items:center;justify-content:center;font-size:22px;opacity:.2}
 
-.empty-state{color:var(--mu);font-size:13px;padding:40px 16px;text-align:center;border:1.5px dashed var(--glass-border);border-radius:var(--radius-md)}
+.empty-state{color:var(--mu);font-size:14px;padding:40px 16px;text-align:center;border:1.5px dashed var(--glass-border);border-radius:var(--radius-md)}
 
 /* ── MODERNE ÉPURÉ — même habillage que le panneau local et l'overlay de stream : surfaces plates, filets fins,
    plus de halos de couleur derrière la page, la couleur gardée pour ce qui est actif ou important. Même palette
@@ -109,7 +117,7 @@ body::before,body::after{display:none}
 .week-title{color:var(--tx)}
 .event-card{box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;border-left-width:3px}
 .event-card-clickable:hover,.grid-event-clickable:hover,.jeu-card:hover{transform:none}
-.event-time,.grid-event-time{font-family:'Nunito',sans-serif;font-variant-numeric:tabular-nums}
+.event-time,.grid-event-time{font-family:'Sofia Sans',sans-serif;font-variant-numeric:tabular-nums}
 .grid-event{box-shadow:none;border-top-width:2px}
 .grid-day.is-today .grid-day-head{border-bottom-width:2px}
 .s-modal-box{box-shadow:0 24px 60px rgba(0,0,0,.55)}
@@ -129,7 +137,7 @@ body::before,body::after{display:none}
 
 /* En-tête : carte des réseaux plate, titre sobre */
 .site-title{font-size:17px;letter-spacing:-.2px}
-.site-title span.chan{font-size:12px;letter-spacing:.3px}
+.site-title span.chan{font-size:13.5px;letter-spacing:.3px}
 
 /* Navigation Jeux / Planning : pastille sombre, l'onglet actif en orange doux (comme les points de pagination de l'overlay) */
 #jeux-search{background:#0F111A;border:1px solid rgba(255,255,255,.13);border-radius:12px}
@@ -137,14 +145,14 @@ body::before,body::after{display:none}
 
 /* Titres de section : « ● EN COURS 4 » */
 .jeux-section-head{gap:12px;margin-bottom:14px}
-.jeux-section-title{display:flex;align-items:center;gap:10px;font-size:11.5px;font-weight:900;letter-spacing:2.4px;text-transform:uppercase;color:var(--mu)}
+.jeux-section-title{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:900;letter-spacing:2.4px;text-transform:uppercase;color:var(--mu)}
 .jeux-section-title::before{content:'';width:7px;height:7px;border-radius:50%;background:var(--cy);flex:none}
-.jeux-section-badge{font-family:'Nunito',sans-serif;font-variant-numeric:tabular-nums;background:rgba(255,255,255,.06);padding:2px 10px}
+.jeux-section-badge{font-family:'Sofia Sans',sans-serif;font-variant-numeric:tabular-nums;background:rgba(255,255,255,.06);padding:2px 10px}
 .jeux-empty{border-radius:18px;border-color:rgba(255,255,255,.1)}
 
 /* Cartes de jeux */
 .jeu-progress-bar{height:7px;background:rgba(255,255,255,.09)}
-.jeu-progress-pct{font-family:'Nunito',sans-serif;font-weight:800;font-variant-numeric:tabular-nums}
+.jeu-progress-pct{font-family:'Sofia Sans',sans-serif;font-weight:800;font-variant-numeric:tabular-nums}
 .plat-chip{border-radius:9px;border-color:rgba(255,255,255,.14)!important;box-shadow:none!important}
 
 
@@ -152,20 +160,20 @@ body::before,body::after{display:none}
 .s-modal{background:rgba(5,6,10,.72)}
 .s-modal-box{background:#14161F;border:1px solid rgba(255,255,255,.12);border-radius:24px;box-shadow:0 30px 80px rgba(0,0,0,.55)}
 .jeu-detail-cover{border-radius:16px}
-.jeu-detail-status-badge{font-size:10.5px;letter-spacing:1.4px;text-transform:uppercase;background:rgba(11,13,20,.88)}
+.jeu-detail-status-badge{font-size:12.5px;letter-spacing:1.4px;text-transform:uppercase;background:rgba(11,13,20,.88)}
 .jeu-detail-stats-row{border-top-color:rgba(255,255,255,.08)}
 .jeu-detail-stat strong{font-size:24px;font-variant-numeric:tabular-nums}
 .jeu-detail-stat span{letter-spacing:2px;font-weight:800}
 .jeu-detail-feed{border-top-color:rgba(255,255,255,.08)}
-.jeu-detail-section-head{display:flex;align-items:center;gap:10px;font-size:11.5px;font-weight:900;letter-spacing:2.4px;text-transform:uppercase;color:var(--mu)}
+.jeu-detail-section-head{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:900;letter-spacing:2.4px;text-transform:uppercase;color:var(--mu)}
 
 /* Planning : semaine, jours, cartes d'événements */
 .week-title{font-size:20px;letter-spacing:-.3px;color:var(--tx)}
-.day-title{font-size:11.5px;letter-spacing:2.2px;text-transform:uppercase;color:var(--mu)}
+.day-title{font-size:13px;letter-spacing:2.2px;text-transform:uppercase;color:var(--mu)}
 .event-card{border-radius:16px;background:#14161F;border-left:1px solid rgba(255,255,255,.08)}
 .event-kind,.grid-event-kind{letter-spacing:1.6px;font-weight:900}
 .event-title{font-weight:900}
-.event-time,.grid-event-time{font-family:'Nunito',sans-serif;font-weight:800}
+.event-time,.grid-event-time{font-family:'Sofia Sans',sans-serif;font-weight:800}
 .grid-day-head{border-bottom-color:rgba(255,255,255,.08)}
 .grid-day-name{letter-spacing:2.2px}
 .grid-day-num{font-size:18px;font-variant-numeric:tabular-nums}
@@ -177,7 +185,7 @@ body::before,body::after{display:none}
 
 /* ── NUIT — le design des scènes du stream : Barlow, fond nuit à deux halos, cartes arrondies, pilules, titres condensés,
    logo « Tranché ». Supprimer ce bloc = design précédent. ── */
-:root{--police:Barlow,'Segoe UI',system-ui,sans-serif;--police-titre:'Barlow Semi Condensed',Barlow,'Segoe UI',sans-serif;
+:root{--police:'Sofia Sans','Segoe UI',system-ui,sans-serif;--police-titre:'Sofia Sans','Segoe UI',system-ui,sans-serif;
   --niveau:linear-gradient(90deg,#8FDCFF 0%,#FFB36B 72%,#F0653D 100%);
   --bg:#090B12;--c1:#11141D;--c2:#161A25;--c3:#1C2130;--tx:#F4F2ED;--mu:#9CA2B4;--cy:#F0653D;--mt:#6FDA9A;--go:#FFB547;
   --br:rgba(255,255,255,.09);--glass-fill:#11141D;--glass-fill-strong:#181C28;--glass-border:rgba(255,255,255,.09);
@@ -189,7 +197,7 @@ body::before{width:720px;height:520px;top:-260px;right:-160px;left:auto;backgrou
 body::after{width:640px;height:520px;bottom:-260px;left:-200px;right:auto;background:rgba(143,220,255,.06)}
 .site-title,.site-title *{font-family:var(--police-titre);font-weight:700;letter-spacing:0}
 .site-title{font-size:24px}
-.site-title span.chan{font-family:var(--police);font-weight:500;font-size:13px}
+.site-title span.chan{font-family:var(--police);font-weight:500;font-size:14px}
 .week-title{font-family:var(--police-titre);font-weight:700;font-size:28px;letter-spacing:0}
 .day-title,.grid-day-name{font-weight:600;letter-spacing:.18em}
 .grid-day-num{font-family:var(--police-titre);font-weight:700;font-size:24px}
@@ -204,17 +212,81 @@ body::after{width:640px;height:520px;bottom:-260px;left:-200px;right:auto;backgr
 body{padding-top:62px}
 /* 100vw et non right:0 : la barre de défilement (plus ou moins large selon la page) ne décale pas le menu */
 .menu{position:fixed;left:0;width:100vw;top:0;z-index:20;height:62px;display:flex;align-items:center;justify-content:center;background:rgba(9,11,18,.9);
-  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,255,255,.09);font:600 14px/1.45 Barlow,'Segoe UI',system-ui,sans-serif}
+  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,255,255,.09);font:600 14px/1.45 'Sofia Sans','Segoe UI',system-ui,sans-serif}
 .menu *{font-family:Barlow,'Segoe UI',system-ui,sans-serif}
 .menu .menu-marque{position:absolute;left:18px;top:13px;display:flex;align-items:center;gap:10px;color:#F4F2ED;text-decoration:none;font-size:19px;font-weight:700;line-height:36px}
-.menu .menu-marque span{font-family:'Barlow Semi Condensed',Barlow,'Segoe UI',sans-serif}
+.menu .menu-marque span{font-family:'Sofia Sans',Barlow,'Segoe UI',sans-serif}
 .menu-marque img{width:36px;height:36px;display:block}
 .menu-onglets{display:flex;gap:3px;padding:5px;border-radius:99px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09)}
 .menu .menu-onglets a{width:92px;padding:6px 0;border-radius:99px;text-align:center;color:#A9AFC1;text-decoration:none}
 .menu .menu-onglets a:hover{color:#F4F2ED}
 .menu .menu-onglets a.on{background:rgba(240,101,61,.17);color:#FFC4AE}
-@media (max-width:620px){.menu .menu-marque{left:10px}.menu .menu-marque span{display:none}.menu .menu-onglets a{width:74px;font-size:13px}}
+@media (max-width:620px){.menu .menu-marque{left:10px}.menu .menu-marque span{display:none}.menu .menu-onglets a{width:74px;font-size:14px}}
 /* ── FIN MENU ── */
+</style>
+<style>
+/* Police de la maison (2026-12-27) : Sofia Sans, grands titres très serrés. */
+:root{--police-une:'Sofia Sans Extra Condensed','Sofia Sans',sans-serif}
+.site-title,.week-title{font-family:var(--police-une);font-weight:800;text-transform:uppercase;font-size:40px}
+.week-title{font-size:32px}
+@media (max-width:640px){.site-title,.week-title{font-size:28px}}
+</style>
+<style>
+/* Lisibilité (2026-12-27), mêmes règles que css/site-lisibilite.css. */
+:root{color-scheme:dark}
+h1,h2,h3{text-wrap:balance}
+p,li{text-wrap:pretty}
+body{font-variant-numeric:tabular-nums}
+:focus-visible{outline:3px solid #FF9B7A !important;outline-offset:2px}
+button{min-width:24px;min-height:24px}
+h1.site-title,h1.site-title-row{margin:0}
+/* Passage d'une page du site à l'autre en fondu (navigateurs récents ; les autres changent comme avant). */
+.site-sous-titre{margin:4px 0 0;font-size:16px;font-weight:600;color:var(--mu);line-height:1.5}
+@view-transition{navigation:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important;scroll-behavior:auto !important}@view-transition{navigation:none}}
+</style>
+<style>
+/* ── AFFICHE (2026-12-27) : l'image d'abord, de très gros titres, peu de cadres ── */
+:root{--une:'Sofia Sans Extra Condensed','Sofia Sans',sans-serif;--bord:clamp(16px,4vw,64px)}
+.affiche{position:relative;width:100vw;margin-left:calc(50% - 50vw);min-height:min(68vh,660px);display:flex;align-items:flex-end;overflow:hidden;isolation:isolate}
+.affiche-fond{position:absolute;inset:0;z-index:-2;background:var(--nuit,#090B12) center 25%/cover no-repeat}
+.affiche.sans-large .affiche-fond{filter:blur(34px) brightness(.55);transform:scale(1.15)}
+.affiche::after{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,var(--nuit,#090B12) 2%,rgba(9,11,18,.72) 34%,rgba(9,11,18,.12) 66%,rgba(9,11,18,.35) 100%),linear-gradient(90deg,rgba(9,11,18,.82),rgba(9,11,18,0) 62%)}
+.affiche-texte{width:100%;max-width:1680px;margin:0 auto;padding:64px var(--bord) 36px}
+.affiche-sur{display:flex;flex-wrap:wrap;align-items:center;gap:10px;font-weight:700;font-size:15px;letter-spacing:.14em;text-transform:uppercase;color:#FFC4AE}
+.affiche-titre{margin:8px 0 14px;max-width:16ch;font:800 clamp(48px,8.2vw,128px)/.92 var(--une);text-transform:uppercase;text-wrap:balance;text-shadow:0 6px 30px rgba(0,0,0,.6);color:#F4F2ED}
+.affiche-faits{display:flex;flex-wrap:wrap;align-items:center;gap:12px 22px;font-size:18px;font-weight:600;color:#E4E2DC}
+.affiche-faits .barre-large{width:min(360px,60vw);height:8px;border-radius:99px;background:rgba(255,255,255,.18);overflow:hidden}
+.affiche-faits .barre-large i{display:block;height:100%;border-radius:99px;background:#F0653D}
+.affiche-action{display:inline-flex;align-items:center;gap:10px;margin-top:22px;min-height:48px;padding:12px 30px;border:0;border-radius:99px;background:#F4F2ED;color:#0B0D13;font:700 17px 'Sofia Sans',sans-serif;cursor:pointer;text-decoration:none;transition:transform .18s ease}
+.affiche-action:hover{transform:translateY(-2px);background:#fff}
+@media (max-width:700px){.affiche{min-height:520px}.affiche-fond{background-position:center top}}
+/* Apparition douce à l'arrivée dans l'écran (navigateurs récents, coupée si « réduire les animations »). */
+@media (prefers-reduced-motion:no-preference){@supports (animation-timeline:view()){.monte{animation:monte linear both;animation-timeline:view();animation-range:entry 0% entry 28%}}}
+@keyframes monte{from{opacity:.6;translate:0 18px}to{opacity:1;translate:0 0}}
+
+/* Planning : affiche, puis la semaine comme un programme : image en 16/9, texte dessous */
+.page{max-width:1680px !important;padding-left:var(--bord) !important;padding-right:var(--bord) !important;padding-top:0 !important;margin-top:0 !important}
+.site-header{margin:8px 0 0 !important}
+.site-title-icon{display:none}
+h1.site-title{font-size:clamp(34px,3.4vw,52px) !important}
+h2.week-title{margin:36px 0 14px}
+.week-grid .grid-event{display:flex;flex-direction:column;aspect-ratio:auto !important;height:auto !important;min-height:0 !important;border:0 !important;background:#12151F;border-radius:14px;overflow:hidden;box-shadow:0 14px 34px rgba(0,0,0,.4)}
+.week-grid a.grid-event{transition:transform .2s ease,box-shadow .2s ease}
+.week-grid a.grid-event:hover{transform:translateY(-5px);box-shadow:0 22px 46px rgba(0,0,0,.55),0 0 0 2px #F0653D}
+.grid-event-cover{position:relative !important;inset:auto !important;aspect-ratio:16/9;height:auto !important;overflow:hidden;background:#171B28;display:block !important}
+.grid-event-cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.grid-event-cover img.flou{filter:blur(12px) brightness(.55);transform:scale(1.2)}
+.grid-event-cover img.devant{object-fit:contain;padding:6px 0}
+.grid-event-cover .sans-image{position:absolute;inset:0;display:grid;place-items:center;padding:8px;text-align:center;font:800 24px/1 var(--une);text-transform:uppercase}
+.grid-event-body{position:static !important;padding:10px 12px 14px !important;background:none !important}
+.grid-event-title{font-size:15px;line-height:1.3}
+.grid-day-empty{min-height:120px;border-radius:14px;background:rgba(255,255,255,.025);display:grid;place-items:center;color:#565D72}
+.page{width:100% !important}
+body::before,body::after{display:none !important}
+.event-cover.large{width:112px !important;height:63px !important;border-radius:8px;overflow:hidden}
+.event-cover.large img{width:100%;height:100%;object-fit:cover}
+.event-title{white-space:normal !important;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 </style>
 </head>
 <body>
@@ -227,11 +299,12 @@ body{padding-top:62px}
 <!-- FIN MENU -->
 
 <div class="page">
+  <div id="planning-affiche"></div>
   <div class="site-header">
     <div class="site-title-block">
       <div class="site-title-icon">📅</div>
       <div>
-        <div class="site-title" id="site-title">Planning de stream et de la mise en ligne des vidéos</div>
+        <h1 class="site-title" id="site-title">Planning</h1>
         <div class="site-updated" id="site-updated"></div>
       </div>
     </div>
@@ -302,7 +375,7 @@ function eventCard(e) {
   const title = e.gameNom || e.title || (e.type === 'twitch_live' ? 'Live' : 'Vidéo');
   const { clickable, tag, attrs } = eventLink(e);
   return `<${tag} class="event-card${clickable ? ' event-card-clickable' : ''}" style="--evt-color:${kind.color}"${attrs}>
-    <div class="event-cover">${firstCover ? `<img src="${escapeHtml(firstCover)}" data-cover-candidates='${escapeHtml(JSON.stringify(covers))}' onerror="coverFallback(this)" alt="">` : '🎮'}</div>
+    <div class="event-cover${miniature(e) ? ' large' : ''}">${miniature(e) ? `<img loading="lazy" src="${miniature(e)}mqdefault.jpg" alt="">` : firstCover ? `<img src="${escapeHtml(firstCover)}" data-cover-candidates='${escapeHtml(JSON.stringify(covers))}' onerror="coverFallback(this)" alt="">` : '🎮'}</div>
     <div class="event-info">
       <div class="event-kind">${kind.icon}${escapeHtml(kind.label)}</div>
       <div class="event-title">${escapeHtml(title)}</div>
@@ -314,6 +387,51 @@ function eventCard(e) {
 // Carte "poster" de la grille bureau : jaquette en grand plan plutôt qu'une
 // petite icône, dégradé sombre en bas pour poser le texte par-dessus (même
 // esprit que les cartes jeu du panneau admin, en plus visuel).
+// La miniature de la vidéo une fois publiée, sinon la jaquette du jeu (entière, sur son propre flou).
+function miniature(e) { return e.type === 'youtube_video' && e.autoPosted && e.youtubeVideoId ? 'https://i.ytimg.com/vi/' + e.youtubeVideoId + '/' : null; }
+function visuel(e) {
+  const covers = (e.gameCovers || []).slice(), jaquette = covers.shift() || null, mini = miniature(e);
+  if (mini) return `<img class="plein" loading="lazy" src="${mini}mqdefault.jpg" alt="">`;
+  if (!jaquette) return '<span class="sans-image">' + escapeHtml(e.gameNom || e.title || 'Live') + '</span>';
+  return `<img class="flou" src="${escapeHtml(jaquette)}" alt=""><img class="devant" src="${escapeHtml(jaquette)}" data-cover-candidates='${escapeHtml(JSON.stringify(covers))}' onerror="coverFallback(this)" alt="">`;
+}
+// L'affiche du haut : le prochain rendez-vous, sinon le dernier passé.
+function renderAffiche(events) {
+  const zone = document.getElementById('planning-affiche');
+  const quand = (e) => new Date(e.date + 'T' + (e.time || '00:00'));
+  const tries = events.filter((e) => !/harry\s*potter|hogwarts|poudlard/i.test(e.gameNom || e.title || '')).slice().sort((a, b) => quand(a) - quand(b));
+  const prochain = tries.find((e) => e.liveNow || quand(e) >= new Date());
+  const e = prochain || tries[tries.length - 1];
+  if (!e) { zone.innerHTML = ''; return; }
+  const kind = eventKindInfo(e), lien = eventLink(e);
+  const jour = dayLabel(e.date);
+  zone.innerHTML = `<section class="affiche" aria-label="${prochain ? 'Prochain rendez-vous' : 'Dernier rendez-vous'}">
+    <div class="affiche-fond"></div>
+    <div class="affiche-texte">
+      <div class="affiche-sur">${e.liveNow ? 'En direct' : prochain ? 'Prochain rendez-vous' : 'Dernière mise en ligne'}</div>
+      <p class="affiche-titre">${escapeHtml(e.gameNom || e.title || 'Live')}</p>
+      <div class="affiche-faits"><span>${escapeHtml(jour.charAt(0).toUpperCase() + jour.slice(1))}${e.time ? ' à ' + escapeHtml(e.time) : ''}</span><span>${escapeHtml(kind.label)}</span></div>
+      ${lien.clickable ? `<a class="affiche-action"${lien.attrs}>${e.liveNow ? 'Regarder le direct' : 'Voir la vidéo'}</a>` : ''}
+    </div>
+  </section>`;
+  const fond = zone.querySelector('.affiche-fond'), section = zone.querySelector('.affiche');
+  const poser = (u) => { fond.style.backgroundImage = 'url("' + String(u).replace(/"/g, '%22') + '")'; };
+  const jaquette = (e.gameCovers || [])[0], mini = miniature(e);
+  const flou = () => { section.classList.add('sans-large'); if (jaquette) poser(jaquette); };
+  const essais = [];
+  if (/final fantasy xiv/i.test(e.gameNom || '')) essais.push('https://cdn.cloudflare.steamstatic.com/steam/apps/39210/library_hero.jpg');
+  if (mini) essais.push(mini + 'maxresdefault.jpg');
+  const suivant = () => {
+    const u = essais.shift();
+    if (!u) return flou();
+    const im = new Image();
+    im.onload = () => im.naturalWidth > 480 ? poser(u) : suivant();   // 120 px de large : l'image d'attente de YouTube
+    im.onerror = suivant;
+    im.src = u;
+  };
+  suivant();
+}
+
 function gridEventCard(e) {
   const kind = eventKindInfo(e);
   const covers = (e.gameCovers || []).slice();
@@ -321,8 +439,7 @@ function gridEventCard(e) {
   const title = e.gameNom || e.title || (e.type === 'twitch_live' ? 'Live' : 'Vidéo');
   const { clickable, tag, attrs } = eventLink(e);
   return `<${tag} class="grid-event${clickable ? ' grid-event-clickable' : ''}" style="--evt-color:${kind.color}"${attrs}>
-    <div class="grid-event-cover">${firstCover ? `<img src="${escapeHtml(firstCover)}" data-cover-candidates='${escapeHtml(JSON.stringify(covers))}' onerror="coverFallback(this)" alt="">` : '🎮'}</div>
-    <div class="grid-event-scrim"></div>
+    <div class="grid-event-cover">${visuel(e)}</div>
     <div class="grid-event-body">
       <div class="grid-event-kind">${kind.icon}${escapeHtml(kind.label.split(' · ')[0])}</div>
       <div class="grid-event-title">${escapeHtml(title)}</div>
@@ -386,7 +503,7 @@ function render(events) {
 
     return `
       <div class="week-group">
-        <div class="week-title">📅 Semaine ${weekLabel}</div>
+        <h2 class="week-title">Semaine ${weekLabel}</h2>
         <div class="week-mobile">
           ${mobileDates.map(date => `
             <div class="day-group">
@@ -427,6 +544,7 @@ async function loadPlanning(isRefresh) {
     // sa carte est devenue cliquable), pas à chaque passage.
     if (isRefresh && data.publishedAt === lastPublishedAt) return;
     lastPublishedAt = data.publishedAt || null;
+    renderAffiche(data.events || []);
     render(data.events || []);
     if (data.publishedAt) {
       document.getElementById('site-updated').textContent = 'Mis à jour le ' + new Date(data.publishedAt).toLocaleString('fr-FR');
