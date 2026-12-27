@@ -330,7 +330,7 @@ body{background:var(--nuit) !important}
 figcaption b.coupe,.coup small.coupe{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
 @media (min-width:1001px){.tuiles{grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}}
 
-/* Barre du haut posée sur l'image de bannière : transparente, puis pleine en fondu quand l'image quitte l'écran. */
+/* Barre du haut posée sur l'image de bannière : transparente, puis pleine en fondu en arrivant sur le grand titre. */
 html.sur-image .affiche{margin-top:-62px;min-height:calc(min(68vh,660px) + 62px)}
 @media (max-width:700px){html.sur-image .affiche{min-height:582px}}
 html.sur-image .hero{margin-top:-84px;min-height:calc(min(74vh,720px) + 62px);padding-top:142px}
@@ -618,7 +618,7 @@ fetch(adresseProfil(), { cache: 'no-store' })
   .catch(() => { document.getElementById('p').innerHTML = '<p class="message">Le profil n\'est pas disponible pour le moment. <a href="jeu/">Voir les jeux</a></p>'; });
 </script>
 <script>
-// Barre du haut : transparente tant que l'image de bannière est derrière elle, elle se remplit quand l'image s'en va.
+// Barre du haut : transparente en haut de page, elle revient au fil du défilement et elle est pleine en arrivant sur le grand titre.
 (() => {
   const racine = document.documentElement;
   if (racine.classList.contains('embed')) return;
@@ -629,8 +629,9 @@ fetch(adresseProfil(), { cache: 'no-store' })
     const la = !!image && image.offsetHeight > 0;
     racine.classList.toggle('sur-image', la);
     if (!la) return;
-    const reste = image.getBoundingClientRect().bottom - 62;
-    racine.style.setProperty('--plein', (1 - Math.max(0, Math.min(1, reste / 160))).toFixed(3));
+    const titre = image.querySelector('h1, .affiche-titre') || image;
+    const arrivee = Math.max(1, titre.getBoundingClientRect().top + scrollY - 62);   // défilement où le titre touche la barre
+    racine.style.setProperty('--plein', Math.max(0, Math.min(1, scrollY / arrivee)).toFixed(3));
     for (const bloc of image.classList.contains('hero') ? image.children : image.querySelectorAll('.affiche-texte')) {
       const coupe = Math.round(62 - bloc.getBoundingClientRect().top);
       bloc.classList.toggle('passe-dessous', coupe > 0);
