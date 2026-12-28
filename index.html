@@ -538,7 +538,7 @@ function reperesHtml(F) {
   const gens = F.credits ? [['Réalisation', F.credits.directors], ['Production', F.credits.producers]].filter(([, l]) => l && l.length)
     .map(([role, l]) => `<span class="studio"><b>${l.map(esc).join(', ')}</b><small>${role}</small></span>`).join('') : '';
   const bloc = (titre, contenu) => contenu ? `<section><h4>${titre}</h4><div class="fj-durees">${contenu}</div></section>` : '';
-  return bloc('Durées', durees + mc) + bloc('Studios', studios + gens);
+  return bloc(durees ? 'Durées' : 'Presse', durees + mc) + bloc('Studios', studios + gens);
 }
 
 function presentationHtml(f) {
