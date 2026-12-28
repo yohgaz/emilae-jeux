@@ -12,7 +12,7 @@
       "youtubeUrl": "https://www.youtube.com/watch?v=C78b-15qC0M",
       "youtubeVideoId": "C78b-15qC0M",
       "durationSeconds": 3915,
-      "autoPosted": false,
+      "autoPosted": true,
       "blueskyScheduled": true,
       "blueskyScheduleId": "mxx66lt4syn6",
       "gameNom": "FINAL FANTASY XIV",
@@ -23,5 +23,5 @@
       "liveNow": false
     }
   ],
-  "publishedAt": "2026-12-27T23:11:24.129Z"
+  "publishedAt": "2026-12-28T14:02:46.815Z"
 }
