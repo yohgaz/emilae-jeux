@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-27T23:29:02.858Z",
+  "updatedAt": "2026-12-28T11:28:43.489Z",
   "termines": [
     {
       "id": "83e8e1d7d9f24387bd4cef7b55052a59",
@@ -1317,7 +1317,7 @@
             "type": "silver",
             "hidden": false,
             "earned": true,
-            "percent": 21.3,
+            "percent": 21.2,
             "date": 1680420433000,
             "groupId": "default"
           },
@@ -4373,7 +4373,7 @@
             "iconLocked": "https://shared.fastly.steamstatic.com/community_assets/images/apps/373420/f11b245991c33aba113cd808e79ca464562ba5ea.jpg",
             "earned": true,
             "date": 1539770622000,
-            "percent": 22
+            "percent": 21.9
           },
           {
             "name": "Live undead",
@@ -7134,7 +7134,7 @@
             "iconLocked": "https://shared.fastly.steamstatic.com/community_assets/images/apps/595520/3d8c1b4bb27e814e5e9fcc19e43586a82c89b3d2.jpg",
             "earned": true,
             "date": 1521624931000,
-            "percent": 36.1
+            "percent": 36
           },
           {
             "name": "Gladiateur",
@@ -7417,7 +7417,7 @@
             "iconLocked": "https://shared.fastly.steamstatic.com/community_assets/images/apps/595520/3d8c1b4bb27e814e5e9fcc19e43586a82c89b3d2.jpg",
             "earned": true,
             "date": 1522835206000,
-            "percent": 30
+            "percent": 29.9
           },
           {
             "name": "De ses propres ailes",
@@ -8348,7 +8348,7 @@
             "iconLocked": "https://shared.fastly.steamstatic.com/community_assets/images/apps/637650/099518f0def71a2ce04e56b6fb9b0dbdb59caf6b.jpg",
             "earned": true,
             "date": 1537713771000,
-            "percent": 69
+            "percent": 68.9
           },
           {
             "name": "Un fil de la trame II",
@@ -11517,7 +11517,7 @@
             "iconLocked": "https://shared.fastly.steamstatic.com/community_assets/images/apps/374320/95b9965cf8d17e9f3fd545095263132fcc6d1ec9.jpg",
             "earned": true,
             "date": 1506110465000,
-            "percent": 52.9
+            "percent": 53
           },
           {
             "name": "Grand-maître Sulyvahn",
@@ -12393,7 +12393,7 @@
             "type": "bronze",
             "hidden": false,
             "earned": true,
-            "percent": 39.2,
+            "percent": 39.1,
             "date": 1583241846000,
             "groupId": "default"
           },
@@ -15793,7 +15793,7 @@
             "type": "silver",
             "hidden": false,
             "earned": true,
-            "percent": 25.9,
+            "percent": 26,
             "date": 1751635106000,
             "groupId": "default"
           },
@@ -16663,7 +16663,7 @@
             "type": "bronze",
             "hidden": false,
             "earned": true,
-            "percent": 10.7,
+            "percent": 10.6,
             "date": 1454941753000,
             "groupId": "default"
           },
@@ -17059,7 +17059,7 @@
             "type": "gold",
             "hidden": false,
             "earned": true,
-            "percent": 21.9,
+            "percent": 21.8,
             "date": 1455118917000,
             "groupId": "default"
           },
@@ -24197,7 +24197,7 @@
             "iconEarned": "https://shared.fastly.steamstatic.com/community_assets/images/apps/391220/45d1b1b0d1f0a253d970c8e7a96a7bdc0ffde413.jpg",
             "iconLocked": "https://shared.fastly.steamstatic.com/community_assets/images/apps/391220/2979e74c543dcfb3084eab017419b54f008d83f9.jpg",
             "earned": false,
-            "percent": 14.5
+            "percent": 14.4
           },
           {
             "name": "Bon samaritain",
@@ -25084,7 +25084,7 @@
             "iconLocked": "https://shared.fastly.steamstatic.com/community_assets/images/apps/750920/6ddbb1c0ba08cafc53064091ad978b7b3e83c6cc.jpg",
             "earned": true,
             "date": 1542462434000,
-            "percent": 21.4
+            "percent": 21.3
           },
           {
             "name": "Arsenal improvisé",
@@ -25093,7 +25093,7 @@
             "iconLocked": "https://shared.fastly.steamstatic.com/community_assets/images/apps/750920/23679392bc420ee914c20b5e675781efdc3f834d.jpg",
             "earned": true,
             "date": 1542537609000,
-            "percent": 45.1
+            "percent": 45
           },
           {
             "name": "À la hauteur du défi",
@@ -25172,7 +25172,7 @@
             "iconLocked": "https://shared.fastly.steamstatic.com/community_assets/images/apps/750920/87d30ed77c18041baf509cd97473a234cf1b54e3.jpg",
             "earned": true,
             "date": 1542537375000,
-            "percent": 59.3
+            "percent": 59.2
           },
           {
             "name": "Chaises musicales",
@@ -25208,7 +25208,7 @@
             "iconLocked": "https://shared.fastly.steamstatic.com/community_assets/images/apps/750920/0f33bfbc9c5cdd6dfc0de115609457daea22607e.jpg",
             "earned": true,
             "date": 1544368591000,
-            "percent": 42.3
+            "percent": 42.2
           },
           {
             "name": "As de la gâchette",
@@ -25359,7 +25359,7 @@
             "iconLocked": "https://shared.fastly.steamstatic.com/community_assets/images/apps/750920/27c22f6453f2305816502871416e651db8f3a2f2.jpg",
             "earned": true,
             "date": 1544363432000,
-            "percent": 33.3
+            "percent": 33.2
           },
           {
             "name": "Corps et âme",
@@ -25670,7 +25670,7 @@
             "iconEarned": "https://shared.fastly.steamstatic.com/community_assets/images/apps/750920/8956ea5390701b31c026f9ae2561854e1c9470ad.jpg",
             "iconLocked": "https://shared.fastly.steamstatic.com/community_assets/images/apps/750920/3fde7834fceb9e342279fe3005e1310591b557a9.jpg",
             "earned": false,
-            "percent": 16.6
+            "percent": 16.5
           },
           {
             "name": "Malin comme un singe",
@@ -26560,7 +26560,7 @@
             "iconLocked": "https://shared.fastly.steamstatic.com/community_assets/images/apps/1096530/109e3959f6db62c9927a8912b613fa2009a1fe6b.jpg",
             "earned": true,
             "date": 1634910722000,
-            "percent": 35.4
+            "percent": 35.3
           },
           {
             "name": "Complètement fondu",
@@ -26970,7 +26970,7 @@
             "iconEarned": "https://shared.fastly.steamstatic.com/community_assets/images/apps/1096530/35841b3ed439fe531624e42a8e8146e355552633.jpg",
             "iconLocked": "https://shared.fastly.steamstatic.com/community_assets/images/apps/1096530/701a18fdbf7e9b72eb58e22456938ba933ebc45e.jpg",
             "earned": false,
-            "percent": 1.9
+            "percent": 2
           },
           {
             "name": "Je peux la garder ?",
@@ -31244,7 +31244,7 @@
             "iconLocked": "https://shared.fastly.steamstatic.com/community_assets/images/apps/427290/f8344e855de653fdaaee4dd33bcad7b698b9a620.jpg",
             "earned": true,
             "date": 1542064182000,
-            "percent": 21.7
+            "percent": 21.6
           },
           {
             "name": "Anarchy in the UK",
@@ -31503,7 +31503,7 @@
             "iconLocked": "https://shared.fastly.steamstatic.com/community_assets/images/apps/524220/5cad263135d7f42d3304918370f492b353aa46f3.jpg",
             "earned": true,
             "date": 1514906601000,
-            "percent": 56
+            "percent": 55.9
           },
           {
             "name": "Création et insurrection",
@@ -31782,7 +31782,7 @@
             "iconLocked": "https://shared.fastly.steamstatic.com/community_assets/images/apps/524220/5cad263135d7f42d3304918370f492b353aa46f3.jpg",
             "earned": true,
             "date": 1524130354000,
-            "percent": 41.4
+            "percent": 41.3
           },
           {
             "name": "Roi de la récup'",
@@ -36709,7 +36709,7 @@
             "type": "bronze",
             "hidden": false,
             "earned": true,
-            "percent": 39.4,
+            "percent": 39.3,
             "date": 1517080610000,
             "groupId": "default"
           },
@@ -37163,7 +37163,7 @@
             "iconLocked": "https://shared.fastly.steamstatic.com/community_assets/images/apps/2246340/6e0d6bb38bad3d8376adbac08258261c1b8f955a.jpg",
             "earned": true,
             "date": 1759846622000,
-            "percent": 67.1
+            "percent": 67
           },
           {
             "name": "Que les recherches commencent !",
@@ -37350,7 +37350,7 @@
             "iconLocked": "https://shared.fastly.steamstatic.com/community_assets/images/apps/2246340/c4afd395d932230d1dfc7e0fa9d993b84eb35b87.jpg",
             "earned": true,
             "date": 1770979771000,
-            "percent": 44.9
+            "percent": 44.8
           },
           {
             "name": "Inséparables",
@@ -37561,7 +37561,7 @@
             "type": "bronze",
             "hidden": true,
             "earned": true,
-            "percent": 73.7,
+            "percent": 73.6,
             "date": 1741370192000,
             "groupId": "default"
           },
@@ -37820,7 +37820,7 @@
             "type": "bronze",
             "hidden": false,
             "earned": true,
-            "percent": 50.7,
+            "percent": 50.6,
             "date": 1741367944000,
             "groupId": "default"
           },
@@ -37844,7 +37844,7 @@
             "type": "bronze",
             "hidden": false,
             "earned": true,
-            "percent": 66.5,
+            "percent": 66.4,
             "date": 1741194607000,
             "groupId": "default"
           },
@@ -39118,7 +39118,7 @@
             "type": "bronze",
             "hidden": false,
             "earned": true,
-            "percent": 48.9,
+            "percent": 48.8,
             "date": 1749215915000,
             "groupId": "default"
           },
@@ -39334,7 +39334,7 @@
             "type": "bronze",
             "hidden": false,
             "earned": true,
-            "percent": 24.9,
+            "percent": 24.8,
             "date": 1753611376000,
             "groupId": "default"
           },
@@ -40364,7 +40364,7 @@
             "iconLocked": "https://shared.fastly.steamstatic.com/community_assets/images/apps/1124300/e1e875248ab2520d698b430cec555266df075590.jpg",
             "earned": true,
             "date": 1630694075000,
-            "percent": 37.3
+            "percent": 37.4
           },
           {
             "name": "Culture encensée",
@@ -42801,7 +42801,7 @@
             "iconLocked": "https://shared.fastly.steamstatic.com/community_assets/images/apps/1276790/09b8c5cf41486b1ab125dde11ce50266a4a99ee7.jpg",
             "earned": true,
             "date": 1692291972000,
-            "percent": 20.6
+            "percent": 20.5
           },
           {
             "name": "Poro bandit",
@@ -43148,7 +43148,7 @@
             "iconLocked": "https://shared.fastly.steamstatic.com/community_assets/images/apps/970830/3f2616d3473f6a11d9d4dd03828d201c9df36737.jpg",
             "earned": true,
             "date": 1622970281000,
-            "percent": 8.3
+            "percent": 8.2
           },
           {
             "name": "J'ai vu ta barbe en promotion pendant les soldes ! Avec un manche à balais et un seau !",
@@ -45012,7 +45012,7 @@
             "type": "bronze",
             "hidden": false,
             "earned": true,
-            "percent": 78.8,
+            "percent": 78.9,
             "date": 1754729043000,
             "groupId": "default"
           },
@@ -45024,7 +45024,7 @@
             "type": "bronze",
             "hidden": false,
             "earned": true,
-            "percent": 65.8,
+            "percent": 65.9,
             "date": 1754813394000,
             "groupId": "default"
           },
@@ -46202,7 +46202,7 @@
             "type": "bronze",
             "hidden": true,
             "earned": false,
-            "percent": 23.2,
+            "percent": 23.1,
             "groupId": "default"
           },
           {
@@ -51140,12 +51140,12 @@
       "rating": 4,
       "pros": [
         "J'aime beaucoup la direction artistique",
-        "Le jeu a été bien suivi surant toutes ses années"
+        "Le jeu a été bien suivi durant toutes ses années"
       ],
       "cons": [
-        "Un tarrifs élevée pour qui conque souhaite tout les DLC et les dirigeants"
+        "Un tarif élevé pour quiconque souhaite tous les DLC et les dirigeants"
       ],
-      "comment": "Jeux arrêté car le 7 est sorti et que j'ai aucun intérêt envie a jouer a cette opus avec des mécanique de jeux un peu daté qui commence à me rebuter.",
+      "comment": "Jeu arrêté car le 7 est sorti et que je n'ai aucun intérêt ni envie de jouer à cet opus avec des mécaniques de jeu un peu datées qui commencent à me rebuter.",
       "achievements": {
         "steam": [
           {
@@ -51176,7 +51176,7 @@
             "earned": true,
             "groupId": "0",
             "date": 1506636863000,
-            "percent": 32
+            "percent": 31.9
           },
           {
             "name": "Le grand œuvre de Machiavel",
@@ -52104,7 +52104,7 @@
             "iconLocked": "https://shared.fastly.steamstatic.com/community_assets/images/apps/289070/c29e93fd82f9033ea2029b866c5bc29f1813d649.jpg",
             "earned": false,
             "groupId": "2",
-            "percent": 50.9
+            "percent": 49.7
           },
           {
             "name": "Comment ça, un \"volcan actif\" ?",
@@ -52113,7 +52113,7 @@
             "iconLocked": "https://shared.fastly.steamstatic.com/community_assets/images/apps/289070/c29e93fd82f9033ea2029b866c5bc29f1813d649.jpg",
             "earned": false,
             "groupId": "2",
-            "percent": 36.3
+            "percent": 35.4
           },
           {
             "name": "Il n'y a rien de pourri au royaume du Danemark",
@@ -52122,7 +52122,7 @@
             "iconLocked": "https://shared.fastly.steamstatic.com/community_assets/images/apps/289070/c29e93fd82f9033ea2029b866c5bc29f1813d649.jpg",
             "earned": false,
             "groupId": "2",
-            "percent": 50.1
+            "percent": 48.9
           },
           {
             "name": "Plus d'argent pour Harald",
@@ -52131,7 +52131,7 @@
             "iconLocked": "https://shared.fastly.steamstatic.com/community_assets/images/apps/289070/c29e93fd82f9033ea2029b866c5bc29f1813d649.jpg",
             "earned": false,
             "groupId": "2",
-            "percent": 59.2
+            "percent": 57.8
           },
           {
             "name": "Maître de la Baltique",
@@ -52140,7 +52140,7 @@
             "iconLocked": "https://shared.fastly.steamstatic.com/community_assets/images/apps/289070/c29e93fd82f9033ea2029b866c5bc29f1813d649.jpg",
             "earned": false,
             "groupId": "2",
-            "percent": 50.7
+            "percent": 49.5
           },
           {
             "name": "Dieu de la mer",
@@ -52149,7 +52149,7 @@
             "iconLocked": "https://shared.fastly.steamstatic.com/community_assets/images/apps/289070/c29e93fd82f9033ea2029b866c5bc29f1813d649.jpg",
             "earned": false,
             "groupId": "2",
-            "percent": 35.7
+            "percent": 34.9
           },
           {
             "name": "Armure de foi",
@@ -52167,7 +52167,7 @@
             "iconLocked": "https://shared.fastly.steamstatic.com/community_assets/images/apps/289070/c29e93fd82f9033ea2029b866c5bc29f1813d649.jpg",
             "earned": false,
             "groupId": "3",
-            "percent": 35.3
+            "percent": 34.5
           },
           {
             "name": "Maître des hussards ailés",
@@ -52176,7 +52176,7 @@
             "iconLocked": "https://shared.fastly.steamstatic.com/community_assets/images/apps/289070/c29e93fd82f9033ea2029b866c5bc29f1813d649.jpg",
             "earned": false,
             "groupId": "3",
-            "percent": 90.2
+            "percent": 88
           },
           {
             "name": "Toujours miser sur le noir",
@@ -52185,7 +52185,7 @@
             "iconLocked": "https://shared.fastly.steamstatic.com/community_assets/images/apps/289070/c29e93fd82f9033ea2029b866c5bc29f1813d649.jpg",
             "earned": false,
             "groupId": "3",
-            "percent": 44.3
+            "percent": 43.2
           },
           {
             "name": "Le plus grand des hetmans",
@@ -52194,7 +52194,7 @@
             "iconLocked": "https://shared.fastly.steamstatic.com/community_assets/images/apps/289070/c29e93fd82f9033ea2029b866c5bc29f1813d649.jpg",
             "earned": false,
             "groupId": "3",
-            "percent": 54.1
+            "percent": 52.8
           },
           {
             "name": "Héritage divin",
@@ -52203,7 +52203,7 @@
             "iconLocked": "https://shared.fastly.steamstatic.com/community_assets/images/apps/289070/c29e93fd82f9033ea2029b866c5bc29f1813d649.jpg",
             "earned": false,
             "groupId": "3",
-            "percent": 40.2
+            "percent": 39.2
           },
           {
             "name": "Une victoire écrasante",
@@ -52221,7 +52221,7 @@
             "iconLocked": "https://shared.fastly.steamstatic.com/community_assets/images/apps/289070/c29e93fd82f9033ea2029b866c5bc29f1813d649.jpg",
             "earned": false,
             "groupId": "1",
-            "percent": 30.7
+            "percent": 29.9
           },
           {
             "name": "Les redresseurs de bananes contre-attaquent !",
@@ -52230,7 +52230,7 @@
             "iconLocked": "https://shared.fastly.steamstatic.com/community_assets/images/apps/289070/c29e93fd82f9033ea2029b866c5bc29f1813d649.jpg",
             "earned": false,
             "groupId": "1",
-            "percent": 40.6
+            "percent": 39.6
           },
           {
             "name": "La conquête des mangeurs de corbeaux",
@@ -52239,7 +52239,7 @@
             "iconLocked": "https://shared.fastly.steamstatic.com/community_assets/images/apps/289070/c29e93fd82f9033ea2029b866c5bc29f1813d649.jpg",
             "earned": false,
             "groupId": "1",
-            "percent": 40.6
+            "percent": 39.6
           },
           {
             "name": "La reine vous salue bien",
@@ -52248,7 +52248,7 @@
             "iconLocked": "https://shared.fastly.steamstatic.com/community_assets/images/apps/289070/c29e93fd82f9033ea2029b866c5bc29f1813d649.jpg",
             "earned": false,
             "groupId": "1",
-            "percent": 39.3
+            "percent": 38.3
           },
           {
             "name": "Tempête de sauterelles",
@@ -52257,7 +52257,7 @@
             "iconLocked": "https://shared.fastly.steamstatic.com/community_assets/images/apps/289070/c29e93fd82f9033ea2029b866c5bc29f1813d649.jpg",
             "earned": false,
             "groupId": "1",
-            "percent": 44
+            "percent": 42.9
           },
           {
             "name": "Tandis qu'en Australie...",
@@ -52266,7 +52266,7 @@
             "iconLocked": "https://shared.fastly.steamstatic.com/community_assets/images/apps/289070/c29e93fd82f9033ea2029b866c5bc29f1813d649.jpg",
             "earned": false,
             "groupId": "1",
-            "percent": 34
+            "percent": 33.2
           },
           {
             "name": "Un sacré monde",
@@ -52275,7 +52275,7 @@
             "iconLocked": "https://shared.fastly.steamstatic.com/community_assets/images/apps/289070/c29e93fd82f9033ea2029b866c5bc29f1813d649.jpg",
             "earned": false,
             "groupId": "1",
-            "percent": 39.8
+            "percent": 38.8
           },
           {
             "name": "Pétrole tardif",
@@ -52284,7 +52284,7 @@
             "iconLocked": "https://shared.fastly.steamstatic.com/community_assets/images/apps/289070/c29e93fd82f9033ea2029b866c5bc29f1813d649.jpg",
             "earned": false,
             "groupId": "1",
-            "percent": 36.2
+            "percent": 35.4
           },
           {
             "name": "Attaque du koala tueur",
@@ -52320,7 +52320,7 @@
             "iconLocked": "https://shared.fastly.steamstatic.com/community_assets/images/apps/289070/c29e93fd82f9033ea2029b866c5bc29f1813d649.jpg",
             "earned": false,
             "groupId": "4",
-            "percent": 33.2
+            "percent": 32.4
           },
           {
             "name": "Du vin pour vos soldats ?",
@@ -52329,7 +52329,7 @@
             "iconLocked": "https://shared.fastly.steamstatic.com/community_assets/images/apps/289070/c29e93fd82f9033ea2029b866c5bc29f1813d649.jpg",
             "earned": false,
             "groupId": "4",
-            "percent": 46
+            "percent": 44.9
           },
           {
             "name": "Convoi d'émissaires",
@@ -52347,7 +52347,7 @@
             "iconLocked": "https://shared.fastly.steamstatic.com/community_assets/images/apps/289070/c29e93fd82f9033ea2029b866c5bc29f1813d649.jpg",
             "earned": false,
             "groupId": "4",
-            "percent": 69.4
+            "percent": 67.7
           },
           {
             "name": "Visiblement le plus grand",
@@ -52356,7 +52356,7 @@
             "iconLocked": "https://shared.fastly.steamstatic.com/community_assets/images/apps/289070/c29e93fd82f9033ea2029b866c5bc29f1813d649.jpg",
             "earned": false,
             "groupId": "4",
-            "percent": 25.6
+            "percent": 25
           },
           {
             "name": "Éponymes anonymes",
@@ -52365,7 +52365,7 @@
             "iconLocked": "https://shared.fastly.steamstatic.com/community_assets/images/apps/289070/c29e93fd82f9033ea2029b866c5bc29f1813d649.jpg",
             "earned": false,
             "groupId": "4",
-            "percent": 59.1
+            "percent": 57.7
           },
           {
             "name": "Panoplie resplendissante",
@@ -52374,7 +52374,7 @@
             "iconLocked": "https://shared.fastly.steamstatic.com/community_assets/images/apps/289070/c29e93fd82f9033ea2029b866c5bc29f1813d649.jpg",
             "earned": false,
             "groupId": "4",
-            "percent": 29.5
+            "percent": 28.8
           },
           {
             "name": "J'ai étanché ta soif de sang",
@@ -52383,7 +52383,7 @@
             "iconLocked": "https://shared.fastly.steamstatic.com/community_assets/images/apps/289070/c29e93fd82f9033ea2029b866c5bc29f1813d649.jpg",
             "earned": false,
             "groupId": "4",
-            "percent": 31.8
+            "percent": 31.1
           },
           {
             "name": "gg nub",
@@ -52401,7 +52401,7 @@
             "iconLocked": "https://shared.fastly.steamstatic.com/community_assets/images/apps/289070/c29e93fd82f9033ea2029b866c5bc29f1813d649.jpg",
             "earned": false,
             "groupId": "5",
-            "percent": 33.5
+            "percent": 32.6
           },
           {
             "name": "Quatrième cataracte",
@@ -52410,7 +52410,7 @@
             "iconLocked": "https://shared.fastly.steamstatic.com/community_assets/images/apps/289070/c29e93fd82f9033ea2029b866c5bc29f1813d649.jpg",
             "earned": false,
             "groupId": "5",
-            "percent": 38.9
+            "percent": 38
           },
           {
             "name": "XXVe dynastie",
@@ -52419,7 +52419,7 @@
             "iconLocked": "https://shared.fastly.steamstatic.com/community_assets/images/apps/289070/c29e93fd82f9033ea2029b866c5bc29f1813d649.jpg",
             "earned": false,
             "groupId": "5",
-            "percent": 26.2
+            "percent": 25.6
           },
           {
             "name": "Conviction extrême",
@@ -52437,7 +52437,7 @@
             "iconLocked": "https://shared.fastly.steamstatic.com/community_assets/images/apps/289070/c29e93fd82f9033ea2029b866c5bc29f1813d649.jpg",
             "earned": false,
             "groupId": "5",
-            "percent": 92.6
+            "percent": 90.3
           },
           {
             "name": "An-NIL-hilation totale",
@@ -52446,7 +52446,7 @@
             "iconLocked": "https://shared.fastly.steamstatic.com/community_assets/images/apps/289070/c29e93fd82f9033ea2029b866c5bc29f1813d649.jpg",
             "earned": false,
             "groupId": "5",
-            "percent": 33.3
+            "percent": 32.5
           },
           {
             "name": "Kerma de vainqueur",
@@ -52455,7 +52455,7 @@
             "iconLocked": "https://shared.fastly.steamstatic.com/community_assets/images/apps/289070/c29e93fd82f9033ea2029b866c5bc29f1813d649.jpg",
             "earned": false,
             "groupId": "5",
-            "percent": 31.9
+            "percent": 31.1
           },
           {
             "name": "Mer de l'Arc",
@@ -52464,7 +52464,7 @@
             "iconLocked": "https://shared.fastly.steamstatic.com/community_assets/images/apps/289070/c29e93fd82f9033ea2029b866c5bc29f1813d649.jpg",
             "earned": false,
             "groupId": "5",
-            "percent": 31.6
+            "percent": 30.8
           },
           {
             "name": "Méditerranée et au-delà",
@@ -52473,7 +52473,7 @@
             "iconLocked": "https://shared.fastly.steamstatic.com/community_assets/images/apps/289070/c29e93fd82f9033ea2029b866c5bc29f1813d649.jpg",
             "earned": false,
             "groupId": "5",
-            "percent": 31.4
+            "percent": 30.6
           },
           {
             "name": "Cardamome, mangue et éléphants",
@@ -52500,7 +52500,7 @@
             "iconLocked": "https://shared.fastly.steamstatic.com/community_assets/images/apps/289070/c05dd3fc1d3b8ac1b04314e73dfeebb8aa7ffb26.jpg",
             "earned": false,
             "groupId": "6",
-            "percent": 60.4
+            "percent": 59
           },
           {
             "name": "Qu'est-ce que la matière ? Pas l'esprit.",
@@ -52509,7 +52509,7 @@
             "iconLocked": "https://shared.fastly.steamstatic.com/community_assets/images/apps/289070/c05dd3fc1d3b8ac1b04314e73dfeebb8aa7ffb26.jpg",
             "earned": false,
             "groupId": "6",
-            "percent": 30.3
+            "percent": 29.5
           },
           {
             "name": "Wat is Love",
@@ -52518,7 +52518,7 @@
             "iconLocked": "https://shared.fastly.steamstatic.com/community_assets/images/apps/289070/c05dd3fc1d3b8ac1b04314e73dfeebb8aa7ffb26.jpg",
             "earned": false,
             "groupId": "6",
-            "percent": 37.3
+            "percent": 36.4
           },
           {
             "name": "Thalassocratophile ",
@@ -52527,7 +52527,7 @@
             "iconLocked": "https://shared.fastly.steamstatic.com/community_assets/images/apps/289070/c05dd3fc1d3b8ac1b04314e73dfeebb8aa7ffb26.jpg",
             "earned": false,
             "groupId": "6",
-            "percent": 46
+            "percent": 44.9
           },
           {
             "name": "Essaie de prendre le caillou dans ma main",
@@ -52536,7 +52536,7 @@
             "iconLocked": "https://shared.fastly.steamstatic.com/community_assets/images/apps/289070/c05dd3fc1d3b8ac1b04314e73dfeebb8aa7ffb26.jpg",
             "earned": false,
             "groupId": "6",
-            "percent": 87
+            "percent": 84.9
           },
           {
             "name": "Soigneur de raid",
@@ -52545,7 +52545,7 @@
             "iconLocked": "https://shared.fastly.steamstatic.com/community_assets/images/apps/289070/c05dd3fc1d3b8ac1b04314e73dfeebb8aa7ffb26.jpg",
             "earned": false,
             "groupId": "6",
-            "percent": 40.6
+            "percent": 39.6
           },
           {
             "name": "Nombreux signes et miracles",
@@ -52554,7 +52554,7 @@
             "iconLocked": "https://shared.fastly.steamstatic.com/community_assets/images/apps/289070/20e5601bf0603c4740efa0d153f7878f02e5d307.jpg",
             "earned": false,
             "groupId": "6",
-            "percent": 35.2
+            "percent": 34.3
           },
           {
             "name": "Auriez-vous quelques instants pour parler de la salvation ?",
@@ -52563,7 +52563,7 @@
             "iconLocked": "https://shared.fastly.steamstatic.com/community_assets/images/apps/289070/c05dd3fc1d3b8ac1b04314e73dfeebb8aa7ffb26.jpg",
             "earned": false,
             "groupId": "6",
-            "percent": 38.1
+            "percent": 37.2
           },
           {
             "name": "uSuthu ! uSuthu !",
@@ -52665,7 +52665,7 @@
             "iconLocked": "https://shared.fastly.steamstatic.com/community_assets/images/apps/289070/c05dd3fc1d3b8ac1b04314e73dfeebb8aa7ffb26.jpg",
             "earned": false,
             "groupId": "14",
-            "percent": 46.3
+            "percent": 45.2
           },
           {
             "name": "Appréciez nos chants gutturaux !",
@@ -52674,7 +52674,7 @@
             "iconLocked": "https://shared.fastly.steamstatic.com/community_assets/images/apps/289070/c05dd3fc1d3b8ac1b04314e73dfeebb8aa7ffb26.jpg",
             "earned": false,
             "groupId": "14",
-            "percent": 61
+            "percent": 59.5
           },
           {
             "name": "Les trois sept",
@@ -52683,7 +52683,7 @@
             "iconLocked": "https://shared.fastly.steamstatic.com/community_assets/images/apps/289070/c05dd3fc1d3b8ac1b04314e73dfeebb8aa7ffb26.jpg",
             "earned": false,
             "groupId": "14",
-            "percent": 37
+            "percent": 36.1
           },
           {
             "name": "Mulligan",
@@ -52692,7 +52692,7 @@
             "iconLocked": "https://shared.fastly.steamstatic.com/community_assets/images/apps/289070/c05dd3fc1d3b8ac1b04314e73dfeebb8aa7ffb26.jpg",
             "earned": false,
             "groupId": "14",
-            "percent": 50.2
+            "percent": 48.9
           },
           {
             "name": "Confédération inflexible",
@@ -52701,7 +52701,7 @@
             "iconLocked": "https://shared.fastly.steamstatic.com/community_assets/images/apps/289070/c05dd3fc1d3b8ac1b04314e73dfeebb8aa7ffb26.jpg",
             "earned": false,
             "groupId": "14",
-            "percent": 65
+            "percent": 63.4
           },
           {
             "name": "Ça ne fait plus rire personne",
@@ -52710,7 +52710,7 @@
             "iconLocked": "https://shared.fastly.steamstatic.com/community_assets/images/apps/289070/c05dd3fc1d3b8ac1b04314e73dfeebb8aa7ffb26.jpg",
             "earned": false,
             "groupId": "14",
-            "percent": 47.5
+            "percent": 46.3
           },
           {
             "name": "Séminaire d'astrophysique avancé",
@@ -52738,7 +52738,7 @@
             "iconLocked": "https://shared.fastly.steamstatic.com/community_assets/images/apps/289070/c05dd3fc1d3b8ac1b04314e73dfeebb8aa7ffb26.jpg",
             "earned": false,
             "groupId": "14",
-            "percent": 49
+            "percent": 47.8
           },
           {
             "name": "Expert en tout",
@@ -52813,7 +52813,7 @@
             "iconLocked": "https://shared.fastly.steamstatic.com/community_assets/images/apps/289070/c05dd3fc1d3b8ac1b04314e73dfeebb8aa7ffb26.jpg",
             "earned": false,
             "groupId": "14",
-            "percent": 100
+            "percent": 99.3
           },
           {
             "name": "Un rameau d'olivier",
@@ -52879,7 +52879,7 @@
             "iconLocked": "https://shared.fastly.steamstatic.com/community_assets/images/apps/289070/c05dd3fc1d3b8ac1b04314e73dfeebb8aa7ffb26.jpg",
             "earned": false,
             "groupId": "14",
-            "percent": 71.6
+            "percent": 69.9
           },
           {
             "name": "La victoire appartient au plus persévérant",
@@ -53017,7 +53017,7 @@
             "iconLocked": "https://shared.fastly.steamstatic.com/community_assets/images/apps/289070/ada80efbafc9f08d01ce9c6a160dfdcfbf8dade7.jpg",
             "earned": false,
             "groupId": "15",
-            "percent": 36.1
+            "percent": 35.2
           },
           {
             "name": "Sid Meier's Tranchée Simulator",
@@ -53026,7 +53026,7 @@
             "iconLocked": "https://shared.fastly.steamstatic.com/community_assets/images/apps/289070/ada80efbafc9f08d01ce9c6a160dfdcfbf8dade7.jpg",
             "earned": false,
             "groupId": "15",
-            "percent": 30.3
+            "percent": 29.6
           },
           {
             "name": "Rêve d'ingénieur",
@@ -53035,7 +53035,7 @@
             "iconLocked": "https://shared.fastly.steamstatic.com/community_assets/images/apps/289070/ada80efbafc9f08d01ce9c6a160dfdcfbf8dade7.jpg",
             "earned": false,
             "groupId": "15",
-            "percent": 29
+            "percent": 28.3
           },
           {
             "name": "En cas d'échec de la diplomatie",
@@ -53072,7 +53072,7 @@
             "iconLocked": "https://shared.fastly.steamstatic.com/community_assets/images/apps/289070/ada80efbafc9f08d01ce9c6a160dfdcfbf8dade7.jpg",
             "earned": false,
             "groupId": "15",
-            "percent": 25.8
+            "percent": 25.1
           },
           {
             "name": "Seahenge",
@@ -53081,7 +53081,7 @@
             "iconLocked": "https://shared.fastly.steamstatic.com/community_assets/images/apps/289070/8b753b1bf93139706476e54b9649c3451693c32a.jpg",
             "earned": false,
             "groupId": "15",
-            "percent": 51.2
+            "percent": 50
           },
           {
             "name": "Dieu du rock",
@@ -53090,7 +53090,7 @@
             "iconLocked": "https://shared.fastly.steamstatic.com/community_assets/images/apps/289070/ada80efbafc9f08d01ce9c6a160dfdcfbf8dade7.jpg",
             "earned": false,
             "groupId": "15",
-            "percent": 68.5
+            "percent": 66.8
           },
           {
             "name": "Nobel-esse oblige",
@@ -53126,7 +53126,7 @@
             "iconLocked": "https://shared.fastly.steamstatic.com/community_assets/images/apps/289070/ada80efbafc9f08d01ce9c6a160dfdcfbf8dade7.jpg",
             "earned": false,
             "groupId": "15",
-            "percent": 64.3
+            "percent": 62.8
           },
           {
             "name": "Patates à vie",
@@ -53135,7 +53135,7 @@
             "iconLocked": "https://shared.fastly.steamstatic.com/community_assets/images/apps/289070/8b753b1bf93139706476e54b9649c3451693c32a.jpg",
             "earned": false,
             "groupId": "15",
-            "percent": 27.6
+            "percent": 26.9
           },
           {
             "name": "On n'entre pas si facilement en Ngauruhoe",
@@ -53144,7 +53144,7 @@
             "iconLocked": "https://shared.fastly.steamstatic.com/community_assets/images/apps/289070/ada80efbafc9f08d01ce9c6a160dfdcfbf8dade7.jpg",
             "earned": false,
             "groupId": "15",
-            "percent": 34.2
+            "percent": 33.4
           },
           {
             "name": "Hajj",
@@ -53153,7 +53153,7 @@
             "iconLocked": "https://shared.fastly.steamstatic.com/community_assets/images/apps/289070/ada80efbafc9f08d01ce9c6a160dfdcfbf8dade7.jpg",
             "earned": false,
             "groupId": "15",
-            "percent": 28.8
+            "percent": 28.1
           },
           {
             "name": "Purple Reine",
@@ -53162,7 +53162,7 @@
             "iconLocked": "https://shared.fastly.steamstatic.com/community_assets/images/apps/289070/ada80efbafc9f08d01ce9c6a160dfdcfbf8dade7.jpg",
             "earned": false,
             "groupId": "15",
-            "percent": 28.1
+            "percent": 27.4
           },
           {
             "name": "ConstantiNON",
@@ -53171,7 +53171,7 @@
             "iconLocked": "https://shared.fastly.steamstatic.com/community_assets/images/apps/289070/ada80efbafc9f08d01ce9c6a160dfdcfbf8dade7.jpg",
             "earned": false,
             "groupId": "15",
-            "percent": 52.3
+            "percent": 51
           },
           {
             "name": "Smörgåsbord",
@@ -53180,7 +53180,7 @@
             "iconLocked": "https://shared.fastly.steamstatic.com/community_assets/images/apps/289070/8b753b1bf93139706476e54b9649c3451693c32a.jpg",
             "earned": false,
             "groupId": "15",
-            "percent": 46.3
+            "percent": 45.2
           },
           {
             "name": "Plus ça change, moins ça change",
@@ -53189,7 +53189,7 @@
             "iconLocked": "https://shared.fastly.steamstatic.com/community_assets/images/apps/289070/ada80efbafc9f08d01ce9c6a160dfdcfbf8dade7.jpg",
             "earned": false,
             "groupId": "15",
-            "percent": 30.8
+            "percent": 30
           },
           {
             "name": "Combinons nos pouvoirs... Attendez, il manque cœur !",
@@ -53226,7 +53226,7 @@
             "iconLocked": "https://shared.fastly.steamstatic.com/community_assets/images/apps/289070/ada80efbafc9f08d01ce9c6a160dfdcfbf8dade7.jpg",
             "earned": false,
             "groupId": "15",
-            "percent": 51.7
+            "percent": 50.4
           },
           {
             "name": "C'est vraiment pas de chance",
@@ -53245,7 +53245,7 @@
             "iconLocked": "https://shared.fastly.steamstatic.com/community_assets/images/apps/289070/ada80efbafc9f08d01ce9c6a160dfdcfbf8dade7.jpg",
             "earned": false,
             "groupId": "15",
-            "percent": 39.4
+            "percent": 38.4
           },
           {
             "name": "Tant qu'on a la santé",
@@ -53254,7 +53254,7 @@
             "iconLocked": "https://shared.fastly.steamstatic.com/community_assets/images/apps/289070/ada80efbafc9f08d01ce9c6a160dfdcfbf8dade7.jpg",
             "earned": false,
             "groupId": "15",
-            "percent": 34.7
+            "percent": 33.9
           },
           {
             "name": "Bendición",
@@ -53263,7 +53263,7 @@
             "iconLocked": "https://shared.fastly.steamstatic.com/community_assets/images/apps/289070/ada80efbafc9f08d01ce9c6a160dfdcfbf8dade7.jpg",
             "earned": false,
             "groupId": "15",
-            "percent": 35.8
+            "percent": 34.9
           },
           {
             "name": "Gesundheit",
@@ -53272,7 +53272,7 @@
             "iconLocked": "https://shared.fastly.steamstatic.com/community_assets/images/apps/289070/8b753b1bf93139706476e54b9649c3451693c32a.jpg",
             "earned": false,
             "groupId": "15",
-            "percent": 43.5
+            "percent": 42.5
           },
           {
             "name": "Toujours vivant",
@@ -53281,7 +53281,7 @@
             "iconLocked": "https://shared.fastly.steamstatic.com/community_assets/images/apps/289070/ada80efbafc9f08d01ce9c6a160dfdcfbf8dade7.jpg",
             "earned": false,
             "groupId": "15",
-            "percent": 32
+            "percent": 31.2
           },
           {
             "name": "Tendances agressives",
@@ -53290,7 +53290,7 @@
             "iconLocked": "https://shared.fastly.steamstatic.com/community_assets/images/apps/289070/ada80efbafc9f08d01ce9c6a160dfdcfbf8dade7.jpg",
             "earned": false,
             "groupId": "15",
-            "percent": 33.7
+            "percent": 32.9
           },
           {
             "name": "Médecine médiévale",
@@ -53299,7 +53299,7 @@
             "iconLocked": "https://shared.fastly.steamstatic.com/community_assets/images/apps/289070/ada80efbafc9f08d01ce9c6a160dfdcfbf8dade7.jpg",
             "earned": false,
             "groupId": "15",
-            "percent": 40.6
+            "percent": 39.7
           },
           {
             "name": "Élan",
@@ -53308,7 +53308,7 @@
             "iconLocked": "https://shared.fastly.steamstatic.com/community_assets/images/apps/289070/ada80efbafc9f08d01ce9c6a160dfdcfbf8dade7.jpg",
             "earned": false,
             "groupId": "15",
-            "percent": 29.1
+            "percent": 28.4
           },
           {
             "name": "Auftragstaktik",
@@ -53317,7 +53317,7 @@
             "iconLocked": "https://shared.fastly.steamstatic.com/community_assets/images/apps/289070/ada80efbafc9f08d01ce9c6a160dfdcfbf8dade7.jpg",
             "earned": false,
             "groupId": "15",
-            "percent": 29.2
+            "percent": 28.5
           },
           {
             "name": "Avec les moyens du bord",
@@ -53326,7 +53326,7 @@
             "iconLocked": "https://shared.fastly.steamstatic.com/community_assets/images/apps/289070/ada80efbafc9f08d01ce9c6a160dfdcfbf8dade7.jpg",
             "earned": false,
             "groupId": "15",
-            "percent": 24.8
+            "percent": 24.2
           },
           {
             "name": "Vernichtungsstrategie",
@@ -53335,7 +53335,7 @@
             "iconLocked": "https://shared.fastly.steamstatic.com/community_assets/images/apps/289070/ada80efbafc9f08d01ce9c6a160dfdcfbf8dade7.jpg",
             "earned": false,
             "groupId": "15",
-            "percent": 26.6
+            "percent": 26
           },
           {
             "name": "Croix de Lorraine",
@@ -53344,7 +53344,7 @@
             "iconLocked": "https://shared.fastly.steamstatic.com/community_assets/images/apps/289070/ada80efbafc9f08d01ce9c6a160dfdcfbf8dade7.jpg",
             "earned": false,
             "groupId": "15",
-            "percent": 30.8
+            "percent": 30
           },
           {
             "name": "La Grosse Bertha",
@@ -53353,7 +53353,7 @@
             "iconLocked": "https://shared.fastly.steamstatic.com/community_assets/images/apps/289070/ada80efbafc9f08d01ce9c6a160dfdcfbf8dade7.jpg",
             "earned": false,
             "groupId": "15",
-            "percent": 35.8
+            "percent": 34.9
           },
           {
             "name": "Danse macabre",
@@ -53362,7 +53362,7 @@
             "iconLocked": "https://shared.fastly.steamstatic.com/community_assets/images/apps/289070/ada80efbafc9f08d01ce9c6a160dfdcfbf8dade7.jpg",
             "earned": false,
             "groupId": "15",
-            "percent": 31.2
+            "percent": 30.4
           },
           {
             "name": "Bonsoir, Cleveland !",
@@ -53371,7 +53371,7 @@
             "iconLocked": "https://shared.fastly.steamstatic.com/community_assets/images/apps/289070/ada80efbafc9f08d01ce9c6a160dfdcfbf8dade7.jpg",
             "earned": false,
             "groupId": "15",
-            "percent": 36.7
+            "percent": 35.8
           },
           {
             "name": "Épreuve royale",
@@ -53443,7 +53443,7 @@
             "iconLocked": "https://shared.fastly.steamstatic.com/community_assets/images/apps/289070/ada80efbafc9f08d01ce9c6a160dfdcfbf8dade7.jpg",
             "earned": false,
             "groupId": "7",
-            "percent": 37
+            "percent": 36.1
           },
           {
             "name": "Labourons la mer",
@@ -53452,7 +53452,7 @@
             "iconLocked": "https://shared.fastly.steamstatic.com/community_assets/images/apps/289070/ada80efbafc9f08d01ce9c6a160dfdcfbf8dade7.jpg",
             "earned": false,
             "groupId": "7",
-            "percent": 41.8
+            "percent": 40.8
           },
           {
             "name": "Nous fondrons ensemble",
@@ -53470,7 +53470,7 @@
             "iconLocked": "https://shared.fastly.steamstatic.com/community_assets/images/apps/289070/ada80efbafc9f08d01ce9c6a160dfdcfbf8dade7.jpg",
             "earned": false,
             "groupId": "7",
-            "percent": 35.3
+            "percent": 34.5
           },
           {
             "name": "La Part maudite",
@@ -53479,7 +53479,7 @@
             "iconLocked": "https://shared.fastly.steamstatic.com/community_assets/images/apps/289070/8b753b1bf93139706476e54b9649c3451693c32a.jpg",
             "earned": false,
             "groupId": "7",
-            "percent": 28
+            "percent": 27.3
           },
           {
             "name": "Les cendres du temps",
@@ -53596,7 +53596,7 @@
             "iconLocked": "https://shared.fastly.steamstatic.com/community_assets/images/apps/289070/c05dd3fc1d3b8ac1b04314e73dfeebb8aa7ffb26.jpg",
             "earned": false,
             "groupId": "8",
-            "percent": 27.7
+            "percent": 27
           },
           {
             "name": "Le Masque de Baphomet",
@@ -53659,7 +53659,7 @@
             "iconLocked": "https://shared.fastly.steamstatic.com/community_assets/images/apps/289070/20e5601bf0603c4740efa0d153f7878f02e5d307.jpg",
             "earned": false,
             "groupId": "9",
-            "percent": 57
+            "percent": 55.6
           },
           {
             "name": "Blindé chatouilleux",
@@ -53668,7 +53668,7 @@
             "iconLocked": "https://shared.fastly.steamstatic.com/community_assets/images/apps/289070/20e5601bf0603c4740efa0d153f7878f02e5d307.jpg",
             "earned": false,
             "groupId": "9",
-            "percent": 28.1
+            "percent": 27.5
           },
           {
             "name": "Désintégration",
@@ -53677,7 +53677,7 @@
             "iconLocked": "https://shared.fastly.steamstatic.com/community_assets/images/apps/289070/20e5601bf0603c4740efa0d153f7878f02e5d307.jpg",
             "earned": false,
             "groupId": "9",
-            "percent": 93
+            "percent": 90.9
           },
           {
             "name": "Cité lumineuse",
@@ -53695,7 +53695,7 @@
             "iconLocked": "https://shared.fastly.steamstatic.com/community_assets/images/apps/289070/20e5601bf0603c4740efa0d153f7878f02e5d307.jpg",
             "earned": false,
             "groupId": "9",
-            "percent": 48.8
+            "percent": 47.7
           },
           {
             "name": "Les Abysses ont faim",
@@ -53830,7 +53830,7 @@
             "iconLocked": "https://shared.fastly.steamstatic.com/community_assets/images/apps/289070/20e5601bf0603c4740efa0d153f7878f02e5d307.jpg",
             "earned": false,
             "groupId": "10",
-            "percent": 59.1
+            "percent": 57.7
           },
           {
             "name": "Un homme d'acier",
@@ -53938,7 +53938,7 @@
             "iconLocked": "https://shared.fastly.steamstatic.com/community_assets/images/apps/289070/20e5601bf0603c4740efa0d153f7878f02e5d307.jpg",
             "earned": false,
             "groupId": "12",
-            "percent": 42.9
+            "percent": 41.9
           },
           {
             "name": "Réanimation",
@@ -53947,7 +53947,7 @@
             "iconLocked": "https://shared.fastly.steamstatic.com/community_assets/images/apps/289070/c05dd3fc1d3b8ac1b04314e73dfeebb8aa7ffb26.jpg",
             "earned": false,
             "groupId": "12",
-            "percent": 67.2
+            "percent": 65.6
           },
           {
             "name": "Alors, on veut frimer ?",
@@ -53965,7 +53965,7 @@
             "iconLocked": "https://shared.fastly.steamstatic.com/community_assets/images/apps/289070/c05dd3fc1d3b8ac1b04314e73dfeebb8aa7ffb26.jpg",
             "earned": false,
             "groupId": "12",
-            "percent": 31.9
+            "percent": 31.2
           },
           {
             "name": "Salade victorieuse",
@@ -53992,7 +53992,7 @@
             "iconLocked": "https://shared.fastly.steamstatic.com/community_assets/images/apps/289070/3f5e7dabc4a04a25649fd0b952ed8e842f7b0ac3.jpg",
             "earned": false,
             "groupId": "13",
-            "percent": 91.1
+            "percent": 88.9
           },
           {
             "name": "J'attendrai",
@@ -54010,7 +54010,7 @@
             "iconLocked": "https://shared.fastly.steamstatic.com/community_assets/images/apps/289070/3f5e7dabc4a04a25649fd0b952ed8e842f7b0ac3.jpg",
             "earned": false,
             "groupId": "13",
-            "percent": 57.5
+            "percent": 56.2
           },
           {
             "name": "Live Yongle Reaction",
@@ -54028,7 +54028,7 @@
             "iconLocked": "https://shared.fastly.steamstatic.com/community_assets/images/apps/289070/3f5e7dabc4a04a25649fd0b952ed8e842f7b0ac3.jpg",
             "earned": false,
             "groupId": "13",
-            "percent": 79.7
+            "percent": 77.8
           },
           {
             "name": "Vallée des rois",
@@ -54037,7 +54037,7 @@
             "iconLocked": "https://shared.fastly.steamstatic.com/community_assets/images/apps/289070/3f5e7dabc4a04a25649fd0b952ed8e842f7b0ac3.jpg",
             "earned": false,
             "groupId": "13",
-            "percent": 67.8
+            "percent": 66.2
           },
           {
             "name": "Aube d'une dynastie",
@@ -54046,7 +54046,7 @@
             "iconLocked": "https://shared.fastly.steamstatic.com/community_assets/images/apps/289070/3f5e7dabc4a04a25649fd0b952ed8e842f7b0ac3.jpg",
             "earned": false,
             "groupId": "13",
-            "percent": 64.8
+            "percent": 63.2
           },
           {
             "name": "Père de la littérature coréenne",
@@ -54055,7 +54055,7 @@
             "iconLocked": "https://shared.fastly.steamstatic.com/community_assets/images/apps/289070/3f5e7dabc4a04a25649fd0b952ed8e842f7b0ac3.jpg",
             "earned": false,
             "groupId": "13",
-            "percent": 92.6
+            "percent": 90.4
           },
           {
             "name": "Complétionite légère",
@@ -54073,7 +54073,7 @@
             "iconLocked": "https://shared.fastly.steamstatic.com/community_assets/images/apps/289070/3f5e7dabc4a04a25649fd0b952ed8e842f7b0ac3.jpg",
             "earned": false,
             "groupId": "13",
-            "percent": 88.2
+            "percent": 86.1
           },
           {
             "name": "Les Triomphes d'Oriane",
@@ -54082,7 +54082,7 @@
             "iconLocked": "https://shared.fastly.steamstatic.com/community_assets/images/apps/289070/3f5e7dabc4a04a25649fd0b952ed8e842f7b0ac3.jpg",
             "earned": false,
             "groupId": "13",
-            "percent": 74.6
+            "percent": 72.8
           }
         ],
         "steamGroups": [
@@ -54371,7 +54371,7 @@
       "rating": 3,
       "pros": [],
       "cons": [],
-      "comment": "J'avais beaucoup aimé au moment de lancé le jeu. je ne sais pas pourquoi j'ai fait une pause du jeu a un moment donnée, mais j'ai jamais réussi à reprendre",
+      "comment": "J'avais beaucoup aimé au moment de lancer le jeu. Je ne sais pas pourquoi j'ai fait une pause du jeu à un moment donné, mais je n'ai jamais réussi à reprendre.",
       "achievements": {
         "steam": [
           {
@@ -54408,7 +54408,7 @@
             "iconLocked": "https://shared.fastly.steamstatic.com/community_assets/images/apps/637090/cb3555b3cd38d3024ba7211f27eab8b0a4d40c27.jpg",
             "earned": true,
             "date": 1529310840000,
-            "percent": 47.6
+            "percent": 47.5
           },
           {
             "name": "Restauration de la Maison Decimis",
@@ -54784,7 +54784,7 @@
             "iconLocked": "https://shared.fastly.steamstatic.com/community_assets/images/apps/637090/e0f955ce846021b13f1f48bf7646b29d870b01ea.jpg",
             "earned": true,
             "date": 1528882696000,
-            "percent": 47.2
+            "percent": 47.1
           },
           {
             "name": "Attention dessous !",
@@ -55521,11 +55521,11 @@
       },
       "rating": 3,
       "pros": [
-        "l'histoire du titre est vraiment intéressant",
-        "Pas mal de type de mission différents"
+        "L'histoire du titre est vraiment intéressante",
+        "Pas mal de types de missions différents"
       ],
       "cons": [
-        "Contenu difficile a prendre dans l'ordre pour qui conque a fait une pause ou souhaite démarrer"
+        "Contenu difficile à prendre dans l'ordre pour quiconque a fait une pause ou souhaite démarrer"
       ],
       "comment": "",
       "achievements": {
@@ -56089,14 +56089,14 @@
       },
       "rating": 3,
       "pros": [
-        "Une proposition différente de ses concurants",
+        "Une proposition différente de ses concurrents",
         "Le background de l'univers Endless",
-        "Une victoire lier a l'histoire de la faction je trouve ça fou"
+        "Une victoire liée à l'histoire de la faction, je trouve ça fou"
       ],
       "cons": [
-        "Ce veut un peu trop simpliste pour plaire  tout le monde"
+        "Se veut un peu trop simpliste pour plaire à tout le monde"
       ],
-      "comment": "Pas d'intérêt a relancer le jeu alors que le 2 arrive et est même déjà là en early access",
+      "comment": "Pas d'intérêt à relancer le jeu alors que le 2 arrive et est même déjà là en early access.",
       "achievements": {
         "steam": [
           {
@@ -57320,15 +57320,15 @@
       "rating": 2,
       "pros": [
         "Le jeu est très beau",
-        "L'ambiance sur la zone qu'on a vu est folle",
+        "L'ambiance sur la zone qu'on a vue est folle",
         "Le peu de l'histoire vu était prometteur"
       ],
       "cons": [
-        "Le jeu est vraiment dur ou je suis pas habitué au genre.",
+        "Le jeu est vraiment dur, ou je ne suis pas habitué au genre.",
         "Le mapping manette n'est pas génial",
-        "Je resent un input lag en jeu"
+        "Je ressens un input lag en jeu"
       ],
-      "comment": "Je ne re streamerai pas le jeu ni ne re ferai de vidéo dessus mais c'est pas exclu que je lui redonne sa chance en off.\nLes fan des jeux Betesda apprécie le jeu et c'est peut être juste un manque expérience de ma part",
+      "comment": "Je ne restreamerai pas le jeu ni ne referai de vidéo dessus, mais ce n'est pas exclu que je lui redonne sa chance en off.\nLes fans des jeux Bethesda apprécient le jeu et c'est peut-être juste un manque d'expérience de ma part.",
       "achievements": {
         "steam": [
           {
@@ -57394,7 +57394,7 @@
             "iconEarned": "https://shared.fastly.steamstatic.com/community_assets/images/apps/1466060/4e6f0b80bed7c57b7d388036cbd0f3c4be43ac69.jpg",
             "iconLocked": "https://shared.fastly.steamstatic.com/community_assets/images/apps/1466060/fc98c6f3feb4753ed11476f54c9b77486090df10.jpg",
             "earned": false,
-            "percent": 25.7
+            "percent": 25.6
           },
           {
             "name": "L'ombre des géants",
@@ -57724,7 +57724,7 @@
             "iconEarned": "https://shared.fastly.steamstatic.com/community_assets/images/apps/1466060/ccd2d37481d81db1db3c1aac7e0c6fc4d186d4ea.jpg",
             "iconLocked": "https://shared.fastly.steamstatic.com/community_assets/images/apps/1466060/8df7e2a78d3d73054052d59fa42419450e75909b.jpg",
             "earned": false,
-            "percent": 13.5
+            "percent": 13.4
           },
           {
             "name": "La plus dangereuse des prises",
@@ -57952,13 +57952,13 @@
       "rating": 3,
       "pros": [
         "Original",
-        "Des graphismes a couperle souffle",
+        "Des graphismes à couper le souffle",
         "Une OST de dingue"
       ],
       "cons": [
         "Répétitif"
       ],
-      "comment": "Arrêté car au plus j’avancais dans le jeu au plus j’étais frustré par le côté répétitif du titre.",
+      "comment": "Arrêté car plus j’avançais dans le jeu, plus j’étais frustré par le côté répétitif du titre.",
       "achievements": {
         "psn": [
           {
@@ -58494,7 +58494,7 @@
             "type": "bronze",
             "hidden": false,
             "earned": true,
-            "percent": 51,
+            "percent": 50.9,
             "date": 1606226199000,
             "groupId": "default"
           },
@@ -58934,7 +58934,7 @@
             "earned": true,
             "groupId": "0",
             "date": 1776883052000,
-            "percent": 78.7
+            "percent": 78.8
           },
           {
             "name": "Débloque Forêt furieuse",
@@ -59034,7 +59034,7 @@
             "earned": true,
             "groupId": "0",
             "date": 1776863275000,
-            "percent": 67
+            "percent": 67.1
           },
           {
             "name": "Tome vierge",
@@ -59044,7 +59044,7 @@
             "earned": true,
             "groupId": "0",
             "date": 1776788437000,
-            "percent": 93
+            "percent": 93.1
           },
           {
             "name": "Découvrez la carte Baguette divine",
@@ -59084,7 +59084,7 @@
             "earned": true,
             "groupId": "0",
             "date": 1776863804000,
-            "percent": 59.1
+            "percent": 59.2
           },
           {
             "name": "Ail",
@@ -59114,7 +59114,7 @@
             "earned": true,
             "groupId": "0",
             "date": 1776791870000,
-            "percent": 74.7
+            "percent": 74.8
           },
           {
             "name": "Ailes d'ébène",
@@ -59314,7 +59314,7 @@
             "earned": true,
             "groupId": "0",
             "date": 1776789584000,
-            "percent": 86.5
+            "percent": 86.6
           },
           {
             "name": "Découvrez la carte Boucle du tonnerre",
@@ -59454,7 +59454,7 @@
             "earned": true,
             "groupId": "0",
             "date": 1792941768000,
-            "percent": 36.5
+            "percent": 36.6
           },
           {
             "name": "Giovanna",
@@ -59604,7 +59604,7 @@
             "earned": true,
             "groupId": "0",
             "date": 1776791870000,
-            "percent": 75
+            "percent": 75.1
           },
           {
             "name": "Découvrez la carte La Borra",
@@ -60064,7 +60064,7 @@
             "earned": true,
             "groupId": "0",
             "date": 1776937068000,
-            "percent": 59.6
+            "percent": 59.7
           },
           {
             "name": "Gemme Écho",
@@ -60414,7 +60414,7 @@
             "earned": true,
             "groupId": "1",
             "date": 1797450522000,
-            "percent": 1.9
+            "percent": 2
           },
           {
             "name": "Tome léger",
@@ -60444,7 +60444,7 @@
             "earned": true,
             "groupId": "1",
             "date": 1797450522000,
-            "percent": 2.2
+            "percent": 2.3
           },
           {
             "name": "Candella",
@@ -60454,7 +60454,7 @@
             "earned": true,
             "groupId": "1",
             "date": 1797450522000,
-            "percent": 2.4
+            "percent": 2.5
           },
           {
             "name": "Candélabrador",
@@ -60464,7 +60464,7 @@
             "earned": true,
             "groupId": "1",
             "date": 1797450522000,
-            "percent": 2.3
+            "percent": 2.4
           },
           {
             "name": "Couronne de cristal",
@@ -60502,7 +60502,7 @@
             "earned": true,
             "groupId": "1",
             "date": 1797450522000,
-            "percent": 1.2
+            "percent": 1.3
           },
           {
             "name": "Épinarameau",
@@ -60532,7 +60532,7 @@
             "earned": true,
             "groupId": "1",
             "date": 1797450522000,
-            "percent": 2.3
+            "percent": 2.4
           },
           {
             "name": "Vortex",
@@ -60562,7 +60562,7 @@
             "earned": true,
             "groupId": "1",
             "date": 1797450522000,
-            "percent": 2.4
+            "percent": 2.5
           },
           {
             "name": "Feuille de trèfle",
@@ -60582,7 +60582,7 @@
             "earned": true,
             "groupId": "1",
             "date": 1797450522000,
-            "percent": 2.1
+            "percent": 2.2
           },
           {
             "name": "Avidité",
@@ -60592,7 +60592,7 @@
             "earned": true,
             "groupId": "1",
             "date": 1797450522000,
-            "percent": 2.5
+            "percent": 2.6
           },
           {
             "name": "Boutique de niveau 2",
@@ -60602,7 +60602,7 @@
             "earned": true,
             "groupId": "1",
             "date": 1797450522000,
-            "percent": 2.1
+            "percent": 2.2
           },
           {
             "name": "Boutique de niveau 3",
@@ -60612,7 +60612,7 @@
             "earned": true,
             "groupId": "1",
             "date": 1797450522000,
-            "percent": 1.6
+            "percent": 1.7
           },
           {
             "name": "Mercenaire",
@@ -60622,7 +60622,7 @@
             "earned": true,
             "groupId": "1",
             "date": 1797450522000,
-            "percent": 2.6
+            "percent": 2.7
           },
           {
             "name": "Boutique de poulets",
@@ -60632,7 +60632,7 @@
             "earned": true,
             "groupId": "1",
             "date": 1797450522000,
-            "percent": 2.6
+            "percent": 2.7
           },
           {
             "name": "Table de duplication",
@@ -60642,7 +60642,7 @@
             "earned": true,
             "groupId": "1",
             "date": 1797450522000,
-            "percent": 2.5
+            "percent": 2.6
           },
           {
             "name": "Table d'offrande de Mana",
@@ -60662,7 +60662,7 @@
             "earned": true,
             "groupId": "2",
             "date": 1797450521000,
-            "percent": 0.9
+            "percent": 1
           },
           {
             "name": "Septième trompette",
@@ -60682,7 +60682,7 @@
             "earned": true,
             "groupId": "2",
             "date": 1797450522000,
-            "percent": 0.9
+            "percent": 1
           },
           {
             "name": "Débloque Tappo",
@@ -60858,7 +60858,7 @@
             "earned": true,
             "groupId": "2",
             "date": 1797450522000,
-            "percent": 2.5
+            "percent": 2.6
           }
         ],
         "steamGroups": [
@@ -60971,7 +60971,7 @@
           "steamState": "none"
         }
       },
-      "rating": 0,
+      "rating": 5,
       "pros": [],
       "cons": [],
       "comment": "",
@@ -60983,7 +60983,7 @@
             "iconEarned": "https://shared.fastly.steamstatic.com/community_assets/images/apps/1672810/87290eaf48305d89ea5a088a35432eba88092368.jpg",
             "iconLocked": "https://shared.fastly.steamstatic.com/community_assets/images/apps/1672810/574abb680eeb248530fcfa74c396d8debdcbfaf4.jpg",
             "earned": false,
-            "percent": 10.5
+            "percent": 10.4
           },
           {
             "name": "Modifiée à bloc",
@@ -61051,7 +61051,7 @@
             "iconEarned": "https://shared.fastly.steamstatic.com/community_assets/images/apps/1672810/f31edf72e9c77e7c297763f5f6e00e12aa42a806.jpg",
             "iconLocked": "https://shared.fastly.steamstatic.com/community_assets/images/apps/1672810/756c633be434fc154cf5e19272afc0ff559e08d1.jpg",
             "earned": false,
-            "percent": 23.7
+            "percent": 23.6
           },
           {
             "name": "Forme optimale",
@@ -61111,7 +61111,7 @@
             "iconLocked": "https://shared.fastly.steamstatic.com/community_assets/images/apps/1672810/4d89d636eed9b27d5e237aff8c9da8c170ea85b1.jpg",
             "earned": true,
             "date": 1795945308000,
-            "percent": 41.6
+            "percent": 41.5
           },
           {
             "name": "Le Souffle",
@@ -61165,7 +61165,7 @@
             "iconLocked": "https://shared.fastly.steamstatic.com/community_assets/images/apps/1672810/44ccc9cb6a309250b38b2396c7a1febb9da2b81c.jpg",
             "earned": true,
             "date": 1793130153000,
-            "percent": 64
+            "percent": 63.9
           },
           {
             "name": "Surcharge de modificateurs",
@@ -61217,7 +61217,7 @@
             "iconLocked": "https://shared.fastly.steamstatic.com/community_assets/images/apps/1672810/aa75ab22606b93feaf6680e934e4a6929ce7c2eb.jpg",
             "earned": true,
             "date": 1793311059000,
-            "percent": 42.4
+            "percent": 42.3
           },
           {
             "name": "Honte à toi",
@@ -61242,7 +61242,7 @@
             "iconEarned": "https://shared.fastly.steamstatic.com/community_assets/images/apps/1672810/70623ee3d390b337c8fd8c52e512c4616335d967.jpg",
             "iconLocked": "https://shared.fastly.steamstatic.com/community_assets/images/apps/1672810/8f2ba4114e9e000d40474bbde639a91dc1267d16.jpg",
             "earned": false,
-            "percent": 25.6
+            "percent": 25.5
           },
           {
             "name": "Toque, la prochaine fois ?",
@@ -61287,7 +61287,7 @@
             "iconLocked": "https://shared.fastly.steamstatic.com/community_assets/images/apps/1672810/901df151dcb17245c52c8fb4e4096d9ca6c52ed0.jpg",
             "earned": true,
             "date": 1794839737000,
-            "percent": 47.5
+            "percent": 47.4
           },
           {
             "name": "Vitesse",
@@ -61691,7 +61691,7 @@
             "iconLocked": "https://shared.fastly.steamstatic.com/community_assets/images/apps/2742830/6226886f8aa18c3789fd0ce061cafe10acf919a3.jpg",
             "earned": false,
             "groupId": "0",
-            "percent": 33.7
+            "percent": 33.6
           },
           {
             "name": "Trône d'or",
@@ -61709,7 +61709,7 @@
             "iconLocked": "https://shared.fastly.steamstatic.com/community_assets/images/apps/2742830/804998ce5e9c230dca34fa5f04fdbc15d60ba1c6.jpg",
             "earned": false,
             "groupId": "0",
-            "percent": 24.3
+            "percent": 24.2
           },
           {
             "name": "Myco-héros",
@@ -61727,7 +61727,7 @@
             "iconLocked": "https://shared.fastly.steamstatic.com/community_assets/images/apps/2742830/dcee0778b292c4e77ee2c50b33775aba2bae30be.jpg",
             "earned": false,
             "groupId": "0",
-            "percent": 21.6
+            "percent": 21.5
           },
           {
             "name": "Abomination démoniaque",
@@ -62193,7 +62193,7 @@
             "iconLocked": "https://shared.fastly.steamstatic.com/community_assets/images/apps/2742830/4a8c7356da139b5bc15488362a6266dc14747bc5.jpg",
             "earned": false,
             "groupId": "1",
-            "percent": 5.9
+            "percent": 5.8
           },
           {
             "name": "Âme du printemps",
@@ -62211,7 +62211,7 @@
             "iconLocked": "https://shared.fastly.steamstatic.com/community_assets/images/apps/2742830/837d7e27e830c825b6f54d6e76d277c6abd05f7b.jpg",
             "earned": false,
             "groupId": "1",
-            "percent": 16.5
+            "percent": 16.4
           },
           {
             "name": "Âme de la fin verdoyante",
@@ -62229,7 +62229,7 @@
             "iconLocked": "https://shared.fastly.steamstatic.com/community_assets/images/apps/2742830/c200a2b72757be837a8428ab8ae50be12bb25fe4.jpg",
             "earned": false,
             "groupId": "2",
-            "percent": 33.9
+            "percent": 34
           },
           {
             "name": "Ténèbres incarnées",
@@ -63275,7 +63275,7 @@
             "iconEarned": "https://shared.fastly.steamstatic.com/community_assets/images/apps/1295660/b7dcf3254fec40e03c17320605cbd45cf8e84215.jpg",
             "iconLocked": "https://shared.fastly.steamstatic.com/community_assets/images/apps/1295660/824d93ec0bc6d7e0df2b76aed22f0a1edc0dd11a.jpg",
             "earned": false,
-            "percent": 0.7
+            "percent": 0.8
           },
           {
             "name": "En voiture Simón",
@@ -63684,7 +63684,7 @@
             "type": "silver",
             "hidden": false,
             "earned": false,
-            "percent": 10.3,
+            "percent": 10.2,
             "groupId": "default"
           },
           {
@@ -66201,7 +66201,7 @@
             "type": "bronze",
             "hidden": true,
             "earned": true,
-            "percent": 18.5,
+            "percent": 18.6,
             "date": 1685030269000,
             "groupId": "009"
           },
@@ -67631,8 +67631,8 @@
           "name": "Emilae Lord",
           "title": "Noirceur infinie",
           "world": "Louisoix [Chaos]",
-          "portrait": "https://img2.finalfantasyxiv.com/f/1b69df7ce6e735bbfd3774425aac0ccc_0a122616f3718d3f45cab10fd8fc1604fl0.jpg?1798412744",
-          "avatar": "https://img2.finalfantasyxiv.com/f/1b69df7ce6e735bbfd3774425aac0ccc_0a122616f3718d3f45cab10fd8fc1604fc0.jpg?1798412744",
+          "portrait": "https://img2.finalfantasyxiv.com/f/1b69df7ce6e735bbfd3774425aac0ccc_0a122616f3718d3f45cab10fd8fc1604fl0.jpg?1798455944",
+          "avatar": "https://img2.finalfantasyxiv.com/f/1b69df7ce6e735bbfd3774425aac0ccc_0a122616f3718d3f45cab10fd8fc1604fc0.jpg?1798455944",
           "activeJobIcon": "https://lds-img.finalfantasyxiv.com/h/C/WojNTqMJ_Ye1twvkIhw825zc20.png",
           "activeJobNameImg": "https://lds-img.finalfantasyxiv.com/h/L/7RoMigAFXHGrlDzOlxt6rqgOjU.png",
           "activeJobLevel": 97,
@@ -100004,7 +100004,7 @@
           "level": 40,
           "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjM1LjUgLTkzMC41IDk0MS45IDEwOTQuOSI+PGcgdHJhbnNmb3JtPSJzY2FsZSgxLC0xKSI+PHBhdGggZD0iTTcyOSAzMzUgcTMgMTEgNCAyMyBxMSAxMSAxIDIzIHEtMiA5NyAtNjYgMTYxIHEtNjQgNjQgLTE2MCA2NiBxLTk2IC0yIC0xNjAgLTY2IHEtNjUgLTY0IC02NyAtMTYxIHEyIC05NiA2NyAtMTYwIHE2NCAtNjUgMTYwIC02NyBxNjUgMSAxMTYgMzMgcTUyIDMyIDgyIDg1IHEtMTcgLTI0IC00MyAtMzggcS0yNiAtMTQgLTU4IC0xNCBxLTUzIDEgLTg4IDM3IHEtMzYgMzUgLTM3IDg4IHExIDUzIDM3IDg4IHEzNSAzNiA4OCAzNyBxNTMgLTEgODggLTM3IHEzNiAtMzUgMzcgLTg4IHEwIC0yIDAgLTUgcTAgLTMgLTEgLTUgbDAgMCBaTTM2NCA2ODcgcTEzMyA1OCAyNjEgMTQgcTEyOCAtNDUgMTkxIC0xNzMgcTU3IC0xMzEgMTAgLTI1NyBxLTQ3IC0xMjcgLTE3NyAtMTkyIHEtMTMzIC01OCAtMjYxIC0xNCBxLTEyOCA0NCAtMTkxIDE3MiBxLTU3IDEzMSAtMTAgMjU4IHE0NyAxMjcgMTc3IDE5MiBsMCAwIFpNOTEyIDMzMiBxMTUgMTQ5IC02OSAyNjUgcS04MyAxMTcgLTIzMSAxNTkgcS0yIDYgLTEgNiBxMiAwIDIgMCBxNTEgNDIgNTAgNzMgcS0xIDMxIC01IDMzIHEtMTUgMTIgLTIwIDQgcS02IC04IC02IC0xMCBxLTExIC0zNSAtNDYgLTUzIHEtMzUgLTE3IC00MCAtMTcgcS05NiAtMTEgLTE0NyAtMjcgcS01MSAtMTYgLTUxIC0xOCBsLTUyIC0zMCBxLTIgLTEgLTQgLTIgcS0yIC0xIC0xIC0xIHEtNzcgLTQ0IC0xMjggLTExNiBxLTUwIC03MyAtNjIgLTE2NSBxLTE1IC0xNDcgNjggLTI2MyBxODMgLTExNiAyMjkgLTE1OSBxMyAtNyAyIC04IHEtMiAwIC0yIDAgcS01MSAtNDIgLTUwIC03MyBxMSAtMzEgNSAtMzMgcTE1IC0xMSAyMSAtMyBxNSA4IDUgMTAgcTExIDM1IDQ2IDUyIHEzNSAxNyA0MCAxNyBxOTUgMTEgMTQ2IDI3IHE1MSAxNiA1MiAxOCBsNTcgMzIgcTAgMCAwIDAgcS0xIDAgLTEgLTEgcTc4IDQ1IDEzMCAxMTggcTUxIDczIDYzIDE2NSBsMCAwIFoiIGZpbGw9IiNFOEI4NEQiLz48L2c+PC9zdmc+"
         },
-        "updatedAt": "2026-12-27T23:26:26.483Z"
+        "updatedAt": "2026-12-28T11:25:03.103Z"
       },
       "studios": [
         {
@@ -100112,7 +100112,7 @@
             "iconEarned": "https://shared.fastly.steamstatic.com/community_assets/images/apps/2075800/b589d5bc5023196fef0ad002cfa50e7f86bf49b8.jpg",
             "iconLocked": "https://shared.fastly.steamstatic.com/community_assets/images/apps/2075800/e02d1d601127d56a0ec78641f5871de6f31dc097.jpg",
             "earned": false,
-            "percent": 24.8
+            "percent": 24.7
           },
           {
             "name": "Code vestimentaire",
@@ -100189,7 +100189,7 @@
             "iconEarned": "https://shared.fastly.steamstatic.com/community_assets/images/apps/2075800/0e3b3c2e15376d20118e79359bd4ceb191fd2308.jpg",
             "iconLocked": "https://shared.fastly.steamstatic.com/community_assets/images/apps/2075800/fe717121ff291e2499db4893071f0fda574a5f32.jpg",
             "earned": false,
-            "percent": 50.2
+            "percent": 50.1
           },
           {
             "name": "Ça fait passer le temps",
@@ -100247,7 +100247,7 @@
             "iconEarned": "https://shared.fastly.steamstatic.com/community_assets/images/apps/2075800/c3a875bbeeda839529efc2c4513a8beceed05d0f.jpg",
             "iconLocked": "https://shared.fastly.steamstatic.com/community_assets/images/apps/2075800/de939444e4610da3a0acfe2c6fac29060e16ae85.jpg",
             "earned": false,
-            "percent": 33.3
+            "percent": 33.2
           },
           {
             "name": "À ton service",
@@ -100255,7 +100255,7 @@
             "iconEarned": "https://shared.fastly.steamstatic.com/community_assets/images/apps/2075800/7f41243fa93fccd9a645fd3b52ea27b66da764b0.jpg",
             "iconLocked": "https://shared.fastly.steamstatic.com/community_assets/images/apps/2075800/5b9145842ee1bfbf02638df85df1335e19b98dc4.jpg",
             "earned": false,
-            "percent": 31.7
+            "percent": 31.6
           },
           {
             "name": "Amitié de longue date",
@@ -100296,7 +100296,7 @@
             "iconEarned": "https://shared.fastly.steamstatic.com/community_assets/images/apps/2075800/32f57cf64caa9323b5d56bcd412e699de4c1fdf8.jpg",
             "iconLocked": "https://shared.fastly.steamstatic.com/community_assets/images/apps/2075800/14004081b8fc139f97110e8a53767a83fa28f3f5.jpg",
             "earned": false,
-            "percent": 27.3
+            "percent": 27.2
           },
           {
             "name": "Comme les trois doigts de la main",
@@ -100408,7 +100408,7 @@
             "iconEarned": "https://shared.fastly.steamstatic.com/community_assets/images/apps/2075800/771c68083b62dc37dc4e827efc1b750e69493afd.jpg",
             "iconLocked": "https://shared.fastly.steamstatic.com/community_assets/images/apps/2075800/ecdb2fc6ba115cd015d4b7551c725ec7a7821cfe.jpg",
             "earned": false,
-            "percent": 25.7
+            "percent": 25.6
           },
           {
             "name": "En service",
@@ -100508,7 +100508,7 @@
             "iconEarned": "https://shared.fastly.steamstatic.com/community_assets/images/apps/2075800/21f608d8835632e19d33e0b2d007850c32311cd9.jpg",
             "iconLocked": "https://shared.fastly.steamstatic.com/community_assets/images/apps/2075800/e61fea09279a96622476f83760a94b69ab8509b0.jpg",
             "earned": false,
-            "percent": 7.2
+            "percent": 7.1
           },
           {
             "name": "Touche personnelle",
@@ -100806,7 +100806,7 @@
             "iconLocked": "https://shared.fastly.steamstatic.com/community_assets/images/apps/686060/5a5adaea38b618c989e55f9fcd1ed15418460a55.jpg",
             "earned": false,
             "groupId": "0",
-            "percent": 29.5
+            "percent": 29.4
           },
           {
             "name": "Puits de gravité",
@@ -100833,7 +100833,7 @@
             "iconLocked": "https://shared.fastly.steamstatic.com/community_assets/images/apps/686060/e5a8deaf9691b6dac7754dcdad47ae5a57ba8264.jpg",
             "earned": false,
             "groupId": "0",
-            "percent": 16.1
+            "percent": 16
           },
           {
             "name": "Suicide Squad",
@@ -100888,7 +100888,7 @@
             "earned": true,
             "groupId": "0",
             "date": 1791885456000,
-            "percent": 42.9
+            "percent": 42.8
           },
           {
             "name": "Voie des Pugilistes",
@@ -101059,7 +101059,7 @@
             "iconLocked": "https://shared.fastly.steamstatic.com/community_assets/images/apps/686060/32b14316f2d271ba14cfda16654f0267acb5c87d.jpg",
             "earned": false,
             "groupId": "0",
-            "percent": 10.8
+            "percent": 10.7
           },
           {
             "name": "Âme de Tank",
@@ -101068,7 +101068,7 @@
             "iconLocked": "https://shared.fastly.steamstatic.com/community_assets/images/apps/686060/722b66973e1174c8edf3382b2898575b092ba5ba.jpg",
             "earned": false,
             "groupId": "0",
-            "percent": 14.4
+            "percent": 14.3
           },
           {
             "name": "Âme d'Occultiste",
@@ -101221,7 +101221,7 @@
             "iconLocked": "https://shared.fastly.steamstatic.com/community_assets/images/apps/686060/0985bd41726bfdae892f297cb7b2e7c3f243a548.jpg",
             "earned": false,
             "groupId": "0",
-            "percent": 7.2
+            "percent": 7.1
           },
           {
             "name": "Bô",
@@ -101437,7 +101437,7 @@
             "iconLocked": "https://shared.fastly.steamstatic.com/community_assets/images/apps/686060/9281d9856caea1d63c6392d1aa96bd08b5b8be60.jpg",
             "earned": false,
             "groupId": "0",
-            "percent": 13.7
+            "percent": 13.6
           },
           {
             "name": "Chapeau araignée",
@@ -101446,7 +101446,7 @@
             "iconLocked": "https://shared.fastly.steamstatic.com/community_assets/images/apps/686060/817e9bbff16c541d79d38bd33207fec2796ffb6b.jpg",
             "earned": false,
             "groupId": "0",
-            "percent": 14.7
+            "percent": 14.6
           },
           {
             "name": "Chapeau en papier d'alu",
@@ -101536,7 +101536,7 @@
             "iconLocked": "https://shared.fastly.steamstatic.com/community_assets/images/apps/686060/c70d8f1126d13a6f83766028842409afeb96341a.jpg",
             "earned": false,
             "groupId": "0",
-            "percent": 6.2
+            "percent": 6.1
           },
           {
             "name": "Larmes de sage",
@@ -102231,7 +102231,7 @@
             "earned": true,
             "groupId": "0",
             "date": 1788684570000,
-            "percent": 64.6
+            "percent": 64.5
           },
           {
             "name": "Le Cimetière",
@@ -102416,7 +102416,7 @@
             "iconLocked": "https://shared.fastly.steamstatic.com/community_assets/images/apps/686060/57e16805a3ad389c072d2f59627d8ebe0b0368d1.jpg",
             "earned": false,
             "groupId": "0",
-            "percent": 18
+            "percent": 17.9
           },
           {
             "name": "Sombréclat",
@@ -102425,7 +102425,7 @@
             "iconLocked": "https://shared.fastly.steamstatic.com/community_assets/images/apps/686060/bd3d2cf7867a13c62dda752d9060051d1105548f.jpg",
             "earned": false,
             "groupId": "0",
-            "percent": 18.3
+            "percent": 18.2
           },
           {
             "name": "Collier de Pyrophina",
@@ -102480,7 +102480,7 @@
             "earned": true,
             "groupId": "0",
             "date": 1788681790000,
-            "percent": 79.1
+            "percent": 79
           },
           {
             "name": "Amélioration de rangement 2",
@@ -102498,7 +102498,7 @@
             "iconLocked": "https://shared.fastly.steamstatic.com/community_assets/images/apps/686060/4ce5134c55a8f838fb0afd375cf549203a5e5c7b.jpg",
             "earned": false,
             "groupId": "0",
-            "percent": 24.5
+            "percent": 24.4
           },
           {
             "name": "Amélioration de rangement 4",
@@ -102608,7 +102608,7 @@
             "earned": true,
             "groupId": "0",
             "date": 1778340827000,
-            "percent": 84.2
+            "percent": 84.1
           },
           {
             "name": "Amélioration de maison 2",
@@ -102836,7 +102836,7 @@
             "iconLocked": "https://shared.fastly.steamstatic.com/community_assets/images/apps/686060/ebc7d96804c8590e28ba88ffcde908e5108c93a9.jpg",
             "earned": false,
             "groupId": "0",
-            "percent": 6.5
+            "percent": 6.4
           },
           {
             "name": "Amélioration de rangement de croquettes 10",
@@ -103763,7 +103763,7 @@
           "platinumIcon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR44616_00/02757d0a-b930-4166-956d-3d69848f7502.png"
         }
       },
-      "rating": 0,
+      "rating": 5,
       "pros": [],
       "cons": [],
       "comment": "",
@@ -103776,7 +103776,7 @@
             "iconLocked": "https://shared.fastly.steamstatic.com/community_assets/images/apps/2694490/f1656262d7a0ab54415753c2c4532496db2e9da2.jpg",
             "earned": true,
             "date": 1797098058000,
-            "percent": 31.8
+            "percent": 32.1
           },
           {
             "name": "Le Roi des Fariduns",
@@ -103785,7 +103785,7 @@
             "iconLocked": "https://shared.fastly.steamstatic.com/community_assets/images/apps/2694490/30560d286d23124e1aea7ba88fb4f5859cdc2c45.jpg",
             "earned": true,
             "date": 1797185340000,
-            "percent": 23.6
+            "percent": 23.8
           },
           {
             "name": "Le Thaumaturge royal",
@@ -103794,7 +103794,7 @@
             "iconLocked": "https://shared.fastly.steamstatic.com/community_assets/images/apps/2694490/ff009671f5187735c084cd6a65257444d38022e1.jpg",
             "earned": true,
             "date": 1797375309000,
-            "percent": 19.2
+            "percent": 19.4
           },
           {
             "name": "La Voie du Chef tribal",
@@ -103803,7 +103803,7 @@
             "iconLocked": "https://shared.fastly.steamstatic.com/community_assets/images/apps/2694490/d24aa0b2681ca7eafce67df01be0a699eda8abf5.jpg",
             "earned": true,
             "date": 1797770483000,
-            "percent": 16.3
+            "percent": 16.5
           },
           {
             "name": "Le Sauveur",
@@ -103811,7 +103811,7 @@
             "iconEarned": "https://shared.fastly.steamstatic.com/community_assets/images/apps/2694490/1b01206f298b859e8b06158190d17bd7abf5a7b3.jpg",
             "iconLocked": "https://shared.fastly.steamstatic.com/community_assets/images/apps/2694490/6924df6d1c3393c802877a7c8f1086f935665da5.jpg",
             "earned": false,
-            "percent": 14.2
+            "percent": 14.4
           },
           {
             "name": "La Bête",
@@ -103819,7 +103819,7 @@
             "iconEarned": "https://shared.fastly.steamstatic.com/community_assets/images/apps/2694490/d6b900f813259645bac93705a5c4e7c347e213c3.jpg",
             "iconLocked": "https://shared.fastly.steamstatic.com/community_assets/images/apps/2694490/8a071360734639be37b25269c70789f42a528d66.jpg",
             "earned": false,
-            "percent": 13.5
+            "percent": 13.7
           },
           {
             "name": "L'Ascendant",
@@ -103828,7 +103828,7 @@
             "iconLocked": "https://shared.fastly.steamstatic.com/community_assets/images/apps/2694490/ba5fd0b395c147803cc822d18932afeb295f6d02.jpg",
             "earned": true,
             "date": 1797150790000,
-            "percent": 25.8
+            "percent": 26.1
           },
           {
             "name": "Transcendance",
@@ -103837,7 +103837,7 @@
             "iconLocked": "https://shared.fastly.steamstatic.com/community_assets/images/apps/2694490/81f9ce4e427aaef1c2a7d079fcf42b64b91fd804.jpg",
             "earned": true,
             "date": 1797257877000,
-            "percent": 20.2
+            "percent": 20.4
           },
           {
             "name": "Potentiel illimité",
@@ -103845,7 +103845,7 @@
             "iconEarned": "https://shared.fastly.steamstatic.com/community_assets/images/apps/2694490/9f6cfb7928c06922af88bde0542f468b4cfc4e09.jpg",
             "iconLocked": "https://shared.fastly.steamstatic.com/community_assets/images/apps/2694490/cfd3dc9fbdb0cea92e23311aea78d59622f801d2.jpg",
             "earned": false,
-            "percent": 9.6
+            "percent": 9.7
           },
           {
             "name": "Chaos Contrôlé",
@@ -103853,7 +103853,7 @@
             "iconEarned": "https://shared.fastly.steamstatic.com/community_assets/images/apps/2694490/1c6196350f12e26cfbcb9b9bdad6df784ed2509b.jpg",
             "iconLocked": "https://shared.fastly.steamstatic.com/community_assets/images/apps/2694490/c4331557d247804f7b523a1ae9856aa060d35c14.jpg",
             "earned": false,
-            "percent": 3.6
+            "percent": 3.7
           },
           {
             "name": "Coup du sort",
@@ -103861,7 +103861,7 @@
             "iconEarned": "https://shared.fastly.steamstatic.com/community_assets/images/apps/2694490/fbde185303423756f45a52838a065f73cada4700.jpg",
             "iconLocked": "https://shared.fastly.steamstatic.com/community_assets/images/apps/2694490/7c6617ed087dd7b14446ae5309c439bc745cca4b.jpg",
             "earned": false,
-            "percent": 4.7
+            "percent": 4.8
           },
           {
             "name": "Le Crâne innommé",
@@ -103870,7 +103870,7 @@
             "iconLocked": "https://shared.fastly.steamstatic.com/community_assets/images/apps/2694490/d7ac6c2191b768b80c6dd678231429c8906879aa.jpg",
             "earned": true,
             "date": 1797072965000,
-            "percent": 32.9
+            "percent": 33.2
           },
           {
             "name": "Le Crâne azak",
@@ -103879,7 +103879,7 @@
             "iconLocked": "https://shared.fastly.steamstatic.com/community_assets/images/apps/2694490/011b4eed68a171ce62a3c868a3a26c224f032a69.jpg",
             "earned": true,
             "date": 1797376592000,
-            "percent": 20.2
+            "percent": 20.3
           },
           {
             "name": "Le Crâne du Templier",
@@ -103887,7 +103887,7 @@
             "iconEarned": "https://shared.fastly.steamstatic.com/community_assets/images/apps/2694490/afd0d475991e3e7108f3236464bd442b32383fae.jpg",
             "iconLocked": "https://shared.fastly.steamstatic.com/community_assets/images/apps/2694490/03e9cff52d22ba88ff67ae8e115c7bf0607ec2c5.jpg",
             "earned": false,
-            "percent": 14.3
+            "percent": 14.5
           },
           {
             "name": "Au Cœur de l'Abysse",
@@ -103896,7 +103896,7 @@
             "iconLocked": "https://shared.fastly.steamstatic.com/community_assets/images/apps/2694490/f3750b33485bd63382921bf7cec284ef18149db4.jpg",
             "earned": true,
             "date": 1797156661000,
-            "percent": 24.7
+            "percent": 24.9
           },
           {
             "name": "Archéologue",
@@ -103905,7 +103905,7 @@
             "iconLocked": "https://shared.fastly.steamstatic.com/community_assets/images/apps/2694490/5700d7217e59c6751d162899e4a842e3b8540c7f.jpg",
             "earned": true,
             "date": 1797493766000,
-            "percent": 7.6
+            "percent": 7.8
           },
           {
             "name": "Entrée forcée",
@@ -103914,7 +103914,7 @@
             "iconLocked": "https://shared.fastly.steamstatic.com/community_assets/images/apps/2694490/8b619465d6b2c2add51e767770edf9e50c036972.jpg",
             "earned": true,
             "date": 1797768072000,
-            "percent": 13.7
+            "percent": 13.8
           },
           {
             "name": "Aventurier",
@@ -103922,7 +103922,7 @@
             "iconEarned": "https://shared.fastly.steamstatic.com/community_assets/images/apps/2694490/104acde2bd15f8d1a3f0d4fe9375557ab3b483be.jpg",
             "iconLocked": "https://shared.fastly.steamstatic.com/community_assets/images/apps/2694490/513c01c3f65d681a0b8bd466b60124e80e117193.jpg",
             "earned": false,
-            "percent": 9.8
+            "percent": 9.9
           },
           {
             "name": "Compagnon",
@@ -103930,7 +103930,7 @@
             "iconEarned": "https://shared.fastly.steamstatic.com/community_assets/images/apps/2694490/1f2b51ae2a90896ec8180643054526bee0226c9a.jpg",
             "iconLocked": "https://shared.fastly.steamstatic.com/community_assets/images/apps/2694490/f4cc93d44aad2fa2b9a57a73710efc51fa4eeade.jpg",
             "earned": false,
-            "percent": 8
+            "percent": 8.1
           },
           {
             "name": "Pionnier",
@@ -103938,7 +103938,7 @@
             "iconEarned": "https://shared.fastly.steamstatic.com/community_assets/images/apps/2694490/7692c8e357444d755f47e11f43263442b09f38f0.jpg",
             "iconLocked": "https://shared.fastly.steamstatic.com/community_assets/images/apps/2694490/1364a6b7c2bb9a06a767c44109a11db548004c6c.jpg",
             "earned": false,
-            "percent": 7.9
+            "percent": 8
           },
           {
             "name": "Maître de l'Atlas",
@@ -103946,7 +103946,7 @@
             "iconEarned": "https://shared.fastly.steamstatic.com/community_assets/images/apps/2694490/1068260fe0c81c82f8e0cb912d3e6056aebb4800.jpg",
             "iconLocked": "https://shared.fastly.steamstatic.com/community_assets/images/apps/2694490/fc9f9e2195e0fc2a5bb8c22c87e8002a7b0a39a7.jpg",
             "earned": false,
-            "percent": 5.1
+            "percent": 5.2
           },
           {
             "name": "Libérateur",
@@ -103954,7 +103954,7 @@
             "iconEarned": "https://shared.fastly.steamstatic.com/community_assets/images/apps/2694490/4a13646463cedac7466a0cc7095165c54b396631.jpg",
             "iconLocked": "https://shared.fastly.steamstatic.com/community_assets/images/apps/2694490/21f151c0d76f533210c2dc85c0deecb51c1de928.jpg",
             "earned": false,
-            "percent": 4.9
+            "percent": 5
           },
           {
             "name": "Collectionneur illustre",
@@ -103963,7 +103963,7 @@
             "iconLocked": "https://shared.fastly.steamstatic.com/community_assets/images/apps/2694490/262a427cdb3a433851f0e8d725efcdceab271ae4.jpg",
             "earned": true,
             "date": 1797775036000,
-            "percent": 18.5
+            "percent": 18.7
           },
           {
             "name": "Millionaire",
@@ -103971,7 +103971,7 @@
             "iconEarned": "https://shared.fastly.steamstatic.com/community_assets/images/apps/2694490/a9f2ee3a1eff8920f7d0e188facf0c2dbb381597.jpg",
             "iconLocked": "https://shared.fastly.steamstatic.com/community_assets/images/apps/2694490/fae6a8ebbb9611b19c17f36128e37777ba946290.jpg",
             "earned": false,
-            "percent": 8.6
+            "percent": 8.7
           },
           {
             "name": "Chasseur de trésors",
@@ -103980,7 +103980,7 @@
             "iconLocked": "https://shared.fastly.steamstatic.com/community_assets/images/apps/2694490/c6640c31a42868fb668a500ba4073db8b90b56e7.jpg",
             "earned": true,
             "date": 1797184648000,
-            "percent": 22
+            "percent": 22.2
           }
         ],
         "psn": [
@@ -104003,7 +104003,7 @@
             "type": "silver",
             "hidden": false,
             "earned": true,
-            "percent": 22.7,
+            "percent": 22.9,
             "date": 1797201348000,
             "groupId": "default"
           },
@@ -104015,7 +104015,7 @@
             "type": "silver",
             "hidden": false,
             "earned": false,
-            "percent": 16.7,
+            "percent": 16.9,
             "groupId": "default"
           },
           {
@@ -104026,7 +104026,7 @@
             "type": "silver",
             "hidden": false,
             "earned": false,
-            "percent": 13.1,
+            "percent": 13.3,
             "groupId": "default"
           },
           {
@@ -104037,7 +104037,7 @@
             "type": "silver",
             "hidden": false,
             "earned": false,
-            "percent": 10.4,
+            "percent": 10.6,
             "groupId": "default"
           },
           {
@@ -104048,7 +104048,7 @@
             "type": "silver",
             "hidden": false,
             "earned": false,
-            "percent": 9.7,
+            "percent": 9.8,
             "groupId": "default"
           },
           {
@@ -104059,7 +104059,7 @@
             "type": "bronze",
             "hidden": false,
             "earned": true,
-            "percent": 26.1,
+            "percent": 26.3,
             "date": 1797201348000,
             "groupId": "default"
           },
@@ -104071,7 +104071,7 @@
             "type": "silver",
             "hidden": false,
             "earned": false,
-            "percent": 18,
+            "percent": 18.2,
             "groupId": "default"
           },
           {
@@ -104082,7 +104082,7 @@
             "type": "silver",
             "hidden": false,
             "earned": false,
-            "percent": 5.6,
+            "percent": 5.7,
             "groupId": "default"
           },
           {
@@ -104093,7 +104093,7 @@
             "type": "gold",
             "hidden": false,
             "earned": false,
-            "percent": 1.9,
+            "percent": 2,
             "groupId": "default"
           },
           {
@@ -104104,7 +104104,7 @@
             "type": "gold",
             "hidden": false,
             "earned": false,
-            "percent": 2.3,
+            "percent": 2.4,
             "groupId": "default"
           },
           {
@@ -104127,7 +104127,7 @@
             "type": "bronze",
             "hidden": false,
             "earned": false,
-            "percent": 17.8,
+            "percent": 18,
             "groupId": "default"
           },
           {
@@ -104138,7 +104138,7 @@
             "type": "bronze",
             "hidden": false,
             "earned": false,
-            "percent": 10.9,
+            "percent": 11,
             "groupId": "default"
           },
           {
@@ -104149,7 +104149,7 @@
             "type": "bronze",
             "hidden": false,
             "earned": true,
-            "percent": 25,
+            "percent": 25.1,
             "date": 1797201348000,
             "groupId": "default"
           },
@@ -104161,7 +104161,7 @@
             "type": "bronze",
             "hidden": false,
             "earned": false,
-            "percent": 8,
+            "percent": 8.1,
             "groupId": "default"
           },
           {
@@ -104172,7 +104172,7 @@
             "type": "bronze",
             "hidden": false,
             "earned": false,
-            "percent": 10.9,
+            "percent": 11.1,
             "groupId": "default"
           },
           {
@@ -104183,7 +104183,7 @@
             "type": "bronze",
             "hidden": false,
             "earned": false,
-            "percent": 6.3,
+            "percent": 6.4,
             "groupId": "default"
           },
           {
@@ -104194,7 +104194,7 @@
             "type": "silver",
             "hidden": false,
             "earned": false,
-            "percent": 4.7,
+            "percent": 4.8,
             "groupId": "default"
           },
           {
@@ -104205,7 +104205,7 @@
             "type": "gold",
             "hidden": false,
             "earned": false,
-            "percent": 4.3,
+            "percent": 4.4,
             "groupId": "default"
           },
           {
@@ -104216,7 +104216,7 @@
             "type": "gold",
             "hidden": false,
             "earned": false,
-            "percent": 2.3,
+            "percent": 2.4,
             "groupId": "default"
           },
           {
@@ -104238,7 +104238,7 @@
             "type": "bronze",
             "hidden": false,
             "earned": false,
-            "percent": 16.6,
+            "percent": 16.8,
             "groupId": "default"
           },
           {
@@ -104249,7 +104249,7 @@
             "type": "gold",
             "hidden": false,
             "earned": false,
-            "percent": 5.2,
+            "percent": 5.3,
             "groupId": "default"
           },
           {
@@ -104260,7 +104260,7 @@
             "type": "bronze",
             "hidden": false,
             "earned": true,
-            "percent": 21.5,
+            "percent": 21.7,
             "date": 1797201348000,
             "groupId": "default"
           },
@@ -104272,7 +104272,7 @@
             "type": "silver",
             "hidden": false,
             "earned": false,
-            "percent": 27.9,
+            "percent": 28.2,
             "groupId": "default"
           }
         ],
