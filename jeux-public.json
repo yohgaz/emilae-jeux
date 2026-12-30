@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-28T11:28:43.489Z",
+  "updatedAt": "2026-12-30T08:19:51.679Z",
   "termines": [
     {
       "id": "83e8e1d7d9f24387bd4cef7b55052a59",
@@ -67631,13 +67631,13 @@
           "name": "Emilae Lord",
           "title": "Noirceur infinie",
           "world": "Louisoix [Chaos]",
-          "portrait": "https://img2.finalfantasyxiv.com/f/1b69df7ce6e735bbfd3774425aac0ccc_0a122616f3718d3f45cab10fd8fc1604fl0.jpg?1798455944",
-          "avatar": "https://img2.finalfantasyxiv.com/f/1b69df7ce6e735bbfd3774425aac0ccc_0a122616f3718d3f45cab10fd8fc1604fc0.jpg?1798455944",
+          "portrait": "https://img2.finalfantasyxiv.com/f/1b69df7ce6e735bbfd3774425aac0ccc_0a122616f3718d3f45cab10fd8fc1604fl0.jpg?1798616927",
+          "avatar": "https://img2.finalfantasyxiv.com/f/1b69df7ce6e735bbfd3774425aac0ccc_0a122616f3718d3f45cab10fd8fc1604fc0.jpg?1798616927",
           "activeJobIcon": "https://lds-img.finalfantasyxiv.com/h/C/WojNTqMJ_Ye1twvkIhw825zc20.png",
           "activeJobNameImg": "https://lds-img.finalfantasyxiv.com/h/L/7RoMigAFXHGrlDzOlxt6rqgOjU.png",
-          "activeJobLevel": 97,
+          "activeJobLevel": 100,
           "freeCompany": "La cremerie",
-          "portraitCutout": "ffxiv-portrait-cutouts/f18a997105d43782c1fdf4d13fd7da00b61a457b.png"
+          "portraitCutout": "ffxiv-portrait-cutouts/c6b670ee91b3d16cf988ca97071640c26f6c7920.png"
         },
         "characterSheet": {
           "race": "Élézen",
@@ -67654,23 +67654,23 @@
             "rows": [
               {
                 "name": "Force",
-                "value": "425"
+                "value": "440"
               },
               {
                 "name": "Dextérité",
-                "value": "3341"
+                "value": "5066"
               },
               {
                 "name": "Vitalité",
-                "value": "3553"
+                "value": "5344"
               },
               {
                 "name": "Intelligence",
-                "value": "193"
+                "value": "200"
               },
               {
                 "name": "Esprit",
-                "value": "232"
+                "value": "241"
               }
             ]
           },
@@ -67679,15 +67679,15 @@
             "rows": [
               {
                 "name": "Critique",
-                "value": "1577"
+                "value": "2202"
               },
               {
                 "name": "Détermination",
-                "value": "1311"
+                "value": "1872"
               },
               {
                 "name": "Coups nets",
-                "value": "1766"
+                "value": "1554"
               }
             ]
           },
@@ -67696,11 +67696,11 @@
             "rows": [
               {
                 "name": "Défense",
-                "value": "2730"
+                "value": "3489"
               },
               {
                 "name": "Défense magique",
-                "value": "2730"
+                "value": "3489"
               }
             ]
           },
@@ -67709,11 +67709,11 @@
             "rows": [
               {
                 "name": "Attaque",
-                "value": "3341"
+                "value": "5066"
               },
               {
                 "name": "Vivacité",
-                "value": "700"
+                "value": "909"
               }
             ]
           },
@@ -67722,15 +67722,15 @@
             "rows": [
               {
                 "name": "Magie offensive",
-                "value": "193"
+                "value": "200"
               },
               {
                 "name": "Magie curative",
-                "value": "232"
+                "value": "241"
               },
               {
                 "name": "Célérité",
-                "value": "414"
+                "value": "420"
               }
             ]
           },
@@ -67739,68 +67739,68 @@
             "rows": [
               {
                 "name": "Ténacité",
-                "value": "414"
+                "value": "420"
               },
               {
                 "name": "Piété",
-                "value": "425"
+                "value": "440"
               }
             ]
           }
         ],
         "equipment": [
-          "https://lds-img.finalfantasyxiv.com/itemicon/dc/dc68896b1a889a27d816ab24f618e03b04e5f0c0.png?n7.58",
-          "https://lds-img.finalfantasyxiv.com/itemicon/86/8603b4255a4e1b51e1e9ee6b6fc422650a776b70.png?n7.58",
-          "https://lds-img.finalfantasyxiv.com/itemicon/d0/d093d339dc7b9ea37d8bfe0eca0ed2dc714c19f2.png?n7.58",
-          "https://lds-img.finalfantasyxiv.com/itemicon/ec/ec8a9e94e76889a0d72f62cee789d42fcde3c35e.png?n7.58",
-          "https://lds-img.finalfantasyxiv.com/itemicon/95/95f26ba6b92b71af29ea9527fb0a644fcac8aa65.png?n7.58",
-          "https://lds-img.finalfantasyxiv.com/itemicon/59/59098a84713526eaa1cd97af487cafa684432d50.png?n7.58",
-          "https://lds-img.finalfantasyxiv.com/itemicon/2d/2dca871a3f810db7f5af4b2db323963a5b1c47c0.png?n7.58",
-          "https://lds-img.finalfantasyxiv.com/itemicon/5e/5e1a2b5b0ab827875fd8ae4af37192cd404c507b.png?n7.58",
-          "https://lds-img.finalfantasyxiv.com/itemicon/cd/cd73385c8d0558252ba04382f359fce0b53eada5.png?n7.58",
-          "https://lds-img.finalfantasyxiv.com/itemicon/12/12864be1f17840009d01fa8fe1a66ec791d5d262.png?n7.58",
-          "https://lds-img.finalfantasyxiv.com/itemicon/12/12864be1f17840009d01fa8fe1a66ec791d5d262.png?n7.58",
+          "https://lds-img.finalfantasyxiv.com/itemicon/43/436d73f9a42d867a7851bf9bc301499c64c1c175.png?n7.58",
+          "https://lds-img.finalfantasyxiv.com/itemicon/42/42813d691ec4ff1b54dc71a86d62bba1fa0c6365.png?n7.58",
+          "https://lds-img.finalfantasyxiv.com/itemicon/02/029535ebea401cd216405b71a4b1a5759eaad99b.png?n7.58",
+          "https://lds-img.finalfantasyxiv.com/itemicon/05/05f6823dfeea305a4109d68145da1b8a911c1006.png?n7.58",
+          "https://lds-img.finalfantasyxiv.com/itemicon/58/58a5c7b166ac265fa2b8aff2e7230c9b33c9efcc.png?n7.58",
+          "https://lds-img.finalfantasyxiv.com/itemicon/ca/ca775dbe37a72cfefa86d87a1a0df2d8b4155cd3.png?n7.58",
+          "https://lds-img.finalfantasyxiv.com/itemicon/39/3940cd26c3bf09bcf2337ff7bb71a39edf63df30.png?n7.58",
+          "https://lds-img.finalfantasyxiv.com/itemicon/de/de8f9de2e643ea72e51b25514c75d1deb859cd87.png?n7.58",
+          "https://lds-img.finalfantasyxiv.com/itemicon/88/887c7407c0d7baadd142d214a907e676fd277971.png?n7.58",
+          "https://lds-img.finalfantasyxiv.com/itemicon/dc/dc06fb665851eb7a26e078faa835e2015f6bdfda.png?n7.58",
+          "https://lds-img.finalfantasyxiv.com/itemicon/17/17159b06bd93bcc08818ad00176ca22759fe7d49.png?n7.58",
           "https://lds-img.finalfantasyxiv.com/itemicon/3a/3a56241031bc76cfb9826aa923f3e01a762f860b.png?n7.58"
         ],
         "equipmentSlots": [
           {
             "slot": "0",
-            "icon": "https://lds-img.finalfantasyxiv.com/itemicon/dc/dc68896b1a889a27d816ab24f618e03b04e5f0c0.png?n7.58",
+            "icon": "https://lds-img.finalfantasyxiv.com/itemicon/43/436d73f9a42d867a7851bf9bc301499c64c1c175.png?n7.58",
             "dyeable": true,
             "dye": null,
             "sync": false
           },
           {
             "slot": "2",
-            "icon": "https://lds-img.finalfantasyxiv.com/itemicon/86/8603b4255a4e1b51e1e9ee6b6fc422650a776b70.png?n7.58",
+            "icon": "https://lds-img.finalfantasyxiv.com/itemicon/42/42813d691ec4ff1b54dc71a86d62bba1fa0c6365.png?n7.58",
             "dyeable": true,
             "dye": null,
             "sync": false
           },
           {
             "slot": "3",
-            "icon": "https://lds-img.finalfantasyxiv.com/itemicon/d0/d093d339dc7b9ea37d8bfe0eca0ed2dc714c19f2.png?n7.58",
+            "icon": "https://lds-img.finalfantasyxiv.com/itemicon/02/029535ebea401cd216405b71a4b1a5759eaad99b.png?n7.58",
             "dyeable": true,
             "dye": null,
             "sync": false
           },
           {
             "slot": "4",
-            "icon": "https://lds-img.finalfantasyxiv.com/itemicon/ec/ec8a9e94e76889a0d72f62cee789d42fcde3c35e.png?n7.58",
+            "icon": "https://lds-img.finalfantasyxiv.com/itemicon/05/05f6823dfeea305a4109d68145da1b8a911c1006.png?n7.58",
             "dyeable": true,
             "dye": null,
             "sync": false
           },
           {
             "slot": "6",
-            "icon": "https://lds-img.finalfantasyxiv.com/itemicon/95/95f26ba6b92b71af29ea9527fb0a644fcac8aa65.png?n7.58",
-            "dyeable": false,
+            "icon": "https://lds-img.finalfantasyxiv.com/itemicon/58/58a5c7b166ac265fa2b8aff2e7230c9b33c9efcc.png?n7.58",
+            "dyeable": true,
             "dye": null,
             "sync": false
           },
           {
             "slot": "7",
-            "icon": "https://lds-img.finalfantasyxiv.com/itemicon/59/59098a84713526eaa1cd97af487cafa684432d50.png?n7.58",
+            "icon": "https://lds-img.finalfantasyxiv.com/itemicon/ca/ca775dbe37a72cfefa86d87a1a0df2d8b4155cd3.png?n7.58",
             "dyeable": true,
             "dye": null,
             "sync": false
@@ -67821,35 +67821,35 @@
           },
           {
             "slot": "8",
-            "icon": "https://lds-img.finalfantasyxiv.com/itemicon/2d/2dca871a3f810db7f5af4b2db323963a5b1c47c0.png?n7.58",
+            "icon": "https://lds-img.finalfantasyxiv.com/itemicon/39/3940cd26c3bf09bcf2337ff7bb71a39edf63df30.png?n7.58",
             "dyeable": false,
             "dye": null,
-            "sync": true
+            "sync": false
           },
           {
             "slot": "9",
-            "icon": "https://lds-img.finalfantasyxiv.com/itemicon/5e/5e1a2b5b0ab827875fd8ae4af37192cd404c507b.png?n7.58",
+            "icon": "https://lds-img.finalfantasyxiv.com/itemicon/de/de8f9de2e643ea72e51b25514c75d1deb859cd87.png?n7.58",
             "dyeable": false,
             "dye": null,
             "sync": false
           },
           {
             "slot": "10",
-            "icon": "https://lds-img.finalfantasyxiv.com/itemicon/cd/cd73385c8d0558252ba04382f359fce0b53eada5.png?n7.58",
+            "icon": "https://lds-img.finalfantasyxiv.com/itemicon/88/887c7407c0d7baadd142d214a907e676fd277971.png?n7.58",
             "dyeable": false,
             "dye": null,
             "sync": false
           },
           {
             "slot": "11",
-            "icon": "https://lds-img.finalfantasyxiv.com/itemicon/12/12864be1f17840009d01fa8fe1a66ec791d5d262.png?n7.58",
+            "icon": "https://lds-img.finalfantasyxiv.com/itemicon/dc/dc06fb665851eb7a26e078faa835e2015f6bdfda.png?n7.58",
             "dyeable": false,
             "dye": null,
             "sync": false
           },
           {
             "slot": "12",
-            "icon": "https://lds-img.finalfantasyxiv.com/itemicon/12/12864be1f17840009d01fa8fe1a66ec791d5d262.png?n7.58",
+            "icon": "https://lds-img.finalfantasyxiv.com/itemicon/17/17159b06bd93bcc08818ad00176ca22759fe7d49.png?n7.58",
             "dyeable": false,
             "dye": null,
             "sync": false
@@ -67871,10 +67871,26 @@
           ]
         },
         "achievements": {
-          "earned": 1990,
+          "earned": 1992,
           "total": 3497,
-          "points": "17630",
+          "points": "17645",
           "recent": [
+            {
+              "id": "3448",
+              "name": "Rôdeur vipère mythique",
+              "icon": "https://lds-img.finalfantasyxiv.com/itemicon/70/7055f489b29676bf506bbe3384113a6d563cd501.png?n7.58",
+              "points": 5,
+              "earned": true,
+              "date": 1798569505000
+            },
+            {
+              "id": "3387",
+              "name": "Armes des Manderville : lame de samouraï manderveilleuse",
+              "icon": "https://lds-img.finalfantasyxiv.com/itemicon/6a/6ada4733af869c38f7a5aa21c505bd8524851e13.png?n7.58",
+              "points": 10,
+              "earned": true,
+              "date": 1798569505000
+            },
             {
               "id": "3996",
               "name": "Fournisseur officiel de Tiisol Ja VI",
@@ -69858,22 +69874,6 @@
               "points": 20,
               "earned": true,
               "date": 1743091792000
-            },
-            {
-              "id": "3522",
-              "name": "Cartographe du continent : Alexandrie",
-              "icon": "https://lds-img.finalfantasyxiv.com/itemicon/8e/8e92f1cfb0b8af7a417c6012b33e11b72adfd10e.png?n7.58",
-              "points": 10,
-              "earned": true,
-              "date": 1743087796000
-            },
-            {
-              "id": "3545",
-              "name": "Aux quatre vents : La Mémoire vivante",
-              "icon": "https://lds-img.finalfantasyxiv.com/itemicon/8f/8f365c9cb5bd58c467275a2fca4a32e9f980e98d.png?n7.58",
-              "points": 5,
-              "earned": true,
-              "date": 1743083315000
             }
           ],
           "categories": [
@@ -77272,7 +77272,7 @@
             {
               "id": "3",
               "name": "Personnage",
-              "earned": 466,
+              "earned": 467,
               "total": 558,
               "achievements": [
                 {
@@ -79456,8 +79456,8 @@
                   "name": "Rôdeur vipère mythique",
                   "icon": "https://lds-img.finalfantasyxiv.com/itemicon/70/7055f489b29676bf506bbe3384113a6d563cd501.png?n7.58",
                   "points": 5,
-                  "earned": false,
-                  "date": null
+                  "earned": true,
+                  "date": 1798569505000
                 },
                 {
                   "id": "4023",
@@ -81744,7 +81744,7 @@
             {
               "id": "4",
               "name": "Objets",
-              "earned": 293,
+              "earned": 294,
               "total": 674,
               "achievements": [
                 {
@@ -85509,11 +85509,11 @@
                 },
                 {
                   "id": "3387",
-                  "name": "???",
+                  "name": "Armes des Manderville : lame de samouraï manderveilleuse",
                   "icon": "https://lds-img.finalfantasyxiv.com/itemicon/6a/6ada4733af869c38f7a5aa21c505bd8524851e13.png?n7.58",
                   "points": 10,
-                  "earned": false,
-                  "date": null
+                  "earned": true,
+                  "date": 1798569505000
                 },
                 {
                   "id": "3142",
@@ -98421,6 +98421,10 @@
             "icon": "https://lds-img.finalfantasyxiv.com/itemicon/b9/b931b1725a74e5cc95d5c8b1fb1d56b05ca26b55.png?n7.58"
           },
           {
+            "name": "Dragon diamant",
+            "icon": "https://lds-img.finalfantasyxiv.com/itemicon/1b/1b6d47ce44210e7c8635109f86d3b7c3073b2b56.png?n7.58"
+          },
+          {
             "name": "Midgardsormr",
             "icon": "https://lds-img.finalfantasyxiv.com/itemicon/82/829fd62134e593829c2aaf23c92b1dfc36549f8a.png?n7.58"
           },
@@ -99847,7 +99851,7 @@
             "abbr": "VPR",
             "name": "Rôdeur vipère",
             "role": "melee",
-            "level": 97,
+            "level": 100,
             "icon": "https://lds-img.finalfantasyxiv.com/h/C/WojNTqMJ_Ye1twvkIhw825zc20.png"
           },
           {
@@ -100004,7 +100008,7 @@
           "level": 40,
           "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjM1LjUgLTkzMC41IDk0MS45IDEwOTQuOSI+PGcgdHJhbnNmb3JtPSJzY2FsZSgxLC0xKSI+PHBhdGggZD0iTTcyOSAzMzUgcTMgMTEgNCAyMyBxMSAxMSAxIDIzIHEtMiA5NyAtNjYgMTYxIHEtNjQgNjQgLTE2MCA2NiBxLTk2IC0yIC0xNjAgLTY2IHEtNjUgLTY0IC02NyAtMTYxIHEyIC05NiA2NyAtMTYwIHE2NCAtNjUgMTYwIC02NyBxNjUgMSAxMTYgMzMgcTUyIDMyIDgyIDg1IHEtMTcgLTI0IC00MyAtMzggcS0yNiAtMTQgLTU4IC0xNCBxLTUzIDEgLTg4IDM3IHEtMzYgMzUgLTM3IDg4IHExIDUzIDM3IDg4IHEzNSAzNiA4OCAzNyBxNTMgLTEgODggLTM3IHEzNiAtMzUgMzcgLTg4IHEwIC0yIDAgLTUgcTAgLTMgLTEgLTUgbDAgMCBaTTM2NCA2ODcgcTEzMyA1OCAyNjEgMTQgcTEyOCAtNDUgMTkxIC0xNzMgcTU3IC0xMzEgMTAgLTI1NyBxLTQ3IC0xMjcgLTE3NyAtMTkyIHEtMTMzIC01OCAtMjYxIC0xNCBxLTEyOCA0NCAtMTkxIDE3MiBxLTU3IDEzMSAtMTAgMjU4IHE0NyAxMjcgMTc3IDE5MiBsMCAwIFpNOTEyIDMzMiBxMTUgMTQ5IC02OSAyNjUgcS04MyAxMTcgLTIzMSAxNTkgcS0yIDYgLTEgNiBxMiAwIDIgMCBxNTEgNDIgNTAgNzMgcS0xIDMxIC01IDMzIHEtMTUgMTIgLTIwIDQgcS02IC04IC02IC0xMCBxLTExIC0zNSAtNDYgLTUzIHEtMzUgLTE3IC00MCAtMTcgcS05NiAtMTEgLTE0NyAtMjcgcS01MSAtMTYgLTUxIC0xOCBsLTUyIC0zMCBxLTIgLTEgLTQgLTIgcS0yIC0xIC0xIC0xIHEtNzcgLTQ0IC0xMjggLTExNiBxLTUwIC03MyAtNjIgLTE2NSBxLTE1IC0xNDcgNjggLTI2MyBxODMgLTExNiAyMjkgLTE1OSBxMyAtNyAyIC04IHEtMiAwIC0yIDAgcS01MSAtNDIgLTUwIC03MyBxMSAtMzEgNSAtMzMgcTE1IC0xMSAyMSAtMyBxNSA4IDUgMTAgcTExIDM1IDQ2IDUyIHEzNSAxNyA0MCAxNyBxOTUgMTEgMTQ2IDI3IHE1MSAxNiA1MiAxOCBsNTcgMzIgcTAgMCAwIDAgcS0xIDAgLTEgLTEgcTc4IDQ1IDEzMCAxMTggcTUxIDczIDYzIDE2NSBsMCAwIFoiIGZpbGw9IiNFOEI4NEQiLz48L2c+PC9zdmc+"
         },
-        "updatedAt": "2026-12-28T11:25:03.103Z"
+        "updatedAt": "2026-12-30T08:19:51.649Z"
       },
       "studios": [
         {
